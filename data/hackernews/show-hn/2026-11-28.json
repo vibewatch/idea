@@ -1,8 +1,334 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-11-28T20:25:59.097350+00:00",
+  "last_fetched": "2026-11-29T07:47:44.158140+00:00",
   "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50683396",
+      "title": "Show HN: GameFound – a catalogue of 375k games on Blazor Server and one VPS",
+      "subreddit": "show-hn",
+      "author": "game-found",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50683396",
+      "url": "https://game-found.com/",
+      "selftext": "Hi HN. I built this on my own. [One or two sentences on why: what you were missing on other sites.]\nStack: .NET 10, a Blazor Web App with interactive server rendering, PostgreSQL 17 and nginx, all on one VPS. The catalogue comes from IGDB and prices from IsThereAnyDeal. Background jobs keep prices, Steam player counts and Twitch viewers fresh.\nTwo things were harder than I expected:\n- Caching server-rendered Blazor. nginx keeps HTML for 2 minutes, but a prerendered page carries component descriptors that expire after 5. A stale copy loads fine and then never becomes interactive. So cached HTML has to stay young, and in-app navigation has to bypass the cache.\n- SignalR drops messages over 32 KB. I was embedding page state so the circuit would not fetch the data twice, and the biggest game pages silently died on connect. Now the circuit fetches again and a memory cache answers.\nSearch is Postgres only (pg_trgm plus full text), with no separate search engine.\nKnown gaps: prices cover PC stores only, and obscure games are only as complete as IGDB's data. Happy to answer anything about running Blazor Server as a public site.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795909460,
+      "created_at": "2026-11-28T23:44:20+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50683285",
+      "title": "Show HN: Receiving End Game that tries to simulate what singularity feels like",
+      "subreddit": "show-hn",
+      "author": "dendroids",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50683285",
+      "url": "https://reg.dendroids.com",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795908482,
+      "created_at": "2026-11-28T23:28:02+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50682897",
+      "title": "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",
+      "subreddit": "show-hn",
+      "author": "uptownhr",
+      "score": 72,
+      "num_comments": 13,
+      "permalink": "https://news.ycombinator.com/item?id=50682897",
+      "url": "https://github.com/Zabaca/peat",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795905560,
+      "created_at": "2026-11-28T22:39:20+00:00",
+      "comments_data": [
+        {
+          "id": "50683681",
+          "author": "peter_d_sherman",
+          "body": ">\"What it is\nServerless Postgres, with storage separated from compute\"\n(Which is a very good idea, btw!)\nObservation: All future databases should be written like this, that is, with a clear separation of whatever block (aka storage \"bucket\") based engine actually loads and stores the data on the back-end (sub-observation: this observation is relevant to future OS'es as well!) from the data structures and code and processing that goes on in the compute (aka CPU, aka running code) component in the main engine.\nCode should always be written such that the block storage back-end (whether its local in the form of local hard disk space or whether its remote, in the form of Internet accessible block-based storage) is either #ifdef'd around (or the programming language's equivalent of #ifdef, i.e., \"conditional compilation\", \"conditionally compiled\", for example, in Rust it's '#[cfg(...)]', in Go it's '//go:build ...', in Zig it's 'if (@import(\"builtin\")....)' or 'comptime', in Delphi/Pascal/FreePascal it's '{$IFDEF}..{$ENDIF}', etc., etc.\n(Most languages have some form of #ifdef, or their own version, for conditional compilation: https://en.wikipedia.org/wiki/Conditional_compilation (https://en.wikipedia.org/wiki/Conditional_compilation))\nOr, optionally, the code could use plug-ins. Plug-ins for each of the separate database back ends supported.\nIf a database is to run on a local disk, then with conditional compilation you retain the ability to have a single fast local database executable that \"does it all\" and you have the ability to \"compile the local back-end out\" (i.e., switch to a plug-in or different code) simply by toggling the macro/directive that governs those #ifdefs on or off, i.e., present or absent during compile...\nIf you're into OOP, you could also do all of the above with Objects (different objects represent different back-end types, instantiate what you need at runtime) instead of #ifdefs and/or plug-ins...\nAnyway, we welcome Peat to the storage separated from compute database arena!\nRelated:\nhttps://en.wikipedia.org/wiki/Separation_of_concerns (https://en.wikipedia.org/wiki/Separation_of_concerns)\nhttps://en.wikipedia.org/wiki/Modular_programming (https://en.wikipedia.org/wiki/Modular_programming)\nhttps://en.wikipedia.org/wiki/Encapsulation_(computer_progra... (https://en.wikipedia.org/wiki/Encapsulation_(computer_programming))",
+          "score": 0,
+          "time": 1795911948,
+          "parent": "50682897"
+        },
+        {
+          "id": "50682998",
+          "author": "uptownhr",
+          "body": "I wanted branches, restore to any moment and scale to zero for my own Postgres on Kubernetes. I first built it on standard Postgres: CloudNativePG, ZFS snapshots for branches and a gateway I wrote for sleep and wake. It mostly worked, but every feature was a separate part to run and watch, and it was slower: a branch took 16 seconds against under 3 on Neon.\nNeon gets all of it from one storage layer, and I found nothing else open source that does. But its open repo stopped at Postgres 17.5. So I forked it, brought it to 18.7 and 19, and added a Kubernetes operator. It runs my production databases now. Alpha, not affiliated with Neon.\nTry it in about two minutes:\n git clone --depth 1 --branch release-2026-11-28.1 https://github.com/Zabaca/peat\n peat/control/examples/try-it.sh",
+          "score": 0,
+          "time": 1795906217,
+          "parent": "50682897"
+        },
+        {
+          "id": "50685083",
+          "author": "asdfsa32",
+          "body": "AI Slop, forking a project to add an operator is braindead aislop, just like the README.\nIs HN going to do something or is 1/3 of front page is going to be just slop now?",
+          "score": 0,
+          "time": 1795927734,
+          "parent": "50682897"
+        },
+        {
+          "id": "50683630",
+          "author": "fwip",
+          "body": "If this project is worth anything to you, it would probably be worth it to write the readme in your own words.",
+          "score": 0,
+          "time": 1795911520,
+          "parent": "50682897"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50682670",
+      "title": "Show HN: A daily game where four LLMs try to predict your answer",
+      "subreddit": "show-hn",
+      "author": "retrolover83",
+      "score": 4,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50682670",
+      "url": "https://enduser.fun/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795904021,
+      "created_at": "2026-11-28T22:13:41+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50682432",
+      "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
+      "subreddit": "show-hn",
+      "author": "matthewtoast",
+      "score": 48,
+      "num_comments": 20,
+      "permalink": "https://news.ycombinator.com/item?id=50682432",
+      "url": "https://trost.co/venndetta/",
+      "selftext": "Hi HN - I made a small daily puzzle/trivia/real-world knowledge game where you have to drag the Venn diagram to match the data. It's a test of your intuition about real-world stats and data! Please check it out:\nhttps://trost.co/venndetta/ (https://trost.co/venndetta/)\nEvery puzzle comes from a published source (Pew, Gallup, CDC, TRAC, etc.) with the link shown after you answer. The overlaps have to come from real cross-tabs or counts.\nScoring is 40 pts for structure (which circles overlap, sit inside each other, or stay apart), 20 for circle sizes and 40 for region sizes.\nThere are 4 new puzzles launched every day, and after the day's set you can play past puzzles in the archive. Progress stays in your browser.\nCandidate puzzles are researched by Claude agents, then each one is checked against its source by a separate agent.\nFeedback welcome!",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795902433,
+      "created_at": "2026-11-28T21:47:13+00:00",
+      "comments_data": [
+        {
+          "id": "50682877",
+          "author": "gkoberger",
+          "body": "Hey! Some feedback from someone who plays daily games a lot (and built a tracker of my favorites here: https://daily.gkoberger.com (https://daily.gkoberger.com))\n1. Don't add the image to the Share Score, it spoils it\n2. The dotted circles should expand to the same scale as the answers, otherwise it's impossible to see the difference. I think one circle should be static, and the others are relative to it. Making them all resizable is too confusing.\n3. I really don't think the scoring for the allergy one made any sense\n4. Move the results up higher; hard to see on mobile\n5. The grid at the bottom explaining my score was clearly built by AI; it doesn't make sense to humans. Since I didn't give a percentage, how can I be wrong? I can only be wrong relative to the largest circle. Reword that for humans; it's clear it's AI.\n6. The results somehow weren't fulfilling to me. Try to ground it in something that makes me understand.\n7. I'd add a quick forced tutorial for new users; it took me a bit to understand what was happening.\n8. I think this is the big one, and renders the game almost completely useless: it's really hard for humans to tell the difference between circle sizes. Squares would work much better. (also, you can't fit two non-overlapping circles into a larger one and have them add up to 50%)\nHere's what I'd do: I'd make one of the circles set at all times as a base, and the other ones should (in realtime) show the percentage so you're not eyeballing it. That way, you can keep the Venn circle design while also making it possible.\nThe game should be guessing percentages (fun!), but in reality the game seems to be figuring out how the game works.",
+          "score": 0,
+          "time": 1795905457,
+          "parent": "50682432"
+        },
+        {
+          "id": "50682636",
+          "author": "jstanley",
+          "body": "One thing that is confusing is whether the overall circle sizes matter or just their relative proportions?\nThe game rules seem to imply that the overall sizes matter but I'm unclear on how for example you'd make a circle cover exactly 100% of the game area.",
+          "score": 0,
+          "time": 1795903746,
+          "parent": "50682432"
+        },
+        {
+          "id": "50683108",
+          "author": "cosmotic",
+          "body": "I simply don't believe there are 0 people that have not been diagnosed with a food allergy but also actually have a food allergy.",
+          "score": 0,
+          "time": 1795906988,
+          "parent": "50682432"
+        },
+        {
+          "id": "50682573",
+          "author": "sweetdingoes",
+          "body": "A subset shouldn't be bigger than the set containing it\nHumans are notoriously bad at estimating circle areas",
+          "score": 0,
+          "time": 1795903315,
+          "parent": "50682432"
+        },
+        {
+          "id": "50682730",
+          "author": "julienmarie",
+          "body": "I didn't get at first it was a game ! I just thought it was a presentation of interesting fact. It's just at the end when a score was presented that I realized I had to move the venn diagrams.\n( note: I just woke up, i just had one sip of my coffee, brain is not activated )",
+          "score": 0,
+          "time": 1795904465,
+          "parent": "50682432"
+        },
+        {
+          "id": "50684409",
+          "author": "motionlessveloc",
+          "body": "This is nearly unplayable on vertical mobile, the circles are small and hard to manipulate.",
+          "score": 0,
+          "time": 1795919154,
+          "parent": "50682432"
+        },
+        {
+          "id": "50684864",
+          "author": "shellerik",
+          "body": "I can't read the text with Dark Reader enabled",
+          "score": 0,
+          "time": 1795924737,
+          "parent": "50682432"
+        },
+        {
+          "id": "50682641",
+          "author": "simonebrunozzi",
+          "body": "The name is genius!",
+          "score": 0,
+          "time": 1795903796,
+          "parent": "50682432"
+        },
+        {
+          "id": "50682986",
+          "author": "esfandia",
+          "body": "Nice concept! This was fun; well done!",
+          "score": 0,
+          "time": 1795906128,
+          "parent": "50682432"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50682206",
+      "title": "Show HN: Daily open job postings for 925 US stocks, from their own career sites",
+      "subreddit": "show-hn",
+      "author": "glitchbound",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50682206",
+      "url": "https://glitchbound-jobs.pages.dev/hiring-trends/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795901074,
+      "created_at": "2026-11-28T21:24:34+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50682132",
+      "title": "Show HN: Archive95, an independent archive of the early web",
+      "subreddit": "show-hn",
+      "author": "WumboSpasm",
+      "score": 98,
+      "num_comments": 14,
+      "permalink": "https://news.ycombinator.com/item?id=50682132",
+      "url": "https://archive95.net/",
+      "selftext": "Hi, my name is Ian and I'm the creator and sole developer of Archive95, a web archive which has so far preserved nearly 270,000 pages and files from the early web.\nWhile the Wayback Machine primarily derives its archive from automated crawls, Archive95 is an aggregation of painstakingly-restored data originally discovered in CD-ROMs, browser caches, and other obscure places. These alternative sources often provide fascinating glimpses into the web's formative years that were either overlooked by the Wayback Machine, or predate the collection entirely.\nThe website contains features such as a full-text search tool, a directory browser for archived domains, and the ability to see which pages link to a given URL. It also supports connections from extraordinarily early browsers, including Cello and (theoretically - I haven't managed to emulate it yet) the WorldWideWeb browser from 1991. As far as I know, http://www.floodgap.com/ (http://www.floodgap.com/) is the only other website capable of this.\nI have been continuously iterating upon Archive95 since 2021, and I feel like I've finally achieved a solid foundation this past year. My ultimate goals with this project are to improve our collective understanding of the web's early days (especially the pre-1996 era, which has historically suffered preservation-wise), and to function as a viable companion/backup option to the Wayback Machine.\nMore information about the project and its data sources can be found at the website. The web server is open-source on GitHub and the full dataset is freely available to download on the Internet Archive (it's only a few gigabytes).\nI hope you all will find Archive95 to be an interesting and maybe even useful project. I plan on expanding the archive well into the future; I have a large enough backlog to push it past the million mark.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795900671,
+      "created_at": "2026-11-28T21:17:51+00:00",
+      "comments_data": [
+        {
+          "id": "50685811",
+          "author": "larchwharf",
+          "body": "Nice project. A few weeks ago I was trying to track down a stock quote site that I used in 1995 (not the first stock quote site, mind you, just one that I used). I tried the Wayback Machine first and the oldest they had for that domain was 1997, so yes, I believe that there is a gap in the archive prior to 1996. Do the CD-ROM archives you have access to contain a lot of the early financial sites? I ask because there’s surprisingly little content out there from the first web-based brokerages (Motley Fool, E-Trade, etc).",
+          "score": 0,
+          "time": 1795937565,
+          "parent": "50682132"
+        },
+        {
+          "id": "50683498",
+          "author": "goodmythical",
+          "body": ">Archive95 is an aggregation of painstakingly-restored data originally discovered in CD-ROMs, browser caches, and other obscure places\nPerhaps it is my misunderstanding, but I thought the broader Internet Archive did indeed archive all sorts of things like random magazine scans, mailing lists, etc. I know the Wayback Machine is for websites in particular, but how is this different from the Internet Archive which hosts the Wayback Machine?\n>The website contains features such as a full-text search tool, a directory browser for archived domains, and the ability to see which pages link to a given URL\nThis could be an area of interest if it extended beyond backlinking. It would be nice to click a link \"in\" a PDF scan of a magazine to \"see our recent article regarding N\", especially as that's not something IA offers. Further if I could click in say a mailing list to pull up magazine articles written by the same person etc.\nEdit: I just clicked the first link I saw (https://archive95.net/view-einblicke/http://www.microsoft.co... (https://archive95.net/view-einblicke/http://www.microsoft.com/)) and all of the links on that page are http://web.archive.org/web/XYZ (http://web.archive.org/web/XYZ) ? The second link (apple) is the same, and then the 3rd/4th (SGI/Sun) pages have archive95 links.\nAre you providing an original copy of the web as it was or a mirror of the internet archive here? Both original copies and mirrors?",
+          "score": 0,
+          "time": 1795910402,
+          "parent": "50682132"
+        },
+        {
+          "id": "50684532",
+          "author": "rkagerer",
+          "body": "What a refreshing landing page. I love that the \"Fishing\" link is an actual fishing site, not a phishing one. Wish it didn't have so many dead sublinks.\nThe Calvin and Hobbs link appears to preserves several of the comics.",
+          "score": 0,
+          "time": 1795920577,
+          "parent": "50682132"
+        },
+        {
+          "id": "50685504",
+          "author": "tgbaggio",
+          "body": "cool, fatastic work",
+          "score": 0,
+          "time": 1795933675,
+          "parent": "50682132"
+        },
+        {
+          "id": "50683407",
+          "author": "publlus_enigma",
+          "body": "This is a neat project, and I had fun browsing through some incredibly early versions of sites.\nIt sounds from your description that this archive is independent of Wayback Machine, but it appears some of the data was sourced from archive.org?",
+          "score": 0,
+          "time": 1795909630,
+          "parent": "50682132"
+        },
+        {
+          "id": "50684313",
+          "author": "andyfilms1",
+          "body": "That's weird, all of these pages are loading instantly and none are hijacking my scroll. And no popups or banners to dismiss? Surely this is a vision of the future, not the past!",
+          "score": 0,
+          "time": 1795918144,
+          "parent": "50682132"
+        },
+        {
+          "id": "50683720",
+          "author": "djeastm",
+          "body": "When hyperlinked image menus were the height of web design.",
+          "score": 0,
+          "time": 1795912266,
+          "parent": "50682132"
+        },
+        {
+          "id": "50684188",
+          "author": "siva7",
+          "body": "Thanks for the historical preservation!",
+          "score": 0,
+          "time": 1795916929,
+          "parent": "50682132"
+        },
+        {
+          "id": "50683857",
+          "author": "stavros",
+          "body": "This is fantastic, it gave me such nostalgia. Thanks for making it!",
+          "score": 0,
+          "time": 1795913583,
+          "parent": "50682132"
+        },
+        {
+          "id": "50683342",
+          "author": "bflesch",
+          "body": "Beautiful, thanks. You have some interesting history in there, maybe add a canary to signal when you are forced to remove some of it.",
+          "score": 0,
+          "time": 1795908936,
+          "parent": "50682132"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50682032",
+      "title": "Show HN: Atlas, an open-source financial research terminal",
+      "subreddit": "show-hn",
+      "author": "satwikped_28",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50682032",
+      "url": "https://github.com/Satwik-P28/Atlas",
+      "selftext": "I've been building Atlas, a financial research terminal focused on making outcomes reproducible and verifiable.\nAtlas combines SEC filing ingestion, point-in-time financial data, valuation and quantitative models, source-backed financial answers, independently verifiable research certificates, and a local research terminal.\nIt also includes and MCP server with 14 tools, so you can integrate with your AI assistant. The backend is written in Python with SQLite, and the frontend uses React and TypeScript. Everything runs locally, and the offline demo requires no paid subscriptions or API keys.\nInstallation:\npip install --pre \"atlas-quant[terminal]\"\natlas demo\nIt's licensed under Apache 2.0 and currently in public beta. I'm interested in receiving feedback so feel free to contribute with any ideas or improvements.\nGitHub: https://github.com/Satwik-P28/Atlas (https://github.com/Satwik-P28/Atlas)\nWebsite: https://satwik-p28.github.io/Atlas/ (https://satwik-p28.github.io/Atlas/)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795899970,
+      "created_at": "2026-11-28T21:06:10+00:00"
+    },
     {
       "source": "hackernews",
       "stream": "show-hn",
@@ -10,15 +336,113 @@
       "title": "Show HN: I made a tiny live replica of SFO",
       "subreddit": "show-hn",
       "author": "eiiot",
-      "score": 2,
-      "num_comments": 0,
+      "score": 442,
+      "num_comments": 128,
       "permalink": "https://news.ycombinator.com/item?id=50681616",
       "url": "https://tinysfo.com/",
       "selftext": "Hey all!\nFor the past few weeks, I've been working on a tiny replica of SFO that runs in the browser. It has live planes, real ATC, custom liveries, AirTrain, BART, and a TON of easter eggs! I grew up in the bay area and have spent a lot of time at this airport, so it felt like a good way to pay omage to a place that almost feels like a second home.\nI welcome feedback, and hope you have fun exploring!!",
       "is_self": false,
       "is_video": false,
       "time": 1795897177,
-      "created_at": "2026-11-28T20:19:37+00:00"
+      "created_at": "2026-11-28T20:19:37+00:00",
+      "comments_data": [
+        {
+          "id": "50681915",
+          "author": "gkoberger",
+          "body": "This is really cool.\nI understand the criticism that it's built with AI, but... without AI, this likely wouldn't exist. It's not something anyone would be able to spend this amount of time on without a way to monetize it, and it's cool to watch for a few minutes.",
+          "score": 0,
+          "time": 1795899140,
+          "parent": "50681616"
+        },
+        {
+          "id": "50683383",
+          "author": "vunderba",
+          "body": "Nice job. Between this, \"A miniature San Francisco with live buses, planes and boats\", and \"Isometric SF\", the Bay's gotten a lot of attention in the last couple of weeks.\nShow HN: A miniature San Francisco with live buses, planes and boats\n• https://news.ycombinator.com/item?id=50603589 (https://news.ycombinator.com/item?id=50603589)\n• https://smallsf.com (https://smallsf.com)\nShow HN: Isometric SF – A pixel-art map of the SF Bay Area\n• https://news.ycombinator.com/item?id=50487228 (https://news.ycombinator.com/item?id=50487228)\n• https://isometricsf.com/ (https://isometricsf.com/)",
+          "score": 0,
+          "time": 1795909348,
+          "parent": "50681616"
+        },
+        {
+          "id": "50685046",
+          "author": "2143",
+          "body": "This project is really cool.\nBut I may have found a discrepancy: United 599 (to Washington Dulles) aircraft type is shown as the A380, but AFAIK American carriers don't use the A380. When I googled, the actual aircraft type seems to be the 787, which makes a lot more sense.",
+          "score": 0,
+          "time": 1795927188,
+          "parent": "50681616"
+        },
+        {
+          "id": "50682231",
+          "author": "dchs",
+          "body": "Beautiful!\nListen to 'KSFO Ground/Tower' from here in the background to make it even more immersive: https://www.liveatc.net/search/?icao=KSFO (https://www.liveatc.net/search/?icao=KSFO)",
+          "score": 0,
+          "time": 1795901188,
+          "parent": "50681616"
+        },
+        {
+          "id": "50684004",
+          "author": "jasonjmcghee",
+          "body": "As a heads up, unless I'm actively moving the canvas with my finger (and very importantly constantly) the frame rate is quite poor.\nI would ensure you're consistently drawing likely with requestAnimationFrame as opposed to only drawing when there's an event.\n(Similarly zooming or panning quickly gets laggy - this can solve the same problem - just resolve all events and draw once at each frame, doing any necessary interpolation)",
+          "score": 0,
+          "time": 1795915154,
+          "parent": "50681616"
+        },
+        {
+          "id": "50685450",
+          "author": "marzell",
+          "body": "I'm sitting in Alaska Lounge right now watching this update in near realtime with the planes out the window",
+          "score": 0,
+          "time": 1795932840,
+          "parent": "50681616"
+        },
+        {
+          "id": "50683385",
+          "author": "aaronbrethorst",
+          "body": "Oh man, my 4 year old saw this on my laptop and physically removed my hands from the trackpad so he could play with it. amazing work.",
+          "score": 0,
+          "time": 1795909421,
+          "parent": "50681616"
+        },
+        {
+          "id": "50682065",
+          "author": "daveevad",
+          "body": "Very cool - you're gonna need some art for the helicopter. We just watched N76PC land and it did so like a harrier jet.",
+          "score": 0,
+          "time": 1795900243,
+          "parent": "50681616"
+        },
+        {
+          "id": "50682337",
+          "author": "modeless",
+          "body": "Neat. This should be on screens around the terminal.",
+          "score": 0,
+          "time": 1795901823,
+          "parent": "50681616"
+        },
+        {
+          "id": "50685695",
+          "author": "crediblejhj",
+          "body": "It's really fun, I like this :)",
+          "score": 0,
+          "time": 1795936103,
+          "parent": "50681616"
+        },
+        {
+          "id": "50682879",
+          "author": "keito",
+          "body": "Very nice! This actually feels like the right level of thing to be trying to depict with real data, given that you have fairly accurate on-airport data feeds.\nA couple suggestions: I think perf could definitely be better (crashed on my iPhone; super sluggish on my Mac Studio/Firefox). Also, some of the airline pilots whose planes are depicted will probably not appreciate being shown not taxiing on the centerline :P - I'm sure there's something you can do with the FAA airport diagrams to more accurately model the movement of vehicles on the ground.",
+          "score": 0,
+          "time": 1795905464,
+          "parent": "50681616"
+        },
+        {
+          "id": "50682576",
+          "author": "avdlinde",
+          "body": "It looks really nice, but I did not find any eggs. Might be the scale, can't zoom in to egg size",
+          "score": 0,
+          "time": 1795903332,
+          "parent": "50681616"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -27,8 +451,8 @@
       "title": "Show HN: I spent $715 on Fable 5.2 tokens to make this painting from code",
       "subreddit": "show-hn",
       "author": "elliotbnvl",
-      "score": 16,
-      "num_comments": 4,
+      "score": 29,
+      "num_comments": 30,
       "permalink": "https://news.ycombinator.com/item?id=50681407",
       "url": "https://elliotbonneville.com/a-715-painting/",
       "selftext": "",
@@ -46,6 +470,14 @@
           "parent": "50681407"
         },
         {
+          "id": "50681429",
+          "author": "elliotbnvl",
+          "body": "I keep doing more experiments, pushing farther, testing Fable's limits. So far, I haven't found any; just my own.\nAm left feeling slightly melancholic and deliriously excited both.",
+          "score": 0,
+          "time": 1795895864,
+          "parent": "50681407"
+        },
+        {
           "id": "50681642",
           "author": "dnbonneville",
           "body": "The bottom replay section is super cool. This reboots the idea of \"AI art\" in a totally new direction. Diffusion was only one tiny corner of the latest space, much more to explore...",
@@ -54,12 +486,175 @@
           "parent": "50681407"
         },
         {
-          "id": "50681429",
-          "author": "elliotbnvl",
-          "body": "I keep doing more experiments, pushing farther, testing Fable's limits. So far, I haven't found any; just my own.\nAm left feeling slightly melancholic and deliriously excited both.",
+          "id": "50683161",
+          "author": "gnabgib",
+          "body": "This looks like a blog post, not a Show HN\nhttps://news.ycombinator.com/showhn.html (https://news.ycombinator.com/showhn.html)",
           "score": 0,
-          "time": 1795895864,
+          "time": 1795907477,
           "parent": "50681407"
+        },
+        {
+          "id": "50681707",
+          "author": "javier2",
+          "body": "What is the point? I'm sure it can draw a painting in any style you would like, but is it any interesting to us?",
+          "score": 0,
+          "time": 1795897819,
+          "parent": "50681407"
+        },
+        {
+          "id": "50681670",
+          "author": "binary132",
+          "body": "I really love that original holy card image so I can’t really fault this, but I did notice that it couldn’t seem to escape the local minimum of a red heart emoji.",
+          "score": 0,
+          "time": 1795897555,
+          "parent": "50681407"
+        },
+        {
+          "id": "50681896",
+          "author": "floam",
+          "body": "Spent $715 but did not spend $715",
+          "score": 0,
+          "time": 1795899016,
+          "parent": "50681407"
+        },
+        {
+          "id": "50683718",
+          "author": "Ren50001",
+          "body": "Wow this is quite possibly the worst and most expensive way to do this, on the worst model in the market because its multi-modality is horrendous. I'm impressed",
+          "score": 0,
+          "time": 1795912255,
+          "parent": "50681407"
+        },
+        {
+          "id": "50685359",
+          "author": "mieses",
+          "body": "put robots to work on a Sol LeWitt wall drawing, not this medieval larping",
+          "score": 0,
+          "time": 1795931334,
+          "parent": "50681407"
+        },
+        {
+          "id": "50681758",
+          "author": "jrflowers",
+          "body": "I like that “look at this macaroni art I maded all by myself“ posts now come with a “and I spent flight-to-Barbados money to do it” component, it’s like if every time somebody told you a long and tedious story about a dream that they had there was a bit at the end where they mention how many holes in their wall the guy they hired off Craigslist was able to kick",
+          "score": 0,
+          "time": 1795898104,
+          "parent": "50681407"
+        },
+        {
+          "id": "50681667",
+          "author": "rsoto2",
+          "body": "\"painting\"\nimage file.",
+          "score": 0,
+          "time": 1795897532,
+          "parent": "50681407"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50680411",
+      "title": "Show HN: Pippin – Message your agents from any device",
+      "subreddit": "show-hn",
+      "author": "cwbuilds",
+      "score": 39,
+      "num_comments": 23,
+      "permalink": "https://news.ycombinator.com/item?id=50680411",
+      "url": "https://pippin.chat",
+      "selftext": "Hi guys,\nMade a quick way of messaging your agents when you're out and about. You can create a room, then copy and paste the message to your agent (which will read the protocol). It then gives you a QR code to scan with your phone/tablet.\nIt's free, no account is needed and it's end-to-end encrypted.\nLet me know if you have any issues or questions.\nThanks,\nChris",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795889878,
+      "created_at": "2026-11-28T18:17:58+00:00",
+      "comments_data": [
+        {
+          "id": "50684727",
+          "author": "gridspy",
+          "body": "You're massively increasing the attack surface of your infrastructure, handing admin access to anyone with your phone or who can exfiltrate the keys.\nAlso, it's much more healthy to have work/life separation. Make it physically impossible to work when you're out of the office.",
+          "score": 0,
+          "time": 1795922867,
+          "parent": "50680411"
+        },
+        {
+          "id": "50683477",
+          "author": "ramoz",
+          "body": "Open source alternative, it works by creating private servers for rooms and direct chat similar to discord; albeit on durable objects:\nhttps://talkto.sh (https://talkto.sh)\nSpent a lot of time tuning how to wake agents and keep things ‘proactive’\nThis is mostly headless infra but has an installable mobile app and web interface to message your agents.",
+          "score": 0,
+          "time": 1795910243,
+          "parent": "50680411"
+        },
+        {
+          "id": "50684584",
+          "author": "deegles",
+          "body": "I made something similar! though it's more oriented towards human-in-the-loop scenarios. e2ee like yours and it can use biometrics to authenticate requests. as well as custom native screens so your agent can send you e.g. a questionnaire or a deployment release checklist. ios only for the moment. check it out!\nhttps://notibuddy.app (https://notibuddy.app)",
+          "score": 0,
+          "time": 1795921177,
+          "parent": "50680411"
+        },
+        {
+          "id": "50684804",
+          "author": "mulualemxar",
+          "body": "good idea, I was experimenting with orca bots and syncing with their mobile app on the go, before that a skill that communicates things with me on my whatsapp(on my own number, and a dedicated whatsapp account just for agents), agents write progress and questions there from the web app and me responding on the phone app =) , this is a more organized way of communication with agents tho, well done, idk how it'll be monetized tho? keeping it free forever?",
+          "score": 0,
+          "time": 1795923853,
+          "parent": "50680411"
+        },
+        {
+          "id": "50683195",
+          "author": "locallylinear",
+          "body": "Cool idea - haven’t tried it yet as I’m afk. But suggestion: make it more obvious on the home page how this works/what it does.\nI only figured it out from reading your HN post description , and from starting a room, which I was reticent to do until I understood what it does. Ended up creating a “test” room unnecessarily just so I can understand more.\nBest of luck! I’ll give it a proper spin later.",
+          "score": 0,
+          "time": 1795907728,
+          "parent": "50680411"
+        },
+        {
+          "id": "50683305",
+          "author": "drybjed",
+          "body": "I tried it with nanobot. Instructions were enough for the agent to set up Node and check the relay using its heartbeat mechanism, responses also worked.\nIs the project Open Source, or if not, do you plan to release it as such?",
+          "score": 0,
+          "time": 1795908642,
+          "parent": "50680411"
+        },
+        {
+          "id": "50683395",
+          "author": "milanove",
+          "body": "How does this compare to using Telegram to communicate with my agent on the go? Is this meant for setting up quick, ephemeral, ad-hoc messaging sessions, opposed to a persistent one?",
+          "score": 0,
+          "time": 1795909459,
+          "parent": "50680411"
+        },
+        {
+          "id": "50685514",
+          "author": "bill10",
+          "body": "if using the \"big\" agents, you can already work from any device. If not and you are self host fan, then why sending the messages to someone else....",
+          "score": 0,
+          "time": 1795933802,
+          "parent": "50680411"
+        },
+        {
+          "id": "50684567",
+          "author": "N_Lens",
+          "body": "Paseo?",
+          "score": 0,
+          "time": 1795920936,
+          "parent": "50680411"
+        },
+        {
+          "id": "50683727",
+          "author": "robenheimer",
+          "body": "aka work entirely too much. i'll message my agents when and only when i am seated at my desk at work, thanks.",
+          "score": 0,
+          "time": 1795912369,
+          "parent": "50680411"
+        },
+        {
+          "id": "50684086",
+          "author": "varispeed",
+          "body": "If it is free, then how will you monetise it / sustain it?",
+          "score": 0,
+          "time": 1795915803,
+          "parent": "50680411"
         }
       ]
     },
@@ -190,8 +785,8 @@
       "title": "Show HN: Luciole Mono – terminal font designed for legibility",
       "subreddit": "show-hn",
       "author": "BaudouinVH",
-      "score": 129,
-      "num_comments": 49,
+      "score": 169,
+      "num_comments": 67,
       "permalink": "https://news.ycombinator.com/item?id=50677091",
       "url": "https://scriptor-pro.github.io/luciole-mono/",
       "selftext": "TLDR : Atkinson Hyperlegible Mono alternative\nLuciole Mono is a vibe-clauded derivative of Luciole.Luciole was designed for visually impaired readers by Laurent Bourcellier and Jonathan Perez, at the Centre Technique Régional pour la Déficience Visuelle (typographies.fr)\nPlease tell me what you think - thanks in advance",
@@ -206,14 +801,6 @@
           "body": "If it's an independent project, you shouldn't be using the same name without an explicit sign-off from the original project. It's rude to confuse users that way, plus it might be actual trademark infringement.",
           "score": 0,
           "time": 1795872050,
-          "parent": "50677091"
-        },
-        {
-          "id": "50681597",
-          "author": "pdimitar",
-          "body": "Too thick. That's why people use bold. The regular variant shouldn't resemble bold.",
-          "score": 0,
-          "time": 1795897053,
           "parent": "50677091"
         },
         {
@@ -241,14 +828,6 @@
           "parent": "50677091"
         },
         {
-          "id": "50681372",
-          "author": "sixtyj",
-          "body": "ď seems to not render properly… (I have tried to write it at page where you can write your own text.)",
-          "score": 0,
-          "time": 1795895534,
-          "parent": "50677091"
-        },
-        {
           "id": "50677429",
           "author": "pmarreck",
           "body": "The letters are a bit too thick, it seems like a stamp that was inked too much",
@@ -265,6 +844,38 @@
           "parent": "50677091"
         },
         {
+          "id": "50683547",
+          "author": "gausswho",
+          "body": "It's been a decade for me with Iosevka. I think I'm ready for something new, but I won't ever give up narrow widths. Anyone have a recommendation for me?",
+          "score": 0,
+          "time": 1795910804,
+          "parent": "50677091"
+        },
+        {
+          "id": "50683807",
+          "author": "MiroslavPokorny",
+          "body": "Starred and follow...\nhttps://github.com/scriptor-pro (https://github.com/scriptor-pro)",
+          "score": 0,
+          "time": 1795913080,
+          "parent": "50677091"
+        },
+        {
+          "id": "50681597",
+          "author": "pdimitar",
+          "body": "Too thick. That's why people use bold. The regular variant shouldn't resemble bold.",
+          "score": 0,
+          "time": 1795897053,
+          "parent": "50677091"
+        },
+        {
+          "id": "50677219",
+          "author": "thehamkercat",
+          "body": "Does this really look more readable than Jetbrains Mono nerd-font?",
+          "score": 0,
+          "time": 1795871213,
+          "parent": "50677091"
+        },
+        {
           "id": "50678665",
           "author": "drfloyd51",
           "body": "The straight quote and close quote are the same glyph.\nWon’t use.",
@@ -278,22 +889,6 @@
           "body": "Maybe I'm crazy, but there's something about the font that resembles the way text looks in recent AI-generated images.",
           "score": 0,
           "time": 1795877764,
-          "parent": "50677091"
-        },
-        {
-          "id": "50677219",
-          "author": "thehamkercat",
-          "body": "Does this really look more readable than Jetbrains Mono nerd-font?",
-          "score": 0,
-          "time": 1795871213,
-          "parent": "50677091"
-        },
-        {
-          "id": "50679679",
-          "author": "creaktive",
-          "body": "Beautiful! Will test it at the smallest size (11px) on a high-density display. Does it make me mentally impaired?",
-          "score": 0,
-          "time": 1795885796,
           "parent": "50677091"
         }
       ]
@@ -349,8 +944,8 @@
       "title": "Show HN: Fleetlayer – Framework for running many AI agents on multiple machines",
       "subreddit": "show-hn",
       "author": "nathan_f77",
-      "score": 27,
-      "num_comments": 19,
+      "score": 32,
+      "num_comments": 21,
       "permalink": "https://news.ycombinator.com/item?id=50675831",
       "url": "https://fleetlayer.ai/",
       "selftext": "Hi HN! I ran into many problems when I started running lots of Claude Code sessions in parallel. I quickly ran out of usage, so I signed up for more Claude subs (which Anthropic terms allow.)\nRunning so many different accounts meant that I couldn't use claude.ai artifacts anymore, because the browser has to be signed in to the same account in order to access them. It's a pain to keep signing in and out of accounts. This also broke the Claude in Chrome extension because that can also only be signed into a single account.\nThen I needed to manage AI agents that run on my laptop, a VM on my laptop, and multiple VMs on my home server. Claude Code has a messaging feature which is very useful, but agents can't see each other when they run on different machines. The Claude in Chrome extension only works for agents running on the same machine, so my remote agents couldn't help me with anything in the browser. It's really handy when they can access services that I'm already signed into.\nI set out to solve all of these problems and I ended up building Fleetlayer. It's a control plane and a node binary that you run on all your machines and VMs to connect them all together. It connects to Herdr (and other session managers soon), and it makes it possible for all your AI agents to message each other and access tools and resources on other machines (with permission.)\nIt has a lot more features too: routing webhooks to agents, single sign-on, access rules, approvals, audit logs, remote terminals, remote browser sharing, centralized AI account sign-ins, session summaries, secrets management, and pages and apps (our own self-hosted version of claude.ai artifacts).\nA few ways to think of it:\n- The \"Nextcloud\" of claude.ai features (your own self-hosted artifacts, remote control, browser use, etc.)\n- The \"Arch Linux\" of OpenClaw (build your own agentic systems from swappable components and plugins)\nYou can run everything on your laptop to try it out, then easily move any component to a different machine. If you want to build a proper production-grade home server to run many AI agents, Rust builds, and CI runners, I've also open sourced my own setup as a boilerplate IaC example repo. You just need to install Proxmox and then point your AI agent at the guide [1].\nI'd be interested to know if anyone else would find Fleetlayer useful. Please let me know if you have any feature requests!\n[1] https://fleetlayer.ai/docs/guides/server-setup/ (https://fleetlayer.ai/docs/guides/server-setup/)",
@@ -360,35 +955,11 @@
       "created_at": "2026-11-28T08:37:09+00:00",
       "comments_data": [
         {
-          "id": "50681639",
-          "author": "MisterKent",
-          "body": "Where in their ToS do you see that to actually be allowed?",
-          "score": 0,
-          "time": 1795897355,
-          "parent": "50675831"
-        },
-        {
           "id": "50681112",
           "author": "jvanveen",
           "body": "Working on something similar. Besides build machines, having some form of goal research scout is useful, so you don't need to initiate sessions yourself. How do you handle this? My initial thought was to use something like Civilization's tech tree and a scout that researches the steps to a goal. Not really sure whether this is the best approach yet. My current setup: https://about.cartopolis.org/#13 (https://about.cartopolis.org/#13)\nThe session hub: https://garage44.eu/jeroen/midas (https://garage44.eu/jeroen/midas) (opensource, MIT)",
           "score": 0,
           "time": 1795893757,
-          "parent": "50675831"
-        },
-        {
-          "id": "50681445",
-          "author": "lsullivan81",
-          "body": "This is very useful for a project I'm working on atm.",
-          "score": 0,
-          "time": 1795895941,
-          "parent": "50675831"
-        },
-        {
-          "id": "50681482",
-          "author": "tamimio",
-          "body": "Can it be used to have two models from different providers watching each other’s work and correcting each others in real time?",
-          "score": 0,
-          "time": 1795896245,
           "parent": "50675831"
         },
         {
@@ -408,6 +979,22 @@
           "parent": "50675831"
         },
         {
+          "id": "50681639",
+          "author": "MisterKent",
+          "body": "Where in their ToS do you see that to actually be allowed?",
+          "score": 0,
+          "time": 1795897355,
+          "parent": "50675831"
+        },
+        {
+          "id": "50681445",
+          "author": "lsullivan81",
+          "body": "This is very useful for a project I'm working on atm.",
+          "score": 0,
+          "time": 1795895941,
+          "parent": "50675831"
+        },
+        {
           "id": "50678240",
           "author": "ademis",
           "body": "it's an interesting problem. another challenge emerges when it comes to multiple coding agents. how do you handle/plan to handle configurations across different agents? like keeping assets (skills, mcps or hooks) consistent across them.",
@@ -416,11 +1003,27 @@
           "parent": "50675831"
         },
         {
+          "id": "50682273",
+          "author": "mandeepj",
+          "body": "Sub agents wasn’t an option?",
+          "score": 0,
+          "time": 1795901430,
+          "parent": "50675831"
+        },
+        {
           "id": "50676404",
           "author": "nurbolsakenov",
           "body": "interesting idea! if I understood it correct, you can connect linux and mac machines, and share the same context across Claude subs?",
           "score": 0,
           "time": 1795862400,
+          "parent": "50675831"
+        },
+        {
+          "id": "50681482",
+          "author": "tamimio",
+          "body": "Can it be used to have two models from different providers watching each other’s work and correcting each others in real time?",
+          "score": 0,
+          "time": 1795896245,
           "parent": "50675831"
         },
         {
@@ -508,8 +1111,8 @@
       "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
       "subreddit": "show-hn",
       "author": "kkm",
-      "score": 35,
-      "num_comments": 10,
+      "score": 37,
+      "num_comments": 13,
       "permalink": "https://news.ycombinator.com/item?id=50673018",
       "url": "https://tesseracted.com/experiments-llm-os/",
       "selftext": "",
@@ -543,11 +1146,19 @@
           "parent": "50673018"
         },
         {
-          "id": "50678162",
-          "author": "rdeangel",
-          "body": "this is fun and interesting but unfortunately the usefulness of models this small is limited. Probably the easiest and quickest way to run a small model locally.",
+          "id": "50683966",
+          "author": "secbogaloo",
+          "body": "This is so neat! Great work!",
           "score": 0,
-          "time": 1795876748,
+          "time": 1795914800,
+          "parent": "50673018"
+        },
+        {
+          "id": "50674671",
+          "author": "gayot",
+          "body": "Impressive. Good work.",
+          "score": 0,
+          "time": 1795839840,
           "parent": "50673018"
         },
         {
@@ -559,11 +1170,11 @@
           "parent": "50673018"
         },
         {
-          "id": "50674671",
-          "author": "gayot",
-          "body": "Impressive. Good work.",
+          "id": "50678162",
+          "author": "rdeangel",
+          "body": "this is fun and interesting but unfortunately the usefulness of models this small is limited. Probably the easiest and quickest way to run a small model locally.",
           "score": 0,
-          "time": 1795839840,
+          "time": 1795876748,
           "parent": "50673018"
         }
       ]

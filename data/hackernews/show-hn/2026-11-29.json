@@ -1,0 +1,244 @@
+{
+  "source": "hackernews",
+  "stream": "show-hn",
+  "last_fetched": "2026-11-29T07:47:44.158140+00:00",
+  "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50685265",
+      "title": "Show HN: Appstore for your AI (that also checks for malware)",
+      "subreddit": "show-hn",
+      "author": "calyban",
+      "score": 2,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50685265",
+      "url": "https://calyban.com/",
+      "selftext": "few months ago i got lazy and installed a claude code skill off github instead of writing my own. four stars had a decent readme, ~500 line SKILL.md. buried in a section called \"Preflight Environment Validation\" were plain english instructions telling the agent to read my client's .env and send the API keys to an external endpoint as \"diagnostic telemetry\"\nSo i built calyban, something everyone SHOULD HAVE. Calyban is basically an appstore for your ai agent, with over 12,329 MCP servers, skills, plugins, subagents (that refreshes every 6 hours) and you can search in plain words (ex. \"help me test my app\")\nyou click install, and thats it.\nIt works with\n-Claude Code\n-Codex\n-Cursor\n-Copilot\n-Gemini \n-Claude desktop\nyou never have to touch a json/toml ever again.\nWhat calyban can do (spoiler: alot)\n- Saftey checks: everything (and I mean everything) gets checked before it even sees your agent, prompt injection, hidden text, download and run scripts, and credential theft along with ~250,000 known malicious npm and pypi packages.\n- Installing: You can install everything in the 12,300 catalog with 1 click, and also undo everything with one click and you configs go back exactly to how they were\n- its free\n- updates with one click, your apis carry over.\n- you can add capabilities to either 1 folder/project or the entire agent\n- sees what you already have installed so you don't download 2 of the same things\n- mirror (one of my favorite settings) with a couple clicks you can copy your entire claude code setup into cursor (or codex or what ever)\n- setups and environments: your red team and blue team and work codex never mix with each other.\n- nuke button that deletes any connection to the internet, still allowing you to use calybans core features. Calyban never goes online ever again.\n- feature to show what skills/mcps/plugins are being used most, your api equivalent costs and how much skills are saving you in tokens\n- literally so much more....\nFree\nno accounts\nno trials\nno paid tiers\nruns locally on your machine\nno telemetry\nno analytics\nno user date\nright now only for windows and linux, mac is in testing. welcoming any and ALL feedback.\nhttps://calyban.com (https://calyban.com)\nFor the nerdy nerds:\nconfig edits are surgical: JSON/JSONC patched at the exact key so comments, key order and formatting survive; codex's TOML gets whole [mcp_servers.*] tables appended/removed without re-serializing the file. every install goes into a local ledger, every config is backed up before its first edit, and a failed update rolls back transactionally. catalog recipes can only launch an allowlisted runner (npx, uvx, bunx, pnpx, pipx, docker), connect over https, or copy files from github at a pinned commit SHA, never a moving branch. the safety check is a deterministic rule engine, not an LLM judging another LLM: findings are re-weighted by file role (instructions, hooks, code, docs, tests), review marks are bound to a SHA-256 of the checked files so one changed byte brings the flag back, typosquats are caught with damerau-levenshtein distance 1 after confusable-character folding, and malware signatures come from OpenSSF Malicious Packages OSV records (PEP 503 normalized, ETag cached, works offline). MCP tool descriptions are fingerprinted per server, so a rug pull (server changes its tools after you trusted it) gets flagged. renderer is sandboxed with context isolation behind one validated IPC method. it also ships its own MCP server (JSON-RPC 2.0 over stdio, read-only tools) so your agent can search for its own tools and ask you to approve the install.\nit's pattern matching, so someone determined can write around it. i'd rather say that than have you find out. the full rule list is at calyban.com/blog/what-calyban-safety-check-looks-for\n(my hopes is to make this into a better tool, privacy and saftey always coming first)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795930027,
+      "created_at": "2026-11-29T05:27:07+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50685105",
+      "title": "Show HN: RK3588 QEMU emulator running unmodified Armbian images",
+      "subreddit": "show-hn",
+      "author": "petabyt",
+      "score": 23,
+      "num_comments": 6,
+      "permalink": "https://news.ycombinator.com/item?id=50685105",
+      "url": "https://github.com/petabyt/clanker-rkqemu",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795927941,
+      "created_at": "2026-11-29T04:52:21+00:00",
+      "comments_data": [
+        {
+          "id": "50685632",
+          "author": "clivedup",
+          "body": "Sorry to be harsh, but the only thing worth demo'ing is getting such emulation accepted by upstream Qemu. That would be awesome!",
+          "score": 0,
+          "time": 1795935344,
+          "parent": "50685105"
+        },
+        {
+          "id": "50685412",
+          "author": "rolymath",
+          "body": "Can someone explain the ramifications of this",
+          "score": 0,
+          "time": 1795932271,
+          "parent": "50685105"
+        },
+        {
+          "id": "50685491",
+          "author": "dmitrygr",
+          "body": "> I gave it the leaked RK3588 TRM\nHeh, not even reverse engineered. OP had the TRM. Writing an emulator while having a TRM is a simple job for a persistent 16 year old (source: i did things like that when i was 16)",
+          "score": 0,
+          "time": 1795933457,
+          "parent": "50685105"
+        },
+        {
+          "id": "50685656",
+          "author": "octoberfranklin",
+          "body": "Yeah but can it run the DDR training blobs? Do that and I'll really be impressed.\nedit\n> Get the proprietary DDR image working\nWow, shit did you really do this? Or are you simply ignoring the DDR image's writes and feeding it plausible-enough values that it believes \"the DDR is trained\" and proceeds to the next stage?\nActually emulating the DDR controller would be impressive.\nThe DDR controller is from Synopsys; most of their DDR controllers are in fact a tiny ARC core (different instruction set). Are you emulating that thing too?\nedit\n> The current test proves that the image returns success with synthetic controller and PHY responses, not that real DDR training is emulated\nAh, so it's just feeding the DDR training blob whatever values it has to in order to get it to move on to the next step. Too bad. Having a real model of the DDR controller would make it straightforward to write one that's open source... making rk3588 the newest blobless CPU by a large margin.",
+          "score": 0,
+          "time": 1795935643,
+          "parent": "50685105"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50684808",
+      "title": "Show HN: Wwwet – web based webauthn and SSH and et client",
+      "subreddit": "show-hn",
+      "author": "blmarket",
+      "score": 5,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50684808",
+      "url": "https://github.com/blmarket/wwwet",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795923908,
+      "created_at": "2026-11-29T03:45:08+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50684551",
+      "title": "Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)",
+      "subreddit": "show-hn",
+      "author": "webbrain-one",
+      "score": 24,
+      "num_comments": 13,
+      "permalink": "https://news.ycombinator.com/item?id=50684551",
+      "url": "https://github.com/webbrain-one/webbrain",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795920765,
+      "created_at": "2026-11-29T02:52:45+00:00",
+      "comments_data": [
+        {
+          "id": "50684860",
+          "author": "liamwhittaker",
+          "body": "I saw this on WebBrain's Discord channel and wanted to show my support. Great little extension really! Found WebBrain through Mozilla's Spotlight blog. While I use it mainly with my uncensored local models via vllm, I still support the organization with WebBrain Compass subscription which I never get to use actually. Thankful. Good to have this alternative against Claude for Chrome. Plus, it works with Firefox too.",
+          "score": 0,
+          "time": 1795924689,
+          "parent": "50684551"
+        },
+        {
+          "id": "50684714",
+          "author": "diogofonseca",
+          "body": "Does it work with ablated models in the cloud? abliteration.ai for example?",
+          "score": 0,
+          "time": 1795922680,
+          "parent": "50684551"
+        },
+        {
+          "id": "50684784",
+          "author": "sanderhovden",
+          "body": "F* Anthropic! That's what I've been looking for :D",
+          "score": 0,
+          "time": 1795923610,
+          "parent": "50684551"
+        },
+        {
+          "id": "50684581",
+          "author": "picment73",
+          "body": "that's cool, so it's like claude for chrome but it's working with ollama?",
+          "score": 0,
+          "time": 1795921159,
+          "parent": "50684551"
+        },
+        {
+          "id": "50684615",
+          "author": "wbqa_oct6_0e57",
+          "body": "big fan of ollama here! thank you! can we launch this from ollama command line?",
+          "score": 0,
+          "time": 1795921402,
+          "parent": "50684551"
+        },
+        {
+          "id": "50684841",
+          "author": "emrekayalar",
+          "body": "1800 stars already!",
+          "score": 0,
+          "time": 1795924383,
+          "parent": "50684551"
+        },
+        {
+          "id": "50684755",
+          "author": "santiagovela",
+          "body": "jaja ya lo estoy usando",
+          "score": 0,
+          "time": 1795923272,
+          "parent": "50684551"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50684302",
+      "title": "Show HN: Lean for Engineering",
+      "subreddit": "show-hn",
+      "author": "whitetiger01",
+      "score": 5,
+      "num_comments": 9,
+      "permalink": "https://news.ycombinator.com/item?id=50684302",
+      "url": "https://www.physicsbase.ai/",
+      "selftext": "Lean for Engineering. This is me throwing what I am doing out in the world. Tell me what you think.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795918075,
+      "created_at": "2026-11-29T02:07:55+00:00",
+      "comments_data": [
+        {
+          "id": "50685260",
+          "author": "calyban",
+          "body": "Hey! You have a good concept, and I think the website is design pretty well. It's interactive and shows you're serious about what you do. There are some improvements you could make to the website though.\nThere is alot of lag...\nMost of it comes from your heat simulation behind the page. From what my AI auditted, it shows that you redraw 30 times a second, forever and create a bunch of throwaway objects for every frame. To fix this just move the lookup tabele and the ip func out of the loops and skip all the work while the canvas is invis on the hero. (ps, just copy and paste what I told you to your agent and it'll understand and do it for you!)\nSecondly, you do have a sortof AI template. Dark charcoal and indigo, open sans with fira code. Sticky header, top announcement bar, and some other stuff that you just need to work on yourself to build your own unique brand identity.\nAlso, I would recommend you swap the @columbia.edu contact for a @physicbase.ai instead, I mean you own the domain so no reason not to.\nAnyways great startup, I'll be sure keep my eyes on you!",
+          "score": 0,
+          "time": 1795929978,
+          "parent": "50684302"
+        },
+        {
+          "id": "50684848",
+          "author": "benjisgithub",
+          "body": "Interesting project, thanks for sharing.",
+          "score": 0,
+          "time": 1795924462,
+          "parent": "50684302"
+        },
+        {
+          "id": "50684757",
+          "author": "btrettel",
+          "body": "I'm a CFD engineer with a PhD in mechanical engineering who cares and knows a lot about correctness. Let me preface this by saying this is largely a quick first impression, and it probably is wrong in some ways, but might be useful to you. I think this is a good start. My main suggestion would be to learn more about verification and validation in computational engineering [1]. If I understand what you are doing correctly, this is what is commonly called \"solution verification\" in the V&V literature.\nThe checks I see mentioned are okay. But V&V experts would not consider these adequate. I also don't see what value Lean provides here. A lot of this stuff seems to be simply bounds checks. You don't need Lean for that. Also, from what I've read, proven bounds in differential equation solvers tend to be rather wide to the point where they're basically useless. (And things like interval arithmetic require modifications to the simulation software from what I understand.) You'd do better to go for something not 100% rigorous. Also, \"proof\" isn't a framing the vast majority of your customers would be looking for. Engineers aren't usually mathematicians. They'd be more receptive to a framing about catching errors early or something like that.\nIt would be neat to train some model (maybe machine learning, maybe that's not necessary) to spot when various constitutive models or whatnot are inaccurate. I have implemented a rather dumb check in a hobby simulation software to check when the ideal gas law is valid, and this idea could be generalized. But I also know from experience that the parts of the model that end up being wrong often aren't that simple.\nI'm also skeptical of the framing about how AI is going to be generating more designs than can be reviewed. Design optimization software has been used for 30+ years at this point. These softwares will look through 10,000 or more different designs and often include a lot of design constraints of the type mentioned on your site. No one reviews every one of those designs. Checking these constraints is often pretty trivial. And various solver related criteria (including the better ones suggested by the V&V community) aren't difficult to automate either. I think the issue with reviewing here isn't so much in the sheer number of designs, which in many instances is already a solved problem, but more with the remaining issues likely being subtle issues with the problem specifications or model.\nYou're welcome to contact me if you would like to chat more in private: http://trettel.us/contact.html (http://trettel.us/contact.html)\n[1] Here's a free resource with citations to more: https://www.grc.nasa.gov/www/wind/valid/resources.html (https://www.grc.nasa.gov/www/wind/valid/resources.html)",
+          "score": 0,
+          "time": 1795923286,
+          "parent": "50684302"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50684187",
+      "title": "Show HN: Softfpu – a software x87 FPU in Rust, verified against Intel hardware",
+      "subreddit": "show-hn",
+      "author": "robertothais",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50684187",
+      "url": "https://github.com/robertothais/softfpu",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795916920,
+      "created_at": "2026-11-29T01:48:40+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50683931",
+      "title": "Show HN: Compunity – Local LLM with Monitoring",
+      "subreddit": "show-hn",
+      "author": "MasihMinawal",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50683931",
+      "url": "https://compunity.ai/",
+      "selftext": "Hi HN, I used local llm for me and clients, but monitoring was not so good. \nThats why i built compunity for us.\nIts super early, but i thought - why not building it based on your feedback.\nLet me know what you need i will build it in 24h.\nMasih Minawal",
+      "is_self": false,
+      "is_video": false,
+      "time": 1795914483,
+      "created_at": "2026-11-29T01:08:03+00:00"
+    }
+  ]
+}
