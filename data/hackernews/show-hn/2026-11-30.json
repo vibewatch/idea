@@ -1,8 +1,772 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-11-30T08:48:39.635643+00:00",
+  "last_fetched": "2026-12-01T02:50:11.015706+00:00",
   "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50706875",
+      "title": "Show HN: Simulating a 1975 dungeon board game to fix its class balance",
+      "subreddit": "show-hn",
+      "author": "someben",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50706875",
+      "url": "https://github.com/someben/dungeon-bang",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796074946,
+      "created_at": "2026-11-30T21:42:26+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50704614",
+      "title": "Show HN: Cubebot – self-hosted AI agents with their own memory and computer",
+      "subreddit": "show-hn",
+      "author": "Vicbona",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50704614",
+      "url": "https://github.com/vicotrbb/cubebot",
+      "selftext": "Hi HN. I've been building Cubebot for the past few months and wanted to share it here. It's open source (Apache-2.0) and self-hosted. The idea is simple: instead of an AI chat that forgets everything when you close the tab, you get a team of agents that live on your own infrastructure, remember what they learn, and work only with the tools you grant them.\nIt looks like just another grok bot alternative, and it is indeed! But made to run on k8s and with my opinionated way of using agent platforms.\nWhat each agent gets:\n- A name and identity of its own.\n- One permanent conversation, with no throwaway sessions.\n- A single memory shared across all its chats, rooms and tasks.\n- A persistent workspace that survives restarts, upgrades and moving to another machine.\n- Its own computer, either a KVM VM or a container, with a terminal, a browser and a desktop you can watch live.\nYou work with them in a web console that also installs as an app, on desktop and mobile.\nWhat it does today:\n- Idle agents sleep, and while they sleep they \"dream\": they tidy their memory, resolve contradictions and summarize history. You can see exactly what changed.\n- Versioned, reusable skills in a shared library, plus a shared knowledge base.\n- Talk to one agent, or mention several in a room. Build teams with an org chart.\n- Describe an outcome in Tasks, and the orchestrator splits the work across the right agents. Agents message each other, delegate and report back.\n- Scheduled routines, a calendar of every agent's runs, and voice calls from the console.\n- Any model: Anthropic, OpenAI, Gemini, Grok, OpenRouter, or local ones through Ollama, vLLM or anything OpenAI-compatible. One model per agent, with spend tracked per agent.\n- 45 connectors, including GitHub, GitLab, Google, Microsoft 365, Slack, Notion, Linear, Jira, Home Assistant, Proxmox and Prometheus, plus any MCP server. Events from them can trigger agent routines.\nOn control, since unlimited autonomy is useless in production: per-agent and per-connection grants, human approval for sensitive actions, an encrypted vault for secrets, an audit log, OIDC SSO and S3 backups.\nOn isolation: the `kvm` runtime uses a small VMM I wrote in Rust and runs each agent in its own VM, so even if an agent installs something malicious, a kernel exploit stays inside the VM. The `container` runtime runs anywhere, including macOS, but it's a weaker boundary, and the installer says so. One honest caveat: the orchestrator starts agents through the host's Docker socket, which is root-equivalent on that machine, so only install it where you'd give that access.\nInstall is `curl -fsSL https://cubebot.io/install.sh (https://cubebot.io/install.sh) | bash`, four questions with defaults. There's also a Helm chart for Kubernetes. The backend is Rust and the frontend is TanStack Start on Bun.\nIt's still early. The current goal is 100 registered agents with 25 working at once, reliably. I'd love feedback, especially on the security model, on what you'd want an agent like this to do day to day, and on anywhere the install got stuck.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796066356,
+      "created_at": "2026-11-30T19:19:16+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50704595",
+      "title": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux",
+      "subreddit": "show-hn",
+      "author": "devicedaw",
+      "score": 105,
+      "num_comments": 41,
+      "permalink": "https://news.ycombinator.com/item?id=50704595",
+      "url": "https://devicedaw.github.io/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796066294,
+      "created_at": "2026-11-30T19:18:14+00:00",
+      "comments_data": [
+        {
+          "id": "50704793",
+          "author": "anigbrowl",
+          "body": "If you're releasing a vibecoded version of some established tool (like a DAW), don't sell it on features. You need to explain up front what makes it different, and if it's free as in beer what basis there is for believing it will be maintained.\nThere are already a lot of free open source DAW projects, some of them long-running. They don't charge, they don't lock their users in, and they're built by a community so they're not dependent on the commitment of one maintainer. Without any idea of what distinguishes a new entrant to that market, it's not clear why a potential user should invest time trying it out, working around the inevitable teething problems, giving feedback or doing PRs etc.\nDevice looks nice, but why should I use it vs Ardour or any other open-source project? What sets it apart? If you can't answer this, I don't want to install it.",
+          "score": 0,
+          "time": 1796066927,
+          "parent": "50704595"
+        },
+        {
+          "id": "50706902",
+          "author": "zebproj",
+          "body": "In your first commit, there is mention of a \"reference app\" which includes binary analysis as well as screenshot analysis, with all data contained in a folder called \"reference\", which has been excluded from the repo.\nI'd be curious to know the name of this \"reference app\" to better understand the design motivations of this program.",
+          "score": 0,
+          "time": 1796075068,
+          "parent": "50704595"
+        },
+        {
+          "id": "50708193",
+          "author": "jamesfmilne",
+          "body": "Just a couple of days (daws) ago someone else also posted their vibe-coded DAW, Torqwave.\nhttps://news.ycombinator.com/item?id=50667154 (https://news.ycombinator.com/item?id=50667154)\nWe're going to be swimming in a sea of these things.",
+          "score": 0,
+          "time": 1796081070,
+          "parent": "50704595"
+        },
+        {
+          "id": "50706958",
+          "author": "bobajeff",
+          "body": "I love how people are vibe coding DAWs the way people used to create note taking apps or modal text editors.\nOne of these might come in handy for me soon when I get around to creating and editing my Yue2 music.",
+          "score": 0,
+          "time": 1796075351,
+          "parent": "50704595"
+        },
+        {
+          "id": "50705846",
+          "author": "d12345m",
+          "body": "This is a massive undertaking, regardless of any agent-assisted development processes.\nWhat are your main takeaways about building a program of this complexity, supporting multiple output targets, choosing the boundaries between your Rust, C++, and C code, etc.? I'm curious to know what you learned along the way that really surprised you.",
+          "score": 0,
+          "time": 1796070762,
+          "parent": "50704595"
+        },
+        {
+          "id": "50709409",
+          "author": "wakawaka28",
+          "body": "Pro tip: Make the name of your application searchable. \"Device\" ain't it.",
+          "score": 0,
+          "time": 1796087601,
+          "parent": "50704595"
+        },
+        {
+          "id": "50706971",
+          "author": "4ndrewl",
+          "body": "Pre-alpha?",
+          "score": 0,
+          "time": 1796075403,
+          "parent": "50704595"
+        },
+        {
+          "id": "50707872",
+          "author": "meatjuice",
+          "body": "Looks like just another soundcraft?",
+          "score": 0,
+          "time": 1796079524,
+          "parent": "50704595"
+        },
+        {
+          "id": "50704616",
+          "author": "devicedaw",
+          "body": "I made Device, a free DAW I've been using to write and mix songs. Version 0.5 just went up, so there's a download for Mac, Windows and Linux. No subscription, no paid version, and the source is open.\nIt's a normal linear studio. You record or drop in audio, write in the piano roll, mix, automate, and host your own plugins (AU on Mac, VST3 and CLAP everywhere). There are 44 instruments and effects built in, including a synth, a sampler, a drum rack and a pad sampler. You can bounce a mix or stems as WAV or MP3, or export the whole project into Ableton Live, returns and sends included. Recent releases added tempo changes, ASIO on Windows, ready-made chains and factory sounds for the synth, autosave with crash recovery, and on Linux it runs straight on ALSA when PipeWire isn't there. 0.5 added warp marker editing in the clip editor, and you can reopen Relink Missing Media from the File menu at any time.\nIt's pre-alpha, so I'll be straight about that. Some things are still missing, and the project format may still change, so keep copies of anything you care about. I build and test it on a Mac every day. Windows audio has been checked on one PC, and the Linux build hasn't run on a real sound card yet. The Mac app is signed and notarised, but Windows will ask you to run it anyway, because the Windows packages aren't signed yet.\nSite, with screenshots and the downloads: https://devicedaw.github.io/ (https://devicedaw.github.io/)\nRelease: https://github.com/devicedaw/device/releases/latest (https://github.com/devicedaw/device/releases/latest)\nSource: https://github.com/devicedaw/device (https://github.com/devicedaw/device)\nIf you try it, I'd love to know what feels wrong or missing, especially if you're on Windows or Linux.",
+          "score": 0,
+          "time": 1796066361,
+          "parent": "50704595"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50704131",
+      "title": "Show HN: Plan 9-inspired computing environment running on static GitHub Pages",
+      "subreddit": "show-hn",
+      "author": "mrelf",
+      "score": 5,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50704131",
+      "url": "https://gaidardzhiev.github.io/phosphor/",
+      "selftext": "My latest exercise in computational absurdity: an entire Plan 9-inspired distributed computing environment running on static GitHub Pages. Its kernel speaks 9P2000 even to its own devices, implements per-process name spaces, union mounts and exports entire name spaces across machines over WebRTC. It has a Venti-inspired content-addressed file system with historical snapshots, rc, rio, acme, sam, plumber, factotum and distributed CPU servers. Its own C toolchain supports everything from K&R function definitions to compound literals, targeting a custom 32-bit instruction architecture with preemptive scheduling and dynamic translation to WebAssembly. The system can even build itself from within itself. That an architecture conceived at Bell Labs decades ago can be reconstructed in an environment as hostile to systems programming as the modern browser is a testament to the remarkable quality of Plan 9's abstractions. I suspect this is not quite what GitHub Pages was designed for.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796064812,
+      "created_at": "2026-11-30T18:53:32+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50704054",
+      "title": "Show HN: Hisn (fortress) – a rootless, daemonless sandbox for harness agents",
+      "subreddit": "show-hn",
+      "author": "vmamudi",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50704054",
+      "url": "https://github.com/treeol/hisn",
+      "selftext": "Hi HN, hope you are all doing fine and this message finds you in good health.\nLike everyone else, I too work a lot with AI agents and of course encounter the one or other problem/showstoppers in certain workflows, since I created my own harness agent (wakil - https://github.com/treeol/wakil (https://github.com/treeol/wakil)) which first natively used Docker as a sandbox. Which worked pretty fine for a long time, long story short, I ended up building my own sandbox in rust. The core idea is to have a sandbox which natively has all the capabilities I needed in my workflow, heavily focused on security/auditing/logging but also performance, it starts in about 20ms and executes commands in about 7ms.\nOne functionality which I myself like the most and actually came while building hisn is having a workspace and seats.\nA hisn session is not bound to only one harness agents, but multiple agents can \"have a seat\" with it's own roles and agents know about eachother.\nSo, a hisn session allows you to work on one Repo with multiple/different harness agents at the same time.\nThis give me a huge flexibility on how I work on my own repos, this might also help one or the other in here.\nWould love to hear from anyone who has 5-10min of his valuable time to try it out!\nBR, Valon",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796064485,
+      "created_at": "2026-11-30T18:48:05+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50703886",
+      "title": "Show HN: Porch pirates kept winning, so now my Mac screams when parcels arrive",
+      "subreddit": "show-hn",
+      "author": "khordoo",
+      "score": 2,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50703886",
+      "url": "https://github.com/khordoo/parcel-delivery-alarm",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796063686,
+      "created_at": "2026-11-30T18:34:46+00:00",
+      "comments_data": [
+        {
+          "id": "50709001",
+          "author": "krypd0h",
+          "body": "TIL khordoo lives in my neighborhood most likely ;)",
+          "score": 0,
+          "time": 1796084921,
+          "parent": "50703886"
+        },
+        {
+          "id": "50705175",
+          "author": "4d4m",
+          "body": "Love this, I would also bill your building for missing packages if they have not made reasonable attempts to prevent people from taking your stuff.",
+          "score": 0,
+          "time": 1796068237,
+          "parent": "50703886"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50703816",
+      "title": "Show HN: Google Maps for Navigating Codebases",
+      "subreddit": "show-hn",
+      "author": "imayank",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50703816",
+      "url": "https://mindmap.twing.dev/transformers/drive",
+      "selftext": "A tool that explains codebases and PRs through interactive maps, animations, videos, and other visual representations.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796063367,
+      "created_at": "2026-11-30T18:29:27+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50703359",
+      "title": "Show HN: A fast, native text editor for Mac",
+      "subreddit": "show-hn",
+      "author": "michaelsjoberg",
+      "score": 2,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50703359",
+      "url": "https://peeknext.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796061477,
+      "created_at": "2026-11-30T17:57:57+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50702505",
+      "title": "Show HN: HimitsuObfuscator – Whitelist-driven C/C++ obfuscator with LLVM 17",
+      "subreddit": "show-hn",
+      "author": "mushstory",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50702505",
+      "url": "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796058307,
+      "created_at": "2026-11-30T17:05:07+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50702360",
+      "title": "Show HN: FleetML – canary rollouts and automatic rollback for on-device ML",
+      "subreddit": "show-hn",
+      "author": "fleetml",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50702360",
+      "url": "https://fleetml.dev/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796057779,
+      "created_at": "2026-11-30T16:56:19+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50702311",
+      "title": "Show HN: Glass MCP 2.0, with headless support for all platforms",
+      "subreddit": "show-hn",
+      "author": "mpd",
+      "score": 3,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50702311",
+      "url": "https://github.com/fixed-width/glass",
+      "selftext": "Heya, I just released Glass 2.0, giving agents a fully headless tool for UI development and debugging on all platforms.\nAgent harnesses can do some subset of this on their own, but frankly they are slow and clunky, and that annoys me. I want to be able to use my machine without interruptions while the robots are working.\nThere's also a companion skill called glass-drive (https://github.com/fixed-width/skills (https://github.com/fixed-width/skills)) which reduces the initial friction agents run into when learning the tools.\nI hope it helps you build great things!",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796057627,
+      "created_at": "2026-11-30T16:53:47+00:00",
+      "comments_data": [
+        {
+          "id": "50706618",
+          "author": "vivekparikh",
+          "body": "pretty useful!",
+          "score": 0,
+          "time": 1796073973,
+          "parent": "50702311"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50702136",
+      "title": "Show HN: A browser for deep work. Block distractions without a way to unblock",
+      "subreddit": "show-hn",
+      "author": "mikiyas",
+      "score": 4,
+      "num_comments": 3,
+      "permalink": "https://news.ycombinator.com/item?id=50702136",
+      "url": "https://github.com/mast-browser/mast",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796056965,
+      "created_at": "2026-11-30T16:42:45+00:00",
+      "comments_data": [
+        {
+          "id": "50706764",
+          "author": "sixtyj",
+          "body": "In this distraction-full era, this is really needed software.\nThere was a K9 software used with possibility to have a master password. So you asked someone to set up blocking locked with master password (you didn’t know the password) and if you wanted to open it, you had to wait (day/week/month) and temptation meanwhile vanished.",
+          "score": 0,
+          "time": 1796074572,
+          "parent": "50702136"
+        },
+        {
+          "id": "50702296",
+          "author": "ainerd1314",
+          "body": "Nice one I will take a look!",
+          "score": 0,
+          "time": 1796057563,
+          "parent": "50702136"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50701903",
+      "title": "Show HN: Skeg – A memory-efficient vector database and KV store written in Rust",
+      "subreddit": "show-hn",
+      "author": "lupodevelop",
+      "score": 7,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50701903",
+      "url": "https://skegdb.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796055966,
+      "created_at": "2026-11-30T16:26:06+00:00",
+      "comments_data": [
+        {
+          "id": "50708133",
+          "author": "arkg03",
+          "body": "how has your experience been with working in rust so far?",
+          "score": 0,
+          "time": 1796080825,
+          "parent": "50701903"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50701867",
+      "title": "Show HN: Fewer – I cut 86% of Claude Code tokens with the same answers",
+      "subreddit": "show-hn",
+      "author": "hazemdawahi",
+      "score": 8,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50701867",
+      "url": "https://github.com/hazemdawahi/fewer",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796055826,
+      "created_at": "2026-11-30T16:23:46+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50701857",
+      "title": "Show HN: ZAR – A new archive format with history, deduplication, encryption",
+      "subreddit": "show-hn",
+      "author": "brmmm3",
+      "score": 25,
+      "num_comments": 7,
+      "permalink": "https://news.ycombinator.com/item?id=50701857",
+      "url": "https://github.com/brmmm3/zar-rs",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796055792,
+      "created_at": "2026-11-30T16:23:12+00:00",
+      "comments_data": [
+        {
+          "id": "50709018",
+          "author": "Wicher",
+          "body": "Does it allow for padding so that the start of files can be (memory/filesystem)-page aligned? That allows for mmap-ing non-compressed members and also for reflinking in/out contents from/to the filesystem (on Linux with btrfs, XFS). With tar it's possible with some padding tricks involving PAX comments, see https://pkg.go.dev/nontrivialpursuit.org/deduptar (https://pkg.go.dev/nontrivialpursuit.org/deduptar) (mine!).\nFor any new format I'd like to have that flexibility at least in the format; the utilities can implement it later or not at all but at least the format should allow for the required alignment.",
+          "score": 0,
+          "time": 1796085017,
+          "parent": "50701857"
+        },
+        {
+          "id": "50705212",
+          "author": "luckystarr",
+          "body": "Try getting it into as many distros as possible, lest it won't have any chance of being adopted.",
+          "score": 0,
+          "time": 1796068377,
+          "parent": "50701857"
+        },
+        {
+          "id": "50707434",
+          "author": "koziserek",
+          "body": "Looks impressive.\ncan you avoid zstd?\nexiting 'pure rust' breaks the deal for me when considering to include in my project.",
+          "score": 0,
+          "time": 1796077414,
+          "parent": "50701857"
+        },
+        {
+          "id": "50708123",
+          "author": "arkg03",
+          "body": "with someone who has no idea what this product is how do you explain it? just wanna know more about this.",
+          "score": 0,
+          "time": 1796080785,
+          "parent": "50701857"
+        },
+        {
+          "id": "50705735",
+          "author": "bad_username",
+          "body": "Reminds me of restic (local storage mode), but with just one file instead of a whole repo.",
+          "score": 0,
+          "time": 1796070320,
+          "parent": "50701857"
+        },
+        {
+          "id": "50705584",
+          "author": "peter_d_sherman",
+          "body": "Parallel (and GPU, if available) compression in archivers is a highly desirable feature!",
+          "score": 0,
+          "time": 1796069749,
+          "parent": "50701857"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50701582",
+      "title": "Show HN: Dictate, an iPhone dictation keyboard that cleans up text on-device",
+      "subreddit": "show-hn",
+      "author": "satviksinha2002",
+      "score": 30,
+      "num_comments": 6,
+      "permalink": "https://news.ycombinator.com/item?id=50701582",
+      "url": "https://github.com/satviksinha/dictate",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796054670,
+      "created_at": "2026-11-30T16:04:30+00:00",
+      "comments_data": [
+        {
+          "id": "50709358",
+          "author": "donkey_brains",
+          "body": "Every single time I try to dictate a message to my friend Daniel, iPhone turns his name into “Danielle” despite the fact that I am dictating inside of my iMessage conversation with Daniel. Same thing happens when trying to greet my friend Aaron, iPhone insists I meant to call him “Erin”.\nIt makes me want to throw the damn thing through a wall.",
+          "score": 0,
+          "time": 1796087273,
+          "parent": "50701582"
+        },
+        {
+          "id": "50703942",
+          "author": "pupppet",
+          "body": "I think of abandoning my iPhone everyday just because of iOS's terrible dictation.",
+          "score": 0,
+          "time": 1796063940,
+          "parent": "50701582"
+        },
+        {
+          "id": "50705197",
+          "author": "jiehong",
+          "body": "Superwhisper and spokenly are at it improving their keyboards within their dictation apps.\nSpokenly uses its own open weight clean up model [0].\n[0]: https://spokenly.app/docs/local-model-cleanup (https://spokenly.app/docs/local-model-cleanup)",
+          "score": 0,
+          "time": 1796068319,
+          "parent": "50701582"
+        },
+        {
+          "id": "50704230",
+          "author": "browningstreet",
+          "body": "I've been trying the Hex keyboard from Anomaly but.. the keyboard part isn't great. It's not exactly the same keyboard as the default iOS one, and the differences are a little hard to live with. Curious to see if this one preserves native keyboard, or at least doesn't ship a worse one.",
+          "score": 0,
+          "time": 1796065090,
+          "parent": "50701582"
+        },
+        {
+          "id": "50705634",
+          "author": "gwerbin",
+          "body": "My current complaint with Apple is not the need for cleanup, it's that I want it to do less cleanup.\nExample: I have a contact in my phone with a name that's vaguely homophonous with a very common English word, and that name routinely ends up in dictated text instead of the word, despite the name being placed ungrammatically and the context having absolutely nothing to do with anyone I know.\nSometimes it will even dictate the correct text on the first pass, then undo its own text and replace it with nonsense!\nAnd when I try to enunciate more clearly, it just snaps to some other random word or contact name or whatever, sometimes appearing to assume I have a different accent than I do. It's infuriating.\nIt used to be annoyingly bad in other ways, but the quirks were more predictable and were easier to work around by adjusting speech patterns.\nYou'd think they could just throw a small local LLM at it.",
+          "score": 0,
+          "time": 1796069953,
+          "parent": "50701582"
+        },
+        {
+          "id": "50703652",
+          "author": "VonGuard",
+          "body": "Been waiting for this. txt-to-speech AND on-screen keyboards both absolutely suck. AI should have been making this better for a long time now, but Apple and Google seemingly don't care to.\nThanks for this.",
+          "score": 0,
+          "time": 1796062675,
+          "parent": "50701582"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50701553",
+      "title": "Show HN: Iac-bench – a benchmarking framework for LLMs on OpenTofu generation",
+      "subreddit": "show-hn",
+      "author": "chill-mdcloud",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50701553",
+      "url": "https://github.com/massdriver-cloud/iac-bench",
+      "selftext": "I made a framework for evaluating LLM performance at writing IaC (specifically OpenTofu) modules. You provide a prompt(s) and a rubric.yaml(s) and it will use models you choose to generate a module and grade the results. I've already written 6 briefs across clouds and services (S3, Cloud SQL, App Service, Aurora global, GKE, Azure storage) and have published the results. Each model gets 3 attempts and scores are averaged. The latest run included 24 models x 6 briefs x 3 attempts = 432 modules. Results are here: https://www.massdriver.cloud/llm-rankings (https://www.massdriver.cloud/llm-rankings)\nIn terms of how models are scored, 70% is mechanical score from evaluating HCL and plan outputs. The other 30% is an LLM \"judge\" that uses a published \"good OpenTofu\" doctrine to grade the modules. Prompts are intentionally left a bit vague to evaluate the expertise the LLMs use to produce a module instead of how good they are at following specific instructions, which is generally quite good.\nThe tool, all of the results and the methodology are all open source.\nDisclosure: I work at Massdriver, which is an infrastructure automation and continuous delivery platform. I've done my best to keep this tool and it's scoring independent. We simply use LLMs to generate a lot of IaC and built this to figure out which ones were the best at it and thought it would be interesting to the community.\nWrite-up and methodology: https://www.massdriver.cloud/blogs/iac-bench-2026-11-results (https://www.massdriver.cloud/blogs/iac-bench-2026-11-results)\nHappy to answer questions. I'd also love to hear from others that have done similar evaluations like this to see if there are some suggestions or requests for the prompts we evaluate and publish.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796054531,
+      "created_at": "2026-11-30T16:02:11+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50700168",
+      "title": "Show HN: Factorio but with Unreliable Components",
+      "subreddit": "show-hn",
+      "author": "zug_zug",
+      "score": 7,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50700168",
+      "url": "https://think-twice.me/public/rely/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796048200,
+      "created_at": "2026-11-30T14:16:40+00:00",
+      "comments_data": [
+        {
+          "id": "50706165",
+          "author": "deskamess",
+          "body": "how do we get a sorter on the play area?",
+          "score": 0,
+          "time": 1796071911,
+          "parent": "50700168"
+        },
+        {
+          "id": "50703319",
+          "author": "setnone",
+          "body": "appreciate music choice a lot",
+          "score": 0,
+          "time": 1796061317,
+          "parent": "50700168"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50699367",
+      "title": "Show HN: Symphony – sandboxed coding agents you manage like tickets",
+      "subreddit": "show-hn",
+      "author": "stavros",
+      "score": 41,
+      "num_comments": 13,
+      "permalink": "https://news.ycombinator.com/item?id=50699367",
+      "url": "https://symphony.stavros.io",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796044379,
+      "created_at": "2026-11-30T13:12:59+00:00",
+      "comments_data": [
+        {
+          "id": "50708680",
+          "author": "pcpliu",
+          "body": "Very nice! I tried asking claude team to add a trello-like dash to manage tons of claude code threads. https://x.com/pcp_liu/status/2110826199022797232 (https://x.com/pcp_liu/status/2110826199022797232)\nwe really need a better ux for managing tons of agents/threads",
+          "score": 0,
+          "time": 1796083375,
+          "parent": "50699367"
+        },
+        {
+          "id": "50701486",
+          "author": "oblo_mov",
+          "body": "This is a really neat idea and very well executed. Is it possible to delegate to different models as part of the ticket?",
+          "score": 0,
+          "time": 1796054205,
+          "parent": "50699367"
+        },
+        {
+          "id": "50699503",
+          "author": "stavros",
+          "body": "Hey everyone, I made this because I wanted to have my agents work async and only interrupt me when they need something. This way I can have the AI working on multiple things at the same time without having to worry about overseeing them all the time.\nThe idea (and name) was taken from OpenAI: https://github.com/openai/symphony (https://github.com/openai/symphony)",
+          "score": 0,
+          "time": 1796045130,
+          "parent": "50699367"
+        },
+        {
+          "id": "50708172",
+          "author": "arkg03",
+          "body": "This honestly feels like a really great idea to manage multiple ai agents working in Sync, take a look at google recent paper on google SIM and RSL this can help you create seamless skills or journals for your agents when you switch model.",
+          "score": 0,
+          "time": 1796080987,
+          "parent": "50699367"
+        },
+        {
+          "id": "50700910",
+          "author": "vegnus",
+          "body": "Lol! I was working on this same exact thing essentially for my work. Colleague and I were scoping it out last night. This is great, thanks, definitely going to look into this",
+          "score": 0,
+          "time": 1796052000,
+          "parent": "50699367"
+        },
+        {
+          "id": "50703684",
+          "author": "361994752",
+          "body": "Looks promising. Any plan for windows support?",
+          "score": 0,
+          "time": 1796062844,
+          "parent": "50699367"
+        },
+        {
+          "id": "50700644",
+          "author": "sznio",
+          "body": "i have been implementing the same thing over the last week but named it harmony\nyours looks way neater visually though",
+          "score": 0,
+          "time": 1796050707,
+          "parent": "50699367"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50699208",
+      "title": "Show HN: Gitto. A desktop Git client in Rust, with repos over SSH",
+      "subreddit": "show-hn",
+      "author": "coorasse2",
+      "score": 6,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50699208",
+      "url": "https://gitto.app/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796043552,
+      "created_at": "2026-11-30T12:59:12+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50699148",
+      "title": "Show HN: 15,000 HN-recommended books, 100 AI insights per book",
+      "subreddit": "show-hn",
+      "author": "xh2012",
+      "score": 13,
+      "num_comments": 4,
+      "permalink": "https://news.ycombinator.com/item?id=50699148",
+      "url": "https://books.opendb.app/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796043192,
+      "created_at": "2026-11-30T12:53:12+00:00",
+      "comments_data": [
+        {
+          "id": "50702303",
+          "author": "cognitivefilms",
+          "body": "This is really cool and a great way to get the essential points quickly. Would be nice to be able to export quote jpgs with custom backgrounds and typography.",
+          "score": 0,
+          "time": 1796057596,
+          "parent": "50699148"
+        },
+        {
+          "id": "50703628",
+          "author": "setnone",
+          "body": "very nice implementation and obviously great source, thanks for sharing!",
+          "score": 0,
+          "time": 1796062602,
+          "parent": "50699148"
+        },
+        {
+          "id": "50703908",
+          "author": "HashHishBang",
+          "body": "When people talk about deskilling or offloading important aspects of human thought to AI this is the example that I'm going to start using. 15,000 books based around however many human recommendations stemming from individual's experiences with them.\nSo we drop the original text of the recommendation. Who knows why it was suggested in the first place.\nThen we drop the actual text of the book itself. We know you weren't going to read it in the first place. You're an engineer. That's much too special to do something slow like reading.\nSo you're not going to interact with the art and you're not even bothered by why people think that this art should be interacted with in the first place. It's just \"important\" or \"culturally significant\". And you want to appear like you're important and know things that are culturally significant. People at the the dinner party might judge you if you don't have thoughts about DFW's Infinite Jest. Thankfully you don't need interority, you've got 100 ai generated insights to draw from.\nhttps://books.opendb.app/?lang=en#/video/OL2943602W/11 (https://books.opendb.app/?lang=en#/video/OL2943602W/11)\n\"Hal Incandenza is both a tennis prodigy and emotionally hypersensitive. Wallace suggests that extraordinary perception is simultaneously gift and curse, and the two are inseparable.\"\nAM has nothing on the hate I feel at this micro-instant.",
+          "score": 0,
+          "time": 1796063797,
+          "parent": "50699148"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50699112",
+      "title": "Show HN: Web app to practice piano from a MIDI file",
+      "subreddit": "show-hn",
+      "author": "AlexITC",
+      "score": 39,
+      "num_comments": 15,
+      "permalink": "https://news.ycombinator.com/item?id=50699112",
+      "url": "https://piano.alexitc.com",
+      "selftext": "While learning to play piano, I have tried a few apps that allow connecting it to get live feedback. This is fun but most apps have subscriptions involved with a limited song list + inconsistent features.\nI wanted to build one of these for a long time but never had the time, I tried AI to see how far I can go and I'm very happy with the result.\nThis works by selecting a MIDI file as input, showing falling notes over a piano (like Synthesia but on the web).\nThe most helpful feature is looping over a section which can be controlled by the piano itself (to restart the loop). This has been super helpful that I'm planning to add more shortcuts.\nThe app includes a few experiments like a sight-reading practice mode, and a song library that reads a local folder of MIDI files and cover images.\nThe main limitation is that Web MIDI needs Chrome. The UI also has too many controls.\nLinks:\n- 90s Demo video: https://youtu.be/PszlmVDgZvo (https://youtu.be/PszlmVDgZvo)\n- Source: https://github.com/AlexITC/piano-practice-app (https://github.com/AlexITC/piano-practice-app)\nFeedback welcome.\nEdit:\n - Since I posted I got extra shortcuts not shown in the demo to deal with loops (UI now shows these).\n - I got great MIDI files for trying from https://www.mutopiaproject.org/ like the demo'ed \"Rondo Alla Turca by Mozart\", also tested \"Moonlight Sonata 1st movement by Beethoven\"",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796042963,
+      "created_at": "2026-11-30T12:49:23+00:00",
+      "comments_data": [
+        {
+          "id": "50705349",
+          "author": "tarentel",
+          "body": "This looks neat but memorizing a song so you can play it guitar hero style seems like it might not be the best way to practice. It'd probably be more useful to learn to read music if you really want to play piano.",
+          "score": 0,
+          "time": 1796068826,
+          "parent": "50699112"
+        },
+        {
+          "id": "50708037",
+          "author": "mikeleeorg",
+          "body": "This is pretty cool! My daughter is learning piano and I had her try this out. She was pleasantly surprised that multiple notes could be played simultaneously. We weren't using a computer with a touchscreen, but she immediately wondered if she could view this on an iPad or her Chromebook to touch the piano keys directly. It looks like that's possible, so we'll have to try it out later.",
+          "score": 0,
+          "time": 1796080407,
+          "parent": "50699112"
+        },
+        {
+          "id": "50706576",
+          "author": "folli",
+          "body": "Is there a way to detect played notes from the microphone, e.g. when using a 'traditional' piano without Midi-output?",
+          "score": 0,
+          "time": 1796073794,
+          "parent": "50699112"
+        },
+        {
+          "id": "50705215",
+          "author": "indentit",
+          "body": "This is pretty cool, thanks for sharing! It would be even more useful if the sight reading would let me upload a MusicXML file or something. Do you plan to share the code for this please? It would be fun to play with :)",
+          "score": 0,
+          "time": 1796068382,
+          "parent": "50699112"
+        },
+        {
+          "id": "50706938",
+          "author": "k4lk",
+          "body": "really great, was just looking for something exactly like this to try and learn to read notes while also trying to play something. It would be helpful that when playing a wrong note it also showed on the sheet.",
+          "score": 0,
+          "time": 1796075271,
+          "parent": "50699112"
+        },
+        {
+          "id": "50706440",
+          "author": "derekwhee",
+          "body": "This is really cool! I play guitar and I've tried to learn sheet music a few times, and my brain just won't. I think this would be a really useful way to learn, especially being able to slow it down.",
+          "score": 0,
+          "time": 1796073203,
+          "parent": "50699112"
+        },
+        {
+          "id": "50707993",
+          "author": "Madmallard",
+          "body": "Falling notes get you nowhere.\nReal merit would be making something like Piano Marvel but improving their rendering of sheet music to be more realistic and adding feedback and visualization of dynamics.\nIt hasn't been done because it's far less useful in the long run than just learning to listen to yourself play while reading the actual sheet music and is exceedingly difficult to do.",
+          "score": 0,
+          "time": 1796080190,
+          "parent": "50699112"
+        }
+      ]
+    },
     {
       "source": "hackernews",
       "stream": "show-hn",
