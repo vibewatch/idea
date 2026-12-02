@@ -1,8 +1,558 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-01T02:50:11.015706+00:00",
+  "last_fetched": "2026-12-02T03:16:57.475492+00:00",
   "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50721775",
+      "title": "Show HN: Wow github is down",
+      "subreddit": "show-hn",
+      "author": "kindlvl",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50721775",
+      "url": "https://gitpushandpray.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796163214,
+      "created_at": "2026-12-01T22:13:34+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50720041",
+      "title": "Show HN: Theo Notes – open-source alternative to Apple Notes and Obsidian",
+      "subreddit": "show-hn",
+      "author": "jankutschera",
+      "score": 2,
+      "num_comments": 3,
+      "permalink": "https://news.ycombinator.com/item?id=50720041",
+      "url": "https://github.com/jankutschera/theonotes",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796154422,
+      "created_at": "2026-12-01T19:47:02+00:00",
+      "comments_data": [
+        {
+          "id": "50721496",
+          "author": "leoliu_builds",
+          "body": "Having --only-tags and --exclude-tags right on the MCP server is a really sensible default for people who don't want an agent rummaging through an entire personal vault.\nTwo quick architecture questions from the stack summary:\n1. Are password-locked notes automatically excluded from the SQLite FTS5 index and the MCP server even when no tag filter is passed? That seems like the biggest footgun people worry about once they connect a personal notes DB to an LLM.\n2. When theonotes mcp-server edits a section of a note that is currently open in the CodeMirror 6 WKWebView, how do you reconcile the write without resetting the cursor position or wiping the undo history?",
+          "score": 0,
+          "time": 1796161628,
+          "parent": "50720041"
+        },
+        {
+          "id": "50720052",
+          "author": "jankutschera",
+          "body": "Hi HN, I'm Jan. Theo Notes is a free, GPL-3.0 notes app for Mac, iPhone, iPad and Apple Watch. Every note is stored as the Markdown you typed, there are nested tags, wiki links, full-text search (including text in images and scanned PDFs), password-locked notes and sync through your own iCloud account.\nWhy I built it: I wanted plain-text notes that I own on every Apple device, and I wanted Claude to be able to search and edit them without copy-pasting. And I wanted it as easy to handle as possible for me, while AI can use it too. So the Mac app ships a command line tool, `theonotes`, and `theonotes mcp-server` exposes the same as an MCP server (search, read, append, edit by section, tags, attachments; optional `--only-tags` / `--exclude-tags` scoping).\nStack: Swift 6 with strict concurrency, SwiftUI and AppKit, GRDB with SQLite FTS5 for storage and search, a CodeMirror 6 editor in a WKWebView, CloudKit for sync. The repo is about 250k lines of Swift and 19k of TypeScript.\nHow it was made: I started on 2026-10-22 and wrote most of it with AI coding agents (Claude Code, Codex, Kimi and Grok), with me reviewing, testing on devices and deciding. I'm saying this up front because it's the honest answer to \"how did one person do this in five weeks\".\nLimits, so you don't have to find them: Apple-only and it needs macOS 26 / iOS 26. Sync is iCloud only (no self-hosted server yet). The CLI and MCP server are Mac-only, they need a library the app created, and there's no Homebrew formula yet. It imports from Apple Notes, Evernote, Notion, Bear, Markdown and ZIP, but it is a young app: back up first.\nIt's GPL so you can read every line; the name and icon are trademarked so forks need their own. I'd love feedback on the editor, the MCP tool design, and what breaks for you.",
+          "score": 0,
+          "time": 1796154477,
+          "parent": "50720041"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50719832",
+      "title": "Show HN: LangTown – Practice conversation in 101 languages with coaches",
+      "subreddit": "show-hn",
+      "author": "rzaleski",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50719832",
+      "url": "https://langtown.app/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796153544,
+      "created_at": "2026-12-01T19:32:24+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50718842",
+      "title": "Show HN: Fretlark – Turn Guitar Pro files into playable links",
+      "subreddit": "show-hn",
+      "author": "jscreator",
+      "score": 5,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50718842",
+      "url": "https://fretlark.com/",
+      "selftext": "Hey HN! I built Fretlark to make guitar tabs easier to practice and share! It opens GP, MusicXML, MIDI and alphaTex files.\nYou can send someone a link and they can open it without an account, slow down playback, loop sections, and solo individual tracks! There’s also a multitrack editor to make and edit your own tabs, plus setlists so you can share multiple pieces in one link.\nIt’s free and open source! You can download your tabs and self-host it too. Would love to hear what you think!\nPractice demo\nhttps://fretlark.com/view/ac915c172f09c652b28e00424afe49fd78... (https://fretlark.com/view/ac915c172f09c652b28e00424afe49fd782741136304458cc716b48673add60d)\nSetlist demo\nhttps://fretlark.com/set/9aefbb49236cf6765c1bb8dbd35249c4d11... (https://fretlark.com/set/9aefbb49236cf6765c1bb8dbd35249c4d11298d735ab8d6c2135887abcbaa130)\nSource code\nhttps://github.com/jscr3ator/Fretlark (https://github.com/jscr3ator/Fretlark)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796149332,
+      "created_at": "2026-12-01T18:22:12+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50718669",
+      "title": "Show HN: Type anything, knit a real sweater",
+      "subreddit": "show-hn",
+      "author": "hanibash",
+      "score": 11,
+      "num_comments": 3,
+      "permalink": "https://news.ycombinator.com/item?id=50718669",
+      "url": "https://artspark.ai/knit",
+      "selftext": "Hey HN, this site makes custom knit sweater designs from your search or a photo on the spot. They're real jacquard-knitted sweaters fulfilled by Printful.\nI've been fascinated with making physical goods with AI art for a while. I built generator and chat UI prototypes in the past, but they felt slow and tedious.\nEventually I realized a regular shop is the best interface. But this required making generation really fast so it feels like search results and not prompting.\nI had to use the fastest LLM and image generation models available and tune them with prompt optimization to bring the quality up to par.\nAlso, creating mockups via API was way too slow, so I had to create my own mockup generation to create accurate previews in milliseconds.\nThe last step is quantization of colors for the 4 yarn limit, and mapping the generated artwork to the front, back and sleeve knit templates.\nExcited to see the awesome and wild designs you come up with!",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796148626,
+      "created_at": "2026-12-01T18:10:26+00:00",
+      "comments_data": [
+        {
+          "id": "50722400",
+          "author": "vunderba",
+          "body": "> I had to use the fastest LLM and image generation models available and tune them with prompt optimization to bring the quality up to par.\nNice job. You seem to have achieved a good balance between speed/quality balance because something like SDXL Turbo, while obviously generating images in nearly real time, has such poor contextual understanding that any kind of complex design would produce pretty subpar results. OOC, what model did you end up settling on (Flux.2 Klein, Z-Image Turbo, etc.)?",
+          "score": 0,
+          "time": 1796166745,
+          "parent": "50718669"
+        },
+        {
+          "id": "50721101",
+          "author": "goobatrooba",
+          "body": "Hi, congrats on launching and seemingly managing to put in place a very interesting pipeline! Prompt to sweater is one step more on the path to\"you wouldn't download a car\".\nBut one big questgestion from me: why don't you show a single real photo? Every image on the site seems to be AI generated, so how can anyone be sure the sweaters turn out as advertised/designed? Show some examples of people wearing the sweater they designed in the real world - or at least design next to actual product. That would be the biggest and best sales pitch.\nPersonally I'm also curious on what the knitting technology is - do you have some very advanced automated loom? Or do you contract someone to custom-make each (so presumably a bigger company that is accustomed to custom, and has the loom tech)?",
+          "score": 0,
+          "time": 1796159678,
+          "parent": "50718669"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50718504",
+      "title": "Show HN: DecisionX - An inference benchmark for Decision Models",
+      "subreddit": "show-hn",
+      "author": "jawadamin",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50718504",
+      "url": "https://github.com/SemiAnalysisAI/InferenceX/pull/5304",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796147943,
+      "created_at": "2026-12-01T17:59:03+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50717383",
+      "title": "Show HN: I needed one font in 12 languages and couldn't find it",
+      "subreddit": "show-hn",
+      "author": "yarick314",
+      "score": 2,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50717383",
+      "url": "https://yofont.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796143863,
+      "created_at": "2026-12-01T16:51:03+00:00",
+      "comments_data": [
+        {
+          "id": "50717752",
+          "author": "Fargo521",
+          "body": "Very useful service. I did unique font for my product on different languages in few minutes.",
+          "score": 0,
+          "time": 1796145350,
+          "parent": "50717383"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50717316",
+      "title": "Show HN: Tachlon, fast gantt chart component",
+      "subreddit": "show-hn",
+      "author": "remster",
+      "score": 2,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50717316",
+      "url": "https://tachlon.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796143610,
+      "created_at": "2026-12-01T16:46:50+00:00",
+      "comments_data": [
+        {
+          "id": "50717348",
+          "author": "remster",
+          "body": "Tachlon is a \"blazingly fast\" MIT licensed gantt chart component written in Rust/WASM leveraging GPU, picture Microsoft Project in an embeddable component in your web application (browser). Fully featured (44 of the 48 features in the README's comparison), highly customizable. It is meant to be an alternative to other gantt components like Bryntum and Syncfusion. It should be particularly effective in large schedules, we have tested it pretty extensively with generated 50K task schedules.\nI was getting a ride back from a 10 day Vipassana retreat with a friend in the car who was writing a comprehensive construction software platform. He mentioned the challenges he was seeing with modern scheduling software in the browser. This made me immediately think of leveraging Rust/WASM/GPU in the browser for speed.\nI have been on many projects where performance was left to the end or, after reaching a certain performance target, subsequent changes resulted in degradation. The idea of waiting for performance optimization to the end (avoid premature optimization) may apply less in AI assisted scenarios. Our speed harness allowed us to freely add features, make changes and catch performance regressions. Also, it made our performance \"north star\" non-discretionary.\nTachlon was built completely with AI assistance leveraging my agent platform (WARM: https://daveremy.github.io/warm/ (https://daveremy.github.io/warm/)) and software factory implementation (Agent Scrum: https://daveremy.github.io/agent-scrum/ (https://daveremy.github.io/agent-scrum/)). My job was really product manager/staff engineer for both Tachlon and the infrastructure building it.\nThe biggest thing it can't do yet is edit resources, the next thing we are building. We focused initially on speed and scheduling. It is also missing resource leveling/workload view, and split tasks (the README has the full list).\nI originally planned to have a commercial license but, frankly, with what is happening in AI development, especially what I witness with our own productivity, I don't see a sustainable business model selling software. I may be wrong about that but I would like to get Tachlon out there to provide value and to learn.\nWhat I really want out of this is for Tachlon to provide real world value and usage. If you have a real schedule in P6 (XER) or Project (saved as XML) it would be great if you try opening it at https://app.tachlon.com (https://app.tachlon.com) (read in your browser, not sent anywhere). Send back what breaks or looks wrong (GitHub issue or here). Or try embedding it in an application. Or participate if you are interested!\nSite: https://tachlon.com (https://tachlon.com)\nCode: https://github.com/innerstacklabs/tachlon (https://github.com/innerstacklabs/tachlon)\nTry it: https://app.tachlon.com (https://app.tachlon.com)\nVideo (34 s): https://tachlon.com/media/launch.mp4 (https://tachlon.com/media/launch.mp4)",
+          "score": 0,
+          "time": 1796143728,
+          "parent": "50717316"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50715512",
+      "title": "Show HN: Subscriber.dev – open-source alternative to Loops",
+      "subreddit": "show-hn",
+      "author": "henryball",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50715512",
+      "url": "https://github.com/kanbn/subscriber.dev",
+      "selftext": "Hey HN,\nI run an open-source alternative to Trello called Kan (https://kan.bn (https://kan.bn)).\nI didn't want to pay Loops or Customer.io prices for onboarding emails and a monthly changelog so I built my own.\nIt sends through your own account with Resend, Postmark, SES or Cloudflare so you're not locked into a single provider.\nYou can self host it, or use the cloud version if you don't want to manage your own infra (free up to 1000 subscribers).\nRepo -> https://github.com/kanbn/subscriber.dev (https://github.com/kanbn/subscriber.dev)\nCloud -> https://subscriber.dev (https://subscriber.dev)\nI’d love feedback, bug reports, or any feature suggestions!",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796135540,
+      "created_at": "2026-12-01T14:32:20+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50715415",
+      "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+      "subreddit": "show-hn",
+      "author": "santiago-pl",
+      "score": 59,
+      "num_comments": 33,
+      "permalink": "https://news.ycombinator.com/item?id=50715415",
+      "url": "https://gomodel.enterpilot.io/",
+      "selftext": "In April 2026 I launched GoModel on HN. GoModel was 4-month-old project those days and nobody used it in prod. I'm grateful for the warm and enthusiastic reactions.\nToday GoModel has 145K+ docker pulls, 45+ contributors. Some companies decided to migrate from LiteLLM or OmniRoute.\nWait - what is AI gateway ?\nIt's software for governing AI - you route all your traffic through it, and you can measure every dollar spend, observe every request, set-up budgets, rate limits, or block anything with guardrails. Also, with an AI gateway you can talk to all providers / models with one dialect - OpenAI-compatible API or Anthropic-compatible API.\nWhat did we ship since April ?\nMCP proxy, guardrails, plugin system, messages/Anthropic-compatible api, rate limits, LiteLLM migration command, 25+ new providers, early enterprise version, and more.\nThis year:\n- LiteLLM was compromised two times\n- PortkeyAI stopped maintaining the open-source project after being acquired by Palo Alto Networks\n- TensorZero stopped operating and return the money to investors\nI believe that there is still a huge need for a fast, reliable, AI gateway on the market. Also, I believe that GoModel is the fastest AI gateway on the market with a reasonable set of features as of today. I run an open-source self-reproducible benchmark. Some people ask about it during my first Show HN post (link below).\nIn comparison to LiteLLM:\n- 17x smaller docker image (23 MB vs 396 MB)\n- 26x lower p50 latency (gateway overhead)\n- consumes 23x less memory\nThere is still long way ahead, today I'd like to ask - what's stopping you from giving a chance to it in prod? I'd appreciate any feedback\nLinks:\nGitHub: https://github.com/ENTERPILOT/GoModel/ (https://github.com/ENTERPILOT/GoModel/)\nApril thread: https://news.ycombinator.com/item?id=47849097 (https://news.ycombinator.com/item?id=47849097)\nBenchmark: https://github.com/ENTERPILOT/ai-gateway-reproducible-benchm... (https://github.com/ENTERPILOT/ai-gateway-reproducible-benchmark)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796135092,
+      "created_at": "2026-12-01T14:24:52+00:00",
+      "comments_data": [
+        {
+          "id": "50718752",
+          "author": "pavelmelnichuk",
+          "body": "Shameless plug, I didn't know your existed and had been working on basically similar project called Relay, it's possibly a little larger image but has some other bells and whistles like a model I trained to categorize each request, plus laya capability etc https://github.com/anchorshell/relay (https://github.com/anchorshell/relay)\nHonestly it doesn't really matter that much whichever gateway someone uses. It's SO HELPFUL in terms of analyzing agentic harness issues, just to be open up an exact llm call and see what the hell did my agent send the llm just now? oh - right thats why that weird answer happened. let's fix it.",
+          "score": 0,
+          "time": 1796148966,
+          "parent": "50715415"
+        },
+        {
+          "id": "50721864",
+          "author": "honkliu",
+          "body": "The point about opening up an exact LLM call to debug agent harnesses is the underrated one. Most of the pain I've hit building agent tooling wasn't model quality, it was not being able to see what the harness actually sent - a stale tool schema, context that got truncated, a system prompt that drifted between turns. A gateway that logs the real request is worth more than most eval frameworks.\nCurious how you handle the case where the gateway itself becomes the thing you're debugging. Do you have a way to bypass it for a single request without changing client config?",
+          "score": 0,
+          "time": 1796163590,
+          "parent": "50715415"
+        },
+        {
+          "id": "50719205",
+          "author": "Deukhoofd",
+          "body": "How does it compare to Bifrost? I've been using that for a while, and I've been rather happy with it.\nhttps://github.com/maximhq/bifrost (https://github.com/maximhq/bifrost)",
+          "score": 0,
+          "time": 1796150838,
+          "parent": "50715415"
+        },
+        {
+          "id": "50720049",
+          "author": "sroerick",
+          "body": "Hey just wanted to say thanks! Sounds up gomodel a few weeks ago and I've been very happy with it.",
+          "score": 0,
+          "time": 1796154460,
+          "parent": "50715415"
+        },
+        {
+          "id": "50719713",
+          "author": "newtonapple",
+          "body": "Isn't LiteLLM moving to Rust? https://docs.litellm.ai/rust-migration (https://docs.litellm.ai/rust-migration).",
+          "score": 0,
+          "time": 1796153050,
+          "parent": "50715415"
+        },
+        {
+          "id": "50717512",
+          "author": "EDM115",
+          "body": "I've been following this project ever since the previous post. And while I won't use it right now, I'll keep an eye on this, once I have more local AI set up and I use more providers :)",
+          "score": 0,
+          "time": 1796144416,
+          "parent": "50715415"
+        },
+        {
+          "id": "50716838",
+          "author": "qmarchi",
+          "body": "How does something like this compare to agentgateway, which is built on envoy?",
+          "score": 0,
+          "time": 1796141617,
+          "parent": "50715415"
+        },
+        {
+          "id": "50720980",
+          "author": "igorzij",
+          "body": "please consider updating HN banner on the repo pointing to the latest HN post (this one). it currently points to an old one",
+          "score": 0,
+          "time": 1796158906,
+          "parent": "50715415"
+        },
+        {
+          "id": "50723407",
+          "author": "bilbo-b-baggins",
+          "body": "Why would I use this over bifrost?",
+          "score": 0,
+          "time": 1796172122,
+          "parent": "50715415"
+        },
+        {
+          "id": "50720893",
+          "author": "AyishikD",
+          "body": "Hi, congratulations on your growth. As far as my knowledge umm providers cache kinda differently like claude defaults at 5 mins and openai longer and cache occurs on hitting same prefix. If by chance it falls back or switches mid session whole cache lost and next req is costly. So umm gomodel keeps a session pinned to one provider or show cache hit rate per route?",
+          "score": 0,
+          "time": 1796158500,
+          "parent": "50715415"
+        },
+        {
+          "id": "50720953",
+          "author": "igorzij",
+          "body": "cool!",
+          "score": 0,
+          "time": 1796158796,
+          "parent": "50715415"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50714436",
+      "title": "Show HN: KeepThread – Sync ChatGPT/Claude chats into Obsidian locally in-place",
+      "subreddit": "show-hn",
+      "author": "JackieBoomBoomB",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50714436",
+      "url": "https://keepthread.jianlanzhiwei.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796130131,
+      "created_at": "2026-12-01T13:02:11+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50714430",
+      "title": "Show HN: GTM Skills – open-source go-to-market skills for Claude Code",
+      "subreddit": "show-hn",
+      "author": "AlexRST",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50714430",
+      "url": "https://github.com/getrunbase/gtm-skills",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796130093,
+      "created_at": "2026-12-01T13:01:33+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50714429",
+      "title": "Show HN: Sealpaste – browser dev tools that flag API keys in what you paste",
+      "subreddit": "show-hn",
+      "author": "fruitbasketlabs",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50714429",
+      "url": "https://sealpaste.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796130086,
+      "created_at": "2026-12-01T13:01:26+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50713619",
+      "title": "Show HN: Litmus NVR – Local AI NVR that follows people across your cameras",
+      "subreddit": "show-hn",
+      "author": "audi0615",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50713619",
+      "url": "https://litmusnvr.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796124894,
+      "created_at": "2026-12-01T11:34:54+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50713581",
+      "title": "Show HN: A GUI for polishing the text your coding agent writes",
+      "subreddit": "show-hn",
+      "author": "rane",
+      "score": 199,
+      "num_comments": 93,
+      "permalink": "https://news.ycombinator.com/item?id=50713581",
+      "url": "https://draftmux.raine.dev/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796124590,
+      "created_at": "2026-12-01T11:29:50+00:00",
+      "comments_data": [
+        {
+          "id": "50718528",
+          "author": "dofm",
+          "body": "I want to say I like it. But I've just read the readme, which I presume they tested it on?\nAssuming they did: while the specific phrasing is less annoying, the shape of the text is still unmistakably AI:\n> A draft runs on the agent of the session it came from: pi sessions continue on pi and Claude Code sessions on Claude Code. To draft Claude Code sessions on pi instead, converted from the transcript, set Backend to pi in Settings, globally or for one directory. For a single draft, ask the skill (/draftmux PR description, on pi) or pass --backend pi or --backend claude to draftmux open. A draft stays on the agent it was created with.\n> Errors and crash reports go to draftmux.log in ~/Library/Application Support/Draftmux on macOS, ~/.local/share/Draftmux on Linux and ~\\.local\\share\\Draftmux on Windows. Once the log passes 1 MB, the app moves it to draftmux.log.1 on its next start.\nEven this paragraph:\n>Draftmux is an editor built for iterating on a message with an agent. Hand the message off from Claude Code or pi, and it opens next to a live preview of how it will look on GitHub, in Slack or wherever it's going. Edit it by hand, rewrite a selection with one click, or ask an agent forked from your session for changes in chat. When it's ready, tell your original agent it's done, and it uses the text exactly as you left it.\nThe shape, density, paragraph length consistency: it all just reads like it was written by a good LLM, and people can feel that and will be tired by it. It's better but it's not good.\nThe terrible truth of text is that if you want your readers to care about what you think, you have to write it the way you want them to read it.",
+          "score": 0,
+          "time": 1796148059,
+          "parent": "50713581"
+        },
+        {
+          "id": "50715724",
+          "author": "zdc1",
+          "body": "I didn't know we were still fussing over this stuff enough to need a dedicated tool for it.\nI recently had to get into the weeds for a customer-facing document, but day-to-day I just prompt \"use terse and information-dense prose with a bit of a narrative flow\" and call it a day. For me the docs are basically just a representation of the code, and as long as it's structured and direct, I'm not going to pick at sentence phrasing.",
+          "score": 0,
+          "time": 1796136725,
+          "parent": "50713581"
+        },
+        {
+          "id": "50716569",
+          "author": "tarkin2",
+          "body": "Conveying your thoughts in the written form is a valuable intellectual skill. Letting this skill degrade will not serve yourself or society well.",
+          "score": 0,
+          "time": 1796140740,
+          "parent": "50713581"
+        },
+        {
+          "id": "50713918",
+          "author": "plorntus",
+          "body": "Cool concept, I usually just get Claude (or whatever) to create a simple HTML file/artifac allowing me to annotate whatever needs annotating in a way that makes sense for the content.\nThis allows for more flexible rendering of the content itself. For example, instead of being \"limited\" to markdown or html, it can support whatever is needed such as if I'm making a webgl game it can render the UI with the message in it.",
+          "score": 0,
+          "time": 1796126900,
+          "parent": "50713581"
+        },
+        {
+          "id": "50715257",
+          "author": "Deukhoofd",
+          "body": "I typically just use the SimpleEnglish skill, which already gets rid of most annoying Claude language traits.\nhttps://github.com/AminBlg/SimpleEnglish (https://github.com/AminBlg/SimpleEnglish)",
+          "score": 0,
+          "time": 1796134372,
+          "parent": "50713581"
+        },
+        {
+          "id": "50721915",
+          "author": "leoliu_builds",
+          "body": "Forking the session specifically for the draft is the smartest design call here. Trying to edit a PR description or release note in the same terminal thread where you just spent 40 minutes debugging usually bloats the main context window with wordsmithing turns, and the agent keeps drifting back to mentioning every dead-end refactor it tried along the way. Showing the actual target formatting (GitHub vs Slack vs plain text) right beside it also catches broken markdown and escaped characters before they hit a public thread.",
+          "score": 0,
+          "time": 1796163822,
+          "parent": "50713581"
+        },
+        {
+          "id": "50714065",
+          "author": "leosang",
+          "body": "if you are on claude, the draft runs in its own fork of your session wihout your hooks, mcp servers or other settings, but it still loads the claude.md files and rules your session had, plus env and apikeyhelper from your user settings.json. so writing style rules in claude.md carry over and a hook that checks your pr text doesn't. On windows it also needs CC's native installer, the npm package won't work:https://github.com/raine/draftmux#how-it-works-with-claude-c... (https://github.com/raine/draftmux#how-it-works-with-claude-code)",
+          "score": 0,
+          "time": 1796127797,
+          "parent": "50713581"
+        },
+        {
+          "id": "50715351",
+          "author": "stevendeluth",
+          "body": "I use gauzzaDocs:\nhttps://mattgauzza.github.io/gauzzaDocs/ (https://mattgauzza.github.io/gauzzaDocs/)",
+          "score": 0,
+          "time": 1796134774,
+          "parent": "50713581"
+        },
+        {
+          "id": "50714264",
+          "author": "FinnKuhn",
+          "body": "What am I missing here? This seems to offer the same capabilities as the Claude Plugin for VS Code, which is already quite nice for writing in LaTeX or markdown.",
+          "score": 0,
+          "time": 1796129020,
+          "parent": "50713581"
+        },
+        {
+          "id": "50717713",
+          "author": "fasouto",
+          "body": "Same itch here :) I usually rewrite most of what Claude writes because I hate Claudish language. So I built Callout (https://github.com/fasouto/callout (https://github.com/fasouto/callout)) a Mac app where I mark up the text the same way a teacher corrects an essay: strike, replace, insert, comment...\nThe marks go back to Claude Code as feedback, it's a bit different than this\nDemo gif -> https://raw.githubusercontent.com/fasouto/callout/main/docs/... (https://raw.githubusercontent.com/fasouto/callout/main/docs/demo.gif)",
+          "score": 0,
+          "time": 1796145197,
+          "parent": "50713581"
+        },
+        {
+          "id": "50715259",
+          "author": "jdright",
+          "body": "interesting, but it is a bit sad that people are focusig on specific harnesses. There are a lot more out there than Claude, Codex and Pi. Creating tooling that strictly requires specific harness has been very counter productive, instead we should strive to be tooling unaware as much as possible, then just provide a skill to teach agents how to use it.",
+          "score": 0,
+          "time": 1796134380,
+          "parent": "50713581"
+        },
+        {
+          "id": "50714037",
+          "author": "fschuett",
+          "body": "I made something similar, but for code review: https://imgur.com/CKv75vb (https://imgur.com/CKv75vb)\nBased on my previous manual experiments: https://imgur.com/a/ZRg5x7t (https://imgur.com/a/ZRg5x7t)\nBut I haven't shipped it yet, hope to be done by Christmas",
+          "score": 0,
+          "time": 1796127627,
+          "parent": "50713581"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50713008",
+      "title": "Show HN: Age of Empires II HD decompiled to C++, playable in the browser",
+      "subreddit": "show-hn",
+      "author": "shellbear",
+      "score": 13,
+      "num_comments": 13,
+      "permalink": "https://news.ycombinator.com/item?id=50713008",
+      "url": "https://shellbear.me/aoe2/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796119971,
+      "created_at": "2026-12-01T10:12:51+00:00",
+      "comments_data": [
+        {
+          "id": "50721762",
+          "author": "zero-sharp",
+          "body": "I actually tried to install the original AoE2 from disk on a Windows 11 machine recently. It just doesn't run anymore. Aside from emulation or getting an older machine, what other options are there?\nI'm not even sure it would run at a playable speed through emulation.",
+          "score": 0,
+          "time": 1796163107,
+          "parent": "50713008"
+        },
+        {
+          "id": "50714976",
+          "author": "mdrzn",
+          "body": "Very cool! I'm trying to do the same for The Sims 1 Complete Collection (just a few MBs of data) but it's taking a loooooong time (and the last 15% is the longest part).",
+          "score": 0,
+          "time": 1796133035,
+          "parent": "50713008"
+        },
+        {
+          "id": "50718027",
+          "author": "roshin",
+          "body": "out of curiosity, I've seen many of these Claude projects that transpile code. how much human intervention is there? is this simply a matter of running Fable overnight and getting a working project, or is this done in pieces with human involvement?",
+          "score": 0,
+          "time": 1796146319,
+          "parent": "50713008"
+        },
+        {
+          "id": "50717794",
+          "author": "nprateem",
+          "body": "Christ. I get that it's vibe coded but don't you at least want people to get past the first 3 sentences without vomiting due to the obvious Claudisms?",
+          "score": 0,
+          "time": 1796145547,
+          "parent": "50713008"
+        }
+      ]
+    },
     {
       "source": "hackernews",
       "stream": "show-hn",
