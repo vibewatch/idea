@@ -1,8 +1,789 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-03T07:59:25.965679+00:00",
+  "last_fetched": "2026-12-04T08:05:45.801092+00:00",
   "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50752947",
+      "title": "Show HN: Marble3 – a 3D game engine for the web",
+      "subreddit": "show-hn",
+      "author": "benoit-hirbec",
+      "score": 3,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50752947",
+      "url": "https://marble3.dev/",
+      "selftext": "Marble3 is a lightweight open-source 3D game engine for building games that run directly in the browser. It combines TypeScript and Three.js with Bullet physics running as WebAssembly. It comes with a player controller for desktop and touch input, voxel terrain generation, and a DOM-based HUD.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796334531,
+      "created_at": "2026-12-03T21:48:51+00:00",
+      "comments_data": [
+        {
+          "id": "50757779",
+          "author": "rushabhyeole03",
+          "body": "nice gaame",
+          "score": 0,
+          "time": 1796371165,
+          "parent": "50752947"
+        },
+        {
+          "id": "50755842",
+          "author": "gnawbit",
+          "body": "Looks solid. Pairing Three.js with Bullet via Wasm for voxel terrain makes a lot of sense—curious how the physics performance holds up when generating larger chunks?",
+          "score": 0,
+          "time": 1796353319,
+          "parent": "50752947"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50752786",
+      "title": "Show HN: Flash your Philips Hue lights when Claude Code finishes or needs input",
+      "subreddit": "show-hn",
+      "author": "lurkingllama",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50752786",
+      "url": "https://github.com/michaeldmueller/hue-claude",
+      "selftext": "I built a little Claude Code plugin to help me notice if Claude is waiting for input from me on a task. Or just to give me a reminder to check my terminal.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796333694,
+      "created_at": "2026-12-03T21:34:54+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50751206",
+      "title": "Show HN: OSS Lakeserve, subsecond SQL on the Iceberg tables you have",
+      "subreddit": "show-hn",
+      "author": "vsunderland",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50751206",
+      "url": "https://github.com/contrastdata/lakeserve",
+      "selftext": "Hi, I'm Victor one of the co-founders of Contrast.\nOur team built Lakeserve and open-source analytical database for open table foramts because we kept seeing that realtime (sub-second) analytics options required moving a secondary copy of the data custom formats (Clickhouse MergeTree, StarRocks, etc...) or some sort of proprietary vendor lock-in (Lakehouse//RT, Snowflake native tables). We're super excited to open-source it today! [1]\nWe did a lot of interesting work to get it to the performance numbers which we're super proud of. [2]\nJust for some highlights on TPC-DS SF-1000 (geomean, 64 vcpu), using their managed formats\n 3.55x over Databricks SQL Serverless\n 2.52x over Snowflake Gen2\n 1.66x over open-source ClickHouse on MergeTree\n\n(always take db benchmarks with a grain of salt so please look at our reproduction steps, also open source [3])\n- It speaks Spark Connect, so you can point any Spark Connect client at it and run SQL and DataFrame queries against our Rust engine (built on a heavily modified fork of DataFusion at its core).\n- You can run it single node even on a laptop or scale it across a cluster.\n- Some optimizations we did to improve efficiency across queries: two users can ask different questions and still do a lot of the same work. If one queries this week’s orders and another queries last week’s, both may build the same hash table for the join against customers. Lakeserve can recognize a recurring join and reuse that hash table across queries. New orders can arrive and the customer build is still useful. [4]\n- There’s also a lot of work to save before query execution starts (really important for making subsecond on Iceberg a reality). We significantly pipeline and cache Iceberg metadata work. Lakeserve caches the decoded table metadata, manifest lists, and manifests. So even if the next agent asks a completely different question, the planner can apply its new filters to metadata already in memory instead of fetching and decoding the same manifests from S3 again [5].\n- There's a lot more cool stuff too, take a look at the repo!\nIf you want to try it, the quickstart walks through creating a local Iceberg table and querying it from PySpark [6].\n[1] https://github.com/contrastdata/lakeserve (https://github.com/contrastdata/lakeserve)\n[2] https://contrastdb.com/bench (https://contrastdb.com/bench)\n[3] https://github.com/contrastdata/lakeserve-benchmarks/blob/ma... (https://github.com/contrastdata/lakeserve-benchmarks/blob/main/REPRODUCE.md)\n[4] https://github.com/contrastdata/lakeserve/blob/main/docs/per... (https://github.com/contrastdata/lakeserve/blob/main/docs/performance-tuning.md#reuse-of-computed-results)\n[5] https://github.com/contrastdata/lakeserve/blob/main/docs/con... (https://github.com/contrastdata/lakeserve/blob/main/docs/configuration.md#iceberg)\n[6] https://github.com/contrastdata/lakeserve#run-a-local-databa... (https://github.com/contrastdata/lakeserve#run-a-local-database)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796326369,
+      "created_at": "2026-12-03T19:32:49+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50750751",
+      "title": "Show HN: Hup – A persistent terminal multiplexer for Mac & iOS",
+      "subreddit": "show-hn",
+      "author": "polytap",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50750751",
+      "url": "https://greaterexpanse.com/hup/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796324571,
+      "created_at": "2026-12-03T19:02:51+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50750116",
+      "title": "Show HN: Mallard 1.0 – Qwen 3.8 with 5.2x smaller KV cache, similar performance",
+      "subreddit": "show-hn",
+      "author": "jibsil",
+      "score": 9,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50750116",
+      "url": "https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796321891,
+      "created_at": "2026-12-03T18:18:11+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50749041",
+      "title": "Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator",
+      "subreddit": "show-hn",
+      "author": "ssalbdivad",
+      "score": 41,
+      "num_comments": 12,
+      "permalink": "https://news.ycombinator.com/item?id=50749041",
+      "url": "https://arktype.io/docs/blog/3.0",
+      "selftext": "ibrary author here!\nsince our last major release, agentic dev has drastically shifted the trade offs between a purely dynamic library import and an extra build step that can optimize bundle size and startup time.\narktype 3.0's headline feature is `@ark/aot`, which allows users to opt into a precompilation process that fully leverages the capabilities of our set-theoretic type system to output JS that is 15x faster to validate, 21x smaller and 63x quicker to start than Zod 4.\nin our internal tests, agents have generally been successful in one shotting a migration, so testing it out on a branch is cheap!\nwould love to hear your thoughts and answer any questions.\nthanks,\nDavid",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796318140,
+      "created_at": "2026-12-03T17:15:40+00:00",
+      "comments_data": [
+        {
+          "id": "50757657",
+          "author": "cptmurphy",
+          "body": "Great library but nowadays I use effect schema",
+          "score": 0,
+          "time": 1796370361,
+          "parent": "50749041"
+        },
+        {
+          "id": "50756420",
+          "author": "faangguyindia",
+          "body": "LLMs tend to be comparatively worse at TypeScript, JavaScript, and Python compared to Rust, which has far less code in the training corpus.\nIn our test we found rust > java/c# > php > python > go > javascript",
+          "score": 0,
+          "time": 1796358220,
+          "parent": "50749041"
+        },
+        {
+          "id": "50754853",
+          "author": "Benjamin_Dobell",
+          "body": "I tried ArkType a couple of years ago and really like the idea but ran into limitations pretty fast compared to the TypeScript compiler. Specifically, I make extensive use of mapped types to enforce through-out the codebase that introducing something new into the codebase immediately raises errors everywhere that new thing needs to be plugged in. Was already powerful for humans, but is even more so with LLMs. Has there been any movement on mapped types?",
+          "score": 0,
+          "time": 1796345706,
+          "parent": "50749041"
+        },
+        {
+          "id": "50752483",
+          "author": "jadbox",
+          "body": "ArkType is one of my favorite things in Typescript. It's elegent, reasonably terse, and fully utilizes the capabilities of Typescript to do things that is nearly impossible in other languages to do safely.",
+          "score": 0,
+          "time": 1796331962,
+          "parent": "50749041"
+        },
+        {
+          "id": "50752677",
+          "author": "Cu3PO42",
+          "body": "I'm particular excited for how well this plays with Bun's new AOT. One of the biggest hurdles for me where runtime codegen for type validation.",
+          "score": 0,
+          "time": 1796333084,
+          "parent": "50749041"
+        },
+        {
+          "id": "50753590",
+          "author": "0x696C6961",
+          "body": "I've mostly stayed away from ArkType because of the compile times. But I wonder if that still makes sense with the Go rewrite.",
+          "score": 0,
+          "time": 1796338116,
+          "parent": "50749041"
+        },
+        {
+          "id": "50751967",
+          "author": "question9876",
+          "body": "Is this related to ArkTS in any way?",
+          "score": 0,
+          "time": 1796329827,
+          "parent": "50749041"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50748684",
+      "title": "Show HN: Macotron – Good-looking Mac menu bar plugins with QuickJS, agent-ready",
+      "subreddit": "show-hn",
+      "author": "statico",
+      "score": 7,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50748684",
+      "url": "https://macotron.statico.io/",
+      "selftext": "Hi folks,\nI got tired of keeping ~15 little mac utilities and dealing with idiosyncrasies, constant updates, bugs that devs wouldn't fix, and things that just didn't look good.\nI used to use Hammerspoon, xBar/SwiftBar, Rectangle, Stay.app, Raycast, a fan control thing, an upcoming meeting bar thing, CPU/GPU meter, calendar. Those apps either felt clunky or painful to configure (Lua, Bash, Raycast's awful npm/React thing), or didn't fit in with the look of macOS, or had \"works as intended\" bugs that I had to live with.\nAnd I realized, why not just make a simple Swift app with JS plugins with a really clean API, and then point a coding agent at it? So I did that, and it's called Macotron. It's all Swift/Appkit, each plugin is a single JavaScript file that runs on QuickJS-ng -- no Node, no npm, no build step. Just save a file and it reloads in a second or so. ~75 example plugins come with it (both menu bars and quick-search command plugins), and it supports community plugins by searching for GitHub projects with a tag.\nAnd for AI-forward people, the plugins folder has an AGENTS.md that describes the API. Just open your favorite coding agent in that dir and say something like, \"make the battery icon turn red when I'm under 20%\" and it'll just work.\nRight now I've got menu bar plugins for weather, meetings, my webcam light, screen sharing, now-playing, calendar, fan control, audio output destination, battery monitoring. I use the quick search for files and apps and CleanShot commands, and I have lots of hotkeys configured for common apps and other plugin controls. It's all configurable!\n(Note: You need to reload plugins manually or turn on Hot Reload during development. Plugin changes, even official ones, get scanned for deceptive/malicious code using Apple Intelligence. This prevents something nasty from writing a malicious Macotron plugin without your review.)\nThere's no account system and it's MIT licensed. You can `brew install statico/tap/macotron` or download a codesigned release from https://macotron.statico.io (https://macotron.statico.io)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796316898,
+      "created_at": "2026-12-03T16:54:58+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50748193",
+      "title": "Show HN: What each Mexican consulate asks in income for a residence visa",
+      "subreddit": "show-hn",
+      "author": "phillipmex",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50748193",
+      "url": "https://mexico-residency-guide.vercel.app/consulates",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796315041,
+      "created_at": "2026-12-03T16:24:01+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50748159",
+      "title": "Show HN: 3–5x faster inference for computer vision models, fastforks",
+      "subreddit": "show-hn",
+      "author": "kleinicke",
+      "score": 6,
+      "num_comments": 3,
+      "permalink": "https://news.ycombinator.com/item?id=50748159",
+      "url": "https://github.com/kleinicke/fastforks",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796314946,
+      "created_at": "2026-12-03T16:22:26+00:00",
+      "comments_data": [
+        {
+          "id": "50748197",
+          "author": "kleinicke",
+          "body": "I ported more than 600 model configurations to a faster PyTorch version. To further speed it up, I added custom CUDA kernels.\nPopular models like depth anything 3 are this way 5 times faster, while requiring only 40% of the memory. Segment Anything 3 is 2.4 times faster or dinov3-vitl16 is 3.4 times faster. Most models get a speedup in the range 3-5x.\nAll models also have comfyui nodes, are tested at Windows and Linux and even have a MLX port to run faster on Apple devices. ONNX and TensorRT export works for all models, that are not blocked by bugs within TensorRT. The Custom CUDA Kernels often offer similar speed like TensorRT without the drawback that you need to compile it beforehand for a given image size. They get downloaded when required and don’t require additional installed libraries. The required memory is also often smaller with library than with tensorrt.\nThe complete list of all the models and their speedups you can get here: fastforks.dev/models",
+          "score": 0,
+          "time": 1796315057,
+          "parent": "50748159"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50747906",
+      "title": "Show HN: Even More Gestures – Mac trackpad gestures with presets for 60 apps",
+      "subreddit": "show-hn",
+      "author": "parterburn",
+      "score": 21,
+      "num_comments": 4,
+      "permalink": "https://news.ycombinator.com/item?id=50747906",
+      "url": "https://github.com/parterburn/even-more-gestures",
+      "selftext": "Hey HN...I'm Paul Arterburn and I've been dabbling in software for a few decades now. I built this tool to scratch my own itch: after relying so heavily on BetterTouchTool and spending so much time setting it up, I wanted a way to expand my most used gestures to every app I use (and then easily share my setup as I've found it to be a huge productivity hack over the years).\nIt's intentionally opinionated: twist to change tabs, pinch to close and spread to open tabs, 4-finger swipes for sidebars, 3-finger click to open links in a new tab.\nI've always built on the web, and Claude has made it way too easy (and fun) to expand that skillset to native apps. I open-sourced this one, because I've always wanted a way to share these added gestures with coworkers who kept asking how I move around my Mac so quick.\nThe download link is at the top of the repo and requires accessibility permissions (it can't be in the app store because it uses the private multitouch framework). Lmk if I missed any obvious presets to include...the full list to scan is here: https://paularterburn.com/even-more-gestures/#apps (https://paularterburn.com/even-more-gestures/#apps)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796314058,
+      "created_at": "2026-12-03T16:07:38+00:00",
+      "comments_data": [
+        {
+          "id": "50751124",
+          "author": "komodo99",
+          "body": "This is really neat. Here I thought I was the only one who twisted to change browser tabs.\nSuggestion gesture(s), along with the twist tabs, I bind three finger swipe down to close a tab and three up to restore last closed tab. Maybe they'd be of interest to others as an option?",
+          "score": 0,
+          "time": 1796326070,
+          "parent": "50747906"
+        },
+        {
+          "id": "50749331",
+          "author": "gnicholas",
+          "body": "This seems really cool. I have my Mac hooked up to a large TV so there's a lot of screen real estate to cover when I'm going for menus or tapping on small targets. It's awesome to be able to next/previous using a simple gesture. Some of these things I used to do using keyboard shortcuts, but I find it's faster with a gesture — especially when the keyboard shortcut would require both hands.\nThis is going up there with MenuMeters as something I install on a new computer right out of the box.",
+          "score": 0,
+          "time": 1796319055,
+          "parent": "50747906"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50747517",
+      "title": "Show HN: Firakit, 793 two-tone SVG icons and name-based SVG avatars",
+      "subreddit": "show-hn",
+      "author": "firaslatrach",
+      "score": 3,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50747517",
+      "url": "https://firicon.vercel.app",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796312797,
+      "created_at": "2026-12-03T15:46:37+00:00",
+      "comments_data": [
+        {
+          "id": "50748343",
+          "author": "timvdalen",
+          "body": "Looks cool! I had to look at the GitHub library to find the license, which is pretty important for kits like this.\nI'd suggest putting that somewhere on the website as well, like in the popup.",
+          "score": 0,
+          "time": 1796315598,
+          "parent": "50747517"
+        },
+        {
+          "id": "50750593",
+          "author": "kobecupens",
+          "body": "Very usefull! Nice share",
+          "score": 0,
+          "time": 1796323815,
+          "parent": "50747517"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50746660",
+      "title": "Show HN: Fuck it – how I surrendered my privacy to agents",
+      "subreddit": "show-hn",
+      "author": "frabjoused",
+      "score": 18,
+      "num_comments": 7,
+      "permalink": "https://news.ycombinator.com/item?id=50746660",
+      "url": "https://dthree.github.io/posts/surrendered-my-privacy-to-agents/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796309793,
+      "created_at": "2026-12-03T14:56:33+00:00",
+      "comments_data": [
+        {
+          "id": "50755898",
+          "author": "saulpw",
+          "body": "Love it, I think you could release this as an AI-book, like a distilled seed of all the good choices you made while building this system, that someone else (like me) could feed to my setup to incorporate a similar system.",
+          "score": 0,
+          "time": 1796353730,
+          "parent": "50746660"
+        },
+        {
+          "id": "50756776",
+          "author": "kinduff",
+          "body": "Love all the available links, good attention to detail\nPS: Your NSA agent must be having a blast",
+          "score": 0,
+          "time": 1796361935,
+          "parent": "50746660"
+        },
+        {
+          "id": "50749955",
+          "author": "pipkin",
+          "body": "I've given me clanker to the info it needs to help me handle my mail and all my projects. Result: complete AI-assisted project management from my inbox, only have to every now and then click an 'OK' button in my Claude app.",
+          "score": 0,
+          "time": 1796321313,
+          "parent": "50746660"
+        },
+        {
+          "id": "50754571",
+          "author": "cantalopes",
+          "body": "I'm afraid i can't let you watch the tv, Dave",
+          "score": 0,
+          "time": 1796343936,
+          "parent": "50746660"
+        },
+        {
+          "id": "50748735",
+          "author": "pupskipper",
+          "body": "you’ve opened the door and let HAL straight into your home and I’m here for it",
+          "score": 0,
+          "time": 1796317102,
+          "parent": "50746660"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50746400",
+      "title": "Show HN: Who owes whom in the AI buildout, mapped from SEC filings",
+      "subreddit": "show-hn",
+      "author": "rykam",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50746400",
+      "url": "https://data.beetl.io/ai-bubble/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796308750,
+      "created_at": "2026-12-03T14:39:10+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50746009",
+      "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
+      "subreddit": "show-hn",
+      "author": "zener79",
+      "score": 137,
+      "num_comments": 52,
+      "permalink": "https://news.ycombinator.com/item?id=50746009",
+      "url": "https://github.com/giovantenne/nixorium",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796307312,
+      "created_at": "2026-12-03T14:15:12+00:00",
+      "comments_data": [
+        {
+          "id": "50747284",
+          "author": "Hasz",
+          "body": "I have personally seen this idea be rebuilt about 10 different times, but I like it :)\nEg MAAS, Satellite for the older, commercially relevant versions.\nIt usually goes Netboot/PXE -> base/golden image for general config, -> some flavor off one-off customize (eg insert one user ssh keys), then boot and monitor until repeat.\nI think golden image generation is an ugly problem, and a IaC/declarative process that NixOS provides is a good fix. A few things that are missing, imo:\n1. non-privileged account management. gracefully providing, degrading, and escalating sudoers on a linux system is not so easy.\n2. time-to-machine is slow; a reimage takes a while. A reasonable compromise is thin clients booting ephermeral VMs or containers, but perhaps not a good fix here.\n3. Drift -- if you give users sudoer, config will drift. Reconciling it is not easy or obvious, especially if they remove your agent. Ansible is OK here.\n4. setup: most people (and even some agents because of lack of feedback loop) suck at debugging network failures related to PXE, and stuff like dhcp relay is a PITA to setup. It gets worse if your machines do not have IPMI/OOB management. Cheap KVM would be a nice integration.",
+          "score": 0,
+          "time": 1796311978,
+          "parent": "50746009"
+        },
+        {
+          "id": "50747557",
+          "author": "dpz",
+          "body": "I adopted Nixos this year for my day to day driver and absolutely love it. I don't have a use case for fleet management atm but curious how people are using it in scale in production environments. I'm planning to spend some time over Christmas migrating my home lab set up to it would be interested to see people's approaches",
+          "score": 0,
+          "time": 1796312921,
+          "parent": "50746009"
+        },
+        {
+          "id": "50752264",
+          "author": "__MatrixMan__",
+          "body": "I'd love to see universities adopt this kind of curation and publish it widely.\nI attend a no-name local college. Took a bioinformatics class. It was great, I learned a ton, but students were more or less on their own to manage their environment and it took up more than 50% of class time just working their way through conda hell.\nMuch better would be something like this:\n> Ok class, we'll be using the 2025 Harvard Bioinfo Environment, so click this link and it'll set you up with a VM that's configured the way Harvard likes to do it.",
+          "score": 0,
+          "time": 1796331044,
+          "parent": "50746009"
+        },
+        {
+          "id": "50753574",
+          "author": "hankbond",
+          "body": "I think leaning into the use case of teachers-classroom is smart and really lets you optimize for that. I would focus on that and not let it drift into a generalized fleet management tool.",
+          "score": 0,
+          "time": 1796338057,
+          "parent": "50746009"
+        },
+        {
+          "id": "50748905",
+          "author": "stcg",
+          "body": "A tool in the same space that's worth mentioning is DAWO-Sextant (https://codeberg.org/DAWO/DAWO-Sextant (https://codeberg.org/DAWO/DAWO-Sextant)). It is still experimental but I use it to manage a small fleet of laptops and it works quite well",
+          "score": 0,
+          "time": 1796317681,
+          "parent": "50746009"
+        },
+        {
+          "id": "50747726",
+          "author": "sogoh",
+          "body": "This software is a little bit like a remote control assistance software, but it support controlling massive PCs at sometime. Also, that is more like a supervisor, can connect to each others and exchange the information with others. However, I think these kind of software is quite common in market.",
+          "score": 0,
+          "time": 1796313492,
+          "parent": "50746009"
+        },
+        {
+          "id": "50750317",
+          "author": "evanjrowley",
+          "body": "I'm looking forward to the day when I can present my personal solution so other people might be able to leverage it. My NixOS fleet consists of roughly two dozen hosts and spanning a wide range of roles.\nI need to work on finding a better level of abstraction. For example, changing my default Gnome keyboard shortcuts results in a huge CI test validating things like my Mikrotik provisioning automation, ZFS-backed impermanence, and whether or not my Mistral AI keys still work.\nThe fact that it can do all this is amazing but my use of LLMs have really turned it into a kind of beast.",
+          "score": 0,
+          "time": 1796322714,
+          "parent": "50746009"
+        },
+        {
+          "id": "50753652",
+          "author": "gmmachine",
+          "body": "I like to see projects that use Netboot/PXE; Netboot/PXE is a powerful tool in production.",
+          "score": 0,
+          "time": 1796338429,
+          "parent": "50746009"
+        },
+        {
+          "id": "50749185",
+          "author": "ericcumbee",
+          "body": "That brings back high school. I think the name of the program was Altiris Visions or something like that. Where the Teacher could see our screens and even black out our screens.",
+          "score": 0,
+          "time": 1796318603,
+          "parent": "50746009"
+        },
+        {
+          "id": "50752473",
+          "author": "oliverhastings",
+          "body": "A NixOS fleet manager already in daily use at a school is a nice real-world signal - clean work.",
+          "score": 0,
+          "time": 1796331895,
+          "parent": "50746009"
+        },
+        {
+          "id": "50749074",
+          "author": "LelouBil",
+          "body": "I know my old IT school in France, EPITA, is also using nixos in the labs. Also using torrenting to propagate updates",
+          "score": 0,
+          "time": 1796318280,
+          "parent": "50746009"
+        },
+        {
+          "id": "50747524",
+          "author": "eniac111",
+          "body": "And this is mine :) https://getbor.dev/ (https://getbor.dev/)",
+          "score": 0,
+          "time": 1796312812,
+          "parent": "50746009"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50744619",
+      "title": "Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust",
+      "subreddit": "show-hn",
+      "author": "Sid_Lmao",
+      "score": 91,
+      "num_comments": 75,
+      "permalink": "https://news.ycombinator.com/item?id=50744619",
+      "url": "https://github.com/hyscaler/HyScribe",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796300880,
+      "created_at": "2026-12-03T12:28:00+00:00",
+      "comments_data": [
+        {
+          "id": "50744979",
+          "author": "bovermyer",
+          "body": "I'm curious, why do a drop-in replacement instead of something that has a migration tool?\nA lot of WordPress sites rely on plugins for core functionality, and I don't see a pathway for those to work with this. Not in a drop-in fashion, anyway. How would that work?",
+          "score": 0,
+          "time": 1796302891,
+          "parent": "50744619"
+        },
+        {
+          "id": "50746874",
+          "author": "_pdp_",
+          "body": "I wonder what the motivation was for rewriting it in Rust. It doesn't make sense to me.\nRust doesn't automatically prevent web application bugs caused by unsafe string concatenation or poor input validation. It doesn't prevent bugs in business logic or access controls either.",
+          "score": 0,
+          "time": 1796310556,
+          "parent": "50744619"
+        },
+        {
+          "id": "50745277",
+          "author": "pier25",
+          "body": "Probably +80% of WP sites would be a lot better with a static site.",
+          "score": 0,
+          "time": 1796304324,
+          "parent": "50744619"
+        },
+        {
+          "id": "50747105",
+          "author": "bzmrgonz",
+          "body": "I think what we need is a migration tool, something that can crawl and scrape pages and rebuild them in an ai friendly stack. My brt is on astro with vanilla css and/or htmx. All these stacks and frameworks were built prior to ai to facilitate clumsy human builders. I think we can safely outsource the toilet and time consuming task of writing html(x) to ai now.",
+          "score": 0,
+          "time": 1796311295,
+          "parent": "50744619"
+        },
+        {
+          "id": "50748598",
+          "author": "hk1337",
+          "body": "I had this thought but with Rails instead a couple of years ago but never made anything of it. Anything to get Wordpress off PHP and let PHP advance without dragging Wordpress behind it.\nAll the various plugins is an issue though, because you'd either still need to handle PHP or recreate all main plugin functionality.",
+          "score": 0,
+          "time": 1796316576,
+          "parent": "50744619"
+        },
+        {
+          "id": "50745215",
+          "author": "monkey_monkey",
+          "body": "At some point people are going to realise that WP Core is the smallest part of WP - the plugin ecosystem is what matters.",
+          "score": 0,
+          "time": 1796304064,
+          "parent": "50744619"
+        },
+        {
+          "id": "50744662",
+          "author": "Sid_Lmao",
+          "body": "Please note that this is still an early stage build by me and my team. Would appreciate the viewers to take a jab at this!",
+          "score": 0,
+          "time": 1796301090,
+          "parent": "50744619"
+        },
+        {
+          "id": "50748071",
+          "author": "emrekayalar",
+          "body": "A Rust drop-in for WordPress is a bold take - curious how it handles themes and plugins.",
+          "score": 0,
+          "time": 1796314682,
+          "parent": "50744619"
+        },
+        {
+          "id": "50746894",
+          "author": "scottydelta",
+          "body": "Once HyScribe is stable, I will add it to https://tarvis.io (https://tarvis.io) catalog and it will be available as a one click install and run",
+          "score": 0,
+          "time": 1796310624,
+          "parent": "50744619"
+        },
+        {
+          "id": "50745214",
+          "author": "baalimago",
+          "body": "Does it support psql?",
+          "score": 0,
+          "time": 1796304062,
+          "parent": "50744619"
+        },
+        {
+          "id": "50745137",
+          "author": "hadi77ir",
+          "body": "Rust + LLM = I have no idea what I am doing.",
+          "score": 0,
+          "time": 1796303702,
+          "parent": "50744619"
+        },
+        {
+          "id": "50745338",
+          "author": "SidLais",
+          "body": "so php plugins just don't run? readme says they need porting to their wasm runtime and no popular one is ported yet, and anything not on a default block theme gets served with twenty twenty-five. calling that drop-in is a stretch https://github.com/hyscaler/HyScribe#readme (https://github.com/hyscaler/HyScribe#readme)",
+          "score": 0,
+          "time": 1796304597,
+          "parent": "50744619"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50742379",
+      "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
+      "subreddit": "show-hn",
+      "author": "nonadhocproblem",
+      "score": 268,
+      "num_comments": 88,
+      "permalink": "https://news.ycombinator.com/item?id=50742379",
+      "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796285271,
+      "created_at": "2026-12-03T08:07:51+00:00",
+      "comments_data": [
+        {
+          "id": "50743646",
+          "author": "orlp",
+          "body": "I'm also working on a better compression algorithm. It decompresses up to 6x faster than zstd while having roughly the same compression ratio and compression speed. Especially the latter misa77 suffers on, e.g. zstd -2 compresses at 350 MB/s on lzbench on AMD (https://inikep.github.io/lzbench/ (https://inikep.github.io/lzbench/)), while misa77 sits at ~10 MB/s for a similar rate.\nMy reference implementation is also written in (almost entirely safe) Rust, which I honestly think is a table-stakes requirement for a new compression algorithm anno 2026. With all the recent attacks on insecure compression implementations I think introducing a new compression algorithm written in a memory-unsafe language is a non-starter.\nHoping to have a release-ready version at the end of December, when I have some more time to polish it.",
+          "score": 0,
+          "time": 1796294071,
+          "parent": "50742379"
+        },
+        {
+          "id": "50743796",
+          "author": "weitendorf",
+          "body": "I'm gonna try this later. I just got a 5x (single core, 5MB/s) - 10x (dual core 10MB/s) speedup on brotli in the last few days. It's been really surprising to realize how much storage and traffic bandwidth is going to waste because of unoptimized transit.\nbrotli -11 is so slow nobody probably uses it right now but at 10x speed it actually becomes pretty ok. It's a more efficient encoding than zstd (and gzip by far) at their max compression settings.\nHaven't got a writeup yet but: https://claude.ai/share/0e8bf6c0-6d64-4a34-8f97-37ccbae19732 (https://claude.ai/share/0e8bf6c0-6d64-4a34-8f97-37ccbae19732)\nBrotli/zstd are kind of in a class of their own in my view because of their direct browse integration and support. That's why I focused on brotli specifically. Didn't know so many others on hn were also working on this rn.\nI actually just did it in x86_64 but if you start there it's trivial to wrap that in C/Go/etc these days. Here's the Go+C shim: https://claude.ai/share/57ddeb9a-36bf-4690-99d5-621147b15a77 (https://claude.ai/share/57ddeb9a-36bf-4690-99d5-621147b15a77)",
+          "score": 0,
+          "time": 1796295238,
+          "parent": "50742379"
+        },
+        {
+          "id": "50744129",
+          "author": "powturbo",
+          "body": "Daily Multiplatform benchmarks available at: https://github.com/powturbo/TurboBench/blob/master/turbobenc... (https://github.com/powturbo/TurboBench/blob/master/turbobench_/benchmark.md)\nmis77, zxc, zstd, minlz, ...\nTurboBench Compression Benchmark : https://github.com/powturbo/TurboBench (https://github.com/powturbo/TurboBench)",
+          "score": 0,
+          "time": 1796297331,
+          "parent": "50742379"
+        },
+        {
+          "id": "50746979",
+          "author": "zX41ZdbW",
+          "body": "Tested it on real datasets: https://github.com/ClickHouse/ClickHouse/pull/137004#issueco... (https://github.com/ClickHouse/ClickHouse/pull/137004#issuecomment-7382718209)",
+          "score": 0,
+          "time": 1796310878,
+          "parent": "50742379"
+        },
+        {
+          "id": "50755396",
+          "author": "tnelsond4",
+          "body": "This is amazing. I had a web app that uses zstd and converting it to misa77ec makes it load quite a bit faster and the files are a little smaller. The wasm binaries are also smaller for the encoder, a bit smaller for the decoder maybe, let me double check.",
+          "score": 0,
+          "time": 1796349942,
+          "parent": "50742379"
+        },
+        {
+          "id": "50745485",
+          "author": "iagiagiag",
+          "body": "Thanks for your work. I have an even more specific need which is to compress billions of very small messages (<200 chars). Zstd is currently giving the best results (ratio ~1:3). Can your algorithm handle that well with a dictionary?",
+          "score": 0,
+          "time": 1796305220,
+          "parent": "50742379"
+        },
+        {
+          "id": "50743552",
+          "author": "icauroboros",
+          "body": "Interesting, I was looking for something like this about few months ago for my own \"write-once, read-many\" case optimized delta based store library https://github.com/icauro/Gutch (https://github.com/icauro/Gutch), but there was not much other than lz4 and zstd.\nI would like to test it, if there are rust bindings for it.",
+          "score": 0,
+          "time": 1796293330,
+          "parent": "50742379"
+        },
+        {
+          "id": "50744560",
+          "author": "numericOverflow",
+          "body": ">Slow compression is the obvious tradeoff that we make to achieve the above.\nSo what is your observed compression speed penalty vs benchmarks? This is understandable, but please show your counterbalance to achieve these decomp benefits.",
+          "score": 0,
+          "time": 1796300539,
+          "parent": "50742379"
+        },
+        {
+          "id": "50753312",
+          "author": "xpct",
+          "body": "Anyone got any good write-ups on how modern compressors work, or where the speed is coming from?",
+          "score": 0,
+          "time": 1796336483,
+          "parent": "50742379"
+        },
+        {
+          "id": "50744087",
+          "author": "prymitive",
+          "body": "> write-once, read-many niche\nIs that really a niche?",
+          "score": 0,
+          "time": 1796297088,
+          "parent": "50742379"
+        },
+        {
+          "id": "50747752",
+          "author": "manlymuppet",
+          "body": "I would like to see more metrics involving time taken for compression.\nOne can always set the preset level in zstd or other similar compressors to high numbers, but the result is usually unusably slow.",
+          "score": 0,
+          "time": 1796313569,
+          "parent": "50742379"
+        },
+        {
+          "id": "50743769",
+          "author": "Someone",
+          "body": "So, is the speedup specific to the compression format or can (parts of) it applied to the zstd code base, too? If so, how much would that speed up zstd? At what cost (CPU load, memory usage)?",
+          "score": 0,
+          "time": 1796295043,
+          "parent": "50742379"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50741720",
+      "title": "Show HN: Custom X64-86 Operating System Written from Scratch",
+      "subreddit": "show-hn",
+      "author": "adrianbyte",
+      "score": 24,
+      "num_comments": 9,
+      "permalink": "https://news.ycombinator.com/item?id=50741720",
+      "url": "https://github.com/adriantips/boltossource",
+      "selftext": "hi hn, decided to post about my operating system, BoltOS. its an x64-86 hobby os written completley from scratch for desktop, and orange pi zero3 (ARM version using U-Boot). Its about 170K lines of code, and ai-assisted, but only about 10%, the website and some of the UI on the desktop version (im bad at ui and react design lol), all of the rest is written by hand from me. Im hoping to get some support with it and i would love suggestions on what i should add next. the domain is boltos.dev, and github is at github.com/adriantips/boltossource.\nthank you.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796280672,
+      "created_at": "2026-12-03T06:51:12+00:00",
+      "comments_data": [
+        {
+          "id": "50757293",
+          "author": "anilgulecha",
+          "body": "Can this go unkernel style and boot on a browser (wasm compile?) For 14mb this gives way lot more.\n(Also is this posix underneath?)",
+          "score": 0,
+          "time": 1796366867,
+          "parent": "50741720"
+        },
+        {
+          "id": "50743489",
+          "author": "mrelf",
+          "body": "Awesome work. I would love to see Plan9 style of per-process namespaces so network, framebuffer, and remote resources can be mounted directly into private file hierarchies via syscalls analogus to bind() mount() and rfork().",
+          "score": 0,
+          "time": 1796292824,
+          "parent": "50741720"
+        },
+        {
+          "id": "50749826",
+          "author": "gus_massa",
+          "body": "Clicky https://github.com/adriantips/boltossource (https://github.com/adriantips/boltossource)",
+          "score": 0,
+          "time": 1796320810,
+          "parent": "50741720"
+        },
+        {
+          "id": "50756814",
+          "author": "DocJade",
+          "body": "> ai-assisted, but only about 10%\nx_to_doubt.png",
+          "score": 0,
+          "time": 1796362401,
+          "parent": "50741720"
+        }
+      ]
+    },
     {
       "source": "hackernews",
       "stream": "show-hn",
@@ -37,8 +818,8 @@
       "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
       "subreddit": "show-hn",
       "author": "dellarb",
-      "score": 17,
-      "num_comments": 7,
+      "score": 49,
+      "num_comments": 32,
       "permalink": "https://news.ycombinator.com/item?id=50740889",
       "url": "https://github.com/dellarb/registreasy",
       "selftext": "I wanted somewhere to push my own Docker images and pull them from my other hosts. The registries I tried were either bare cli and complex config file driven or full fruit complex permission based systems.\nRegistreasy sits in the middle. Set two passwords in Docker Compose: one for the account that pushes images and one for the read-only account your other hosts use to pull them. You can also allow pulls without a password if that suits your setup.",
@@ -48,11 +829,19 @@
       "created_at": "2026-12-03T04:53:34+00:00",
       "comments_data": [
         {
-          "id": "50742169",
-          "author": "linsomniac",
-          "body": "This looks nice.\nAnother option is Zot: https://zotregistry.dev/v2.1.23/ (https://zotregistry.dev/v2.1.23/)\nWe've been running it for ~4 months and it's worked great; it's a single executable and they give you a systemd unit file to kick it off.",
+          "id": "50749002",
+          "author": "jeffcarter",
+          "body": "If you want something easier to build on, I've built a series of OCI related libraries here: https://github.com/ohseeeye/oci (https://github.com/ohseeeye/oci) with some examples of how to build a standalone registry here: https://github.com/ohseeeye/registry (https://github.com/ohseeeye/registry).\nYou could easily run this without nginx then. I built this based on years of headaches running distribution at Docker Hub. I'm slowly working to apply some of the performance and configuration changes back to upstream (~50% faster, 90% less allocations, 100% spec compliant) but it's going to take some time.",
           "score": 0,
-          "time": 1796283790,
+          "time": 1796317972,
+          "parent": "50740889"
+        },
+        {
+          "id": "50744999",
+          "author": "meander_water",
+          "body": "Why not just use the official docker registry image? -https://hub.docker.com/_/registry (https://hub.docker.com/_/registry)\n $ docker run -d -p 5000:5000 --restart always --name registry registry:3",
+          "score": 0,
+          "time": 1796303013,
           "parent": "50740889"
         },
         {
@@ -72,6 +861,30 @@
           "parent": "50740889"
         },
         {
+          "id": "50744347",
+          "author": "vasiliyasp",
+          "body": "Am I right that this is a normal Docker registry from the client’s point of view, right? So after docker login registry:5000 -u push I can push/pull exactly like with Docker Hub, and the only special part is the two-account setup on the server side?",
+          "score": 0,
+          "time": 1796298992,
+          "parent": "50740889"
+        },
+        {
+          "id": "50743707",
+          "author": "jamesmstone",
+          "body": "I have always thought it should be possible to put an OCI image on a static webhost, but never looked in to it. ie if you put the right files on gihub pages, s3 or similar you could in theory `docker pull` from it. So I am a fan of simple OCI image registry options",
+          "score": 0,
+          "time": 1796294676,
+          "parent": "50740889"
+        },
+        {
+          "id": "50742169",
+          "author": "linsomniac",
+          "body": "This looks nice.\nAnother option is Zot: https://zotregistry.dev/v2.1.23/ (https://zotregistry.dev/v2.1.23/)\nWe've been running it for ~4 months and it's worked great; it's a single executable and they give you a systemd unit file to kick it off.",
+          "score": 0,
+          "time": 1796283790,
+          "parent": "50740889"
+        },
+        {
           "id": "50741418",
           "author": "Helmut10001",
           "body": "I use Gitlab CE locally, which also comes with a Container Registry. However, even tuned down via parameters, a minimal Gitlab consumes at least 2-3 GB of memory these days, so having something more lightweight is really good. I transitioned all my CI&CD jobs to my internal network, behind VPN, and it makes maintaining and deploying websites really effortless and efficient, without the security implications of running Gitlab in the open.",
@@ -85,6 +898,22 @@
           "body": "Very curious what makes this one different than zot and oci registry.",
           "score": 0,
           "time": 1796281148,
+          "parent": "50740889"
+        },
+        {
+          "id": "50742461",
+          "author": "q2dg",
+          "body": "Having to run it via Docker Compose is a no-go for me: I use Podman",
+          "score": 0,
+          "time": 1796285790,
+          "parent": "50740889"
+        },
+        {
+          "id": "50743278",
+          "author": "yuzzuwo",
+          "body": "does it clean up old tags",
+          "score": 0,
+          "time": 1796291370,
           "parent": "50740889"
         }
       ]
