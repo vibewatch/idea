@@ -1,7 +1,7 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-06T07:56:59.534884+00:00",
+  "last_fetched": "2026-12-06T20:47:12.007235+00:00",
   "posts": [
     {
       "source": "hackernews",
@@ -62,7 +62,7 @@
       "title": "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
       "subreddit": "show-hn",
       "author": "johnpolacek",
-      "score": 27,
+      "score": 30,
       "num_comments": 2,
       "permalink": "https://news.ycombinator.com/item?id=50778122",
       "url": "https://d20bench.com",
@@ -192,8 +192,8 @@
       "title": "Show HN: Ibex a C++ engine for Polars and standalone DSL",
       "subreddit": "show-hn",
       "author": "Bootvis",
-      "score": 25,
-      "num_comments": 7,
+      "score": 28,
+      "num_comments": 8,
       "permalink": "https://news.ycombinator.com/item?id=50776426",
       "url": "https://ibexlang.org/polars.html",
       "selftext": "IbexEngine is an alternative execution engine for Polars, using an approach similar to cuDF's. Write a lazy Polars pipeline, collect() them with the IbexEngine() and get a Polars DataFrame:\n from ibex_polars import IbexEngine\n\n df = query.collect(engine=IbexEngine()) # df: pl.DataFrame\n\nThe results below are against Polars 2.2 streaming:\n- h2o groupby: 2.2x faster on 1 core, 1.6x on 8\n- PDS-H SF-10: 5–8% faster (total 6.53s vs 6.83s on 8 cores)\n- h2o joins: 27% faster on 1 core, 13% slower on 8\nOf 3,519 queries from Polars' test suite, 2,320 match Polars exactly. The remaining 1,199 are rejected. Ibex doesn't support columns containing lists and supports a smaller number of int types, forcing most of the refusals. In practice, this shouldn't matter too much. Unsupported plans raise NotImplementedError before query execution so you don't waste time with late runtime errors. For a quick start:\n try:\n\n df = query.collect(engine=IbexEngine())\n\n except NotImplementedError:\n\n df = query.collect(engine=\"streaming\")\n\nCaveats: experimental, single person, LLM's, and pinned to exactly Polars 2.2.0 because it uses Polars' internal plan format. Wheels for Linux, Windows and macOS:\n pip install ibex-polars --find-links https://github.com/bobjansen/Ibex/releases/expanded_assets/v0.6.0\n\nThe Ibex DSL itself is a statically typed DataFrame language (without loops) written in C++, with a REPL and C++23 code generation. I think Ibex itself is amazing but the Polars engine is the quickets way to try it on your existing projects.",
@@ -458,8 +458,8 @@
       "title": "Show HN: Post-quantum secure boot for the ESP32 and Pico 2",
       "subreddit": "show-hn",
       "author": "dpeckett",
-      "score": 85,
-      "num_comments": 29,
+      "score": 90,
+      "num_comments": 31,
       "permalink": "https://news.ycombinator.com/item?id=50772972",
       "url": "https://github.com/microtun/microtun-boot",
       "selftext": "",
@@ -509,6 +509,14 @@
           "parent": "50772972"
         },
         {
+          "id": "50773051",
+          "author": "dpeckett",
+          "body": "I'm working on a zero trust networking solution for the internet of things and needed a cross platform implementation of secure boot. Right now it supports the ESP32 (RISC-V) and Raspberry Pi Pico 2 but support for the STM32H573 (ST-iROT) is planned.\nThe ESP32 implementation has probably survived the latest security advisory, Espressif choose to thankfully use RSA 3072 in their trust root. The Raspberry Pi Pico 2 is more ambiguous as its based on secp256k1 (like bitcoin) which is 256-bit ECC.\nFALCON (fn-dsa) is an incredible signature scheme, sadly its only experimental atm and standardization seems to be delayed. I actually ended up saving ~20KiB of flash versus a legacy P-256 implementation. Little more memory hungry but very modest. I am certain fn-dsa will come to dominate in this space.\nIf this is the kind of engineering that interests you, whether it's embedded systems, Rust, networking, or making unconventional things work together, I'd love to connect. I'm always looking for like-minded collaborators, especially people interested in building something together in the industrial IoT space, potentially even as co-founders. Feel free to reach out!",
+          "score": 0,
+          "time": 1796475609,
+          "parent": "50772972"
+        },
+        {
           "id": "50775439",
           "author": "Palomides",
           "body": "LLM generating a source available project then slapping a non-commercial/contact for commercial use license on it is an interesting choice",
@@ -530,14 +538,6 @@
           "body": "Talk about a problem that didn’t need solving",
           "score": 0,
           "time": 1796479226,
-          "parent": "50772972"
-        },
-        {
-          "id": "50773051",
-          "author": "dpeckett",
-          "body": "I'm working on a zero trust networking solution for the internet of things and needed a cross platform implementation of secure boot. Right now it supports the ESP32 (RISC-V) and Raspberry Pi Pico 2 but support for the STM32H573 (ST-iROT) is planned.\nThe ESP32 implementation has probably survived the latest security advisory, Espressif choose to thankfully use RSA 3072 in their trust root. The Raspberry Pi Pico 2 is more ambiguous as its based on secp256k1 (like bitcoin) which is 256-bit ECC.\nFALCON (fn-dsa) is an incredible signature scheme, sadly its only experimental atm and standardization seems to be delayed. I actually ended up saving ~20KiB of flash versus a legacy P-256 implementation. Little more memory hungry but very modest. I am certain fn-dsa will come to dominate in this space.\nIf this is the kind of engineering that interests you, whether it's embedded systems, Rust, networking, or making unconventional things work together, I'd love to connect. I'm always looking for like-minded collaborators, especially people interested in building something together in the industrial IoT space, potentially even as co-founders. Feel free to reach out!",
-          "score": 0,
-          "time": 1796475609,
           "parent": "50772972"
         },
         {
@@ -591,7 +591,7 @@
       "title": "Show HN: GitVolt 2.0, rewritten using GPUI for massive performance improvements",
       "subreddit": "show-hn",
       "author": "francislavoie",
-      "score": 15,
+      "score": 20,
       "num_comments": 0,
       "permalink": "https://news.ycombinator.com/item?id=50771404",
       "url": "https://gitvolt.com/",
