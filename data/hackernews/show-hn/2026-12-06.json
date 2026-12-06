@@ -1,0 +1,95 @@
+{
+  "source": "hackernews",
+  "stream": "show-hn",
+  "last_fetched": "2026-12-06T07:56:59.534884+00:00",
+  "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50781239",
+      "title": "Show HN: Image to Excel – Layout-aware table photos and scanned PDFs to .xlsx",
+      "subreddit": "show-hn",
+      "author": "airapcreator",
+      "score": 3,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50781239",
+      "url": "https://imagetoexcel.io/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796534780,
+      "created_at": "2026-12-06T05:26:20+00:00",
+      "comments_data": [
+        {
+          "id": "50781902",
+          "author": "bodhisattwadas2",
+          "body": "good tool",
+          "score": 0,
+          "time": 1796543715,
+          "parent": "50781239"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50781207",
+      "title": "Show HN: A2a-gateway – Rust A2A v1.0 and MCP 2.0 gateway (973 RPS, 13.5 MB RAM)",
+      "subreddit": "show-hn",
+      "author": "csa7mdm",
+      "score": 6,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50781207",
+      "url": "https://github.com/csa7mdm/a2a-gateway",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796534220,
+      "created_at": "2026-12-06T05:17:00+00:00",
+      "comments_data": [
+        {
+          "id": "50781209",
+          "author": "csa7mdm",
+          "body": "Hi HN,\nI built a2a-gateway, a small Rust edge gateway for the Linux Foundation's Agent2Agent (A2A v1.0) protocol with a stateless MCP 2.0 (2026-07-28) discovery facade.\nWhile testing a2aproject/a2a-rs (where I also opened PRs #624 for JSON Content-Type / CORS CSRF enforcement and #625 for deriving handler capabilities from the served Agent Card), I noticed a2aproject/a2a-gateway had been stale for months and wanted something lean enough to run alongside existing services on a free GCP e2-micro VM (953 MB RAM, no swap).\nWhat is in v0.2.0 (cargo install a2a-gateway):\n- Enforces application/json / application/*+json before body parsing (returns -32005 on text/plain or form POSTs).\n- Dynamic /.well-known/agent-card.json aggregation across upstream agents.\n- Zero-copy text/event-stream SSE proxying.\n- Per-tenant token-bucket rate limiting and constant-time Bearer auth.\n- Zero-PII JSONL telemetry (latency, status, method, byte counts; never logs bodies, headers, or IPs).\n- Stateless POST /mcp (server/discover and tools/list) exposing healthy A2A skills to MCP 2.0 clients.\n- Optional langextract-agent binary (--features langextract-agent) wrapping langextract-core v0.3.0 for zero-LLM-cost text cleaning, chunking, and snippet grounding.\nMeasured on e2-micro (300 concurrent SendMessage calls, concurrency 10): 973.6 RPS, p50 8.99 ms / p95 18.24 ms / p99 25.21 ms, 5.4 MB RSS idle (6.5 MB post-bench) for the gateway and 4.0 MB RSS idle (6.8 MB post-bench) for the agent.\nLive demo endpoint (try /.well-known/agent-card.json, POST /mcp, or POST /agents/langextract):\nhttps://a2a.35-209-222-203.sslip.io/.well-known/agent-card.j... (https://a2a.35-209-222-203.sslip.io/.well-known/agent-card.json)\nCurrent limits: no JWS Agent Card signature verification yet, in-memory single-node rate limiting only, and no automated A2A TCK runner in CI yet. Happy to hear feedback or edge cases you hit.",
+          "score": 0,
+          "time": 1796534236,
+          "parent": "50781207"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50780315",
+      "title": "Show HN: Photonic Reservoir Compressor – Hybrid Sin Optical and RANS Compression",
+      "subreddit": "show-hn",
+      "author": "synthesis496",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50780315",
+      "url": "https://github.com/synthesis496/photonic-reservoir-compressor/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796524481,
+      "created_at": "2026-12-06T02:34:41+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50780064",
+      "title": "Show HN: Build a Research Empire Game",
+      "subreddit": "show-hn",
+      "author": "dougSF70",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50780064",
+      "url": "https://pubper.frontpageintelligence.ai/",
+      "selftext": "I was speaking with a professor and I asked them if they were interested in using AI to find and apply for grants with the aim of building a research empire. They didnt take to the idea so I built a game to simulate being a researcher who wants to achieve tenure and global research dominance.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796521669,
+      "created_at": "2026-12-06T01:47:49+00:00"
+    }
+  ]
+}
