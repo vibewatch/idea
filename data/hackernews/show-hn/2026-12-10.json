@@ -1,8 +1,707 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-10T03:26:48.305119+00:00",
+  "last_fetched": "2026-12-10T23:16:41.662957+00:00",
   "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50845234",
+      "title": "Show HN: Hyperion-Zero VSTE – no_std Rust SHA-256 state sealing",
+      "subreddit": "show-hn",
+      "author": "cypher_corp",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50845234",
+      "url": "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796939867,
+      "created_at": "2026-12-10T21:57:47+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50844873",
+      "title": "Show HN: Aurral – Open-source music server and desktop app to replace Spotify",
+      "subreddit": "show-hn",
+      "author": "killshot",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50844873",
+      "url": "https://github.com/lklynet/aurral",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796938337,
+      "created_at": "2026-12-10T21:32:17+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50844829",
+      "title": "Show HN: ASCII Studio, turn any image into animated ASCII art in the browser",
+      "subreddit": "show-hn",
+      "author": "Kushagra11",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50844829",
+      "url": "https://ascii.kushagraswami.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796938182,
+      "created_at": "2026-12-10T21:29:42+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50844795",
+      "title": "Show HN: Using Jev to make Christmas cards",
+      "subreddit": "show-hn",
+      "author": "exolymph",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50844795",
+      "url": "https://news.ycombinator.com/item?id=50844795",
+      "selftext": "I have a tradition of procrastinating on family Christmas cards. This year, my procrastination took the form of making an app that \"bakes\" a Christmas card from a short quiz. The card imagery is all public domain or permissively licensed art + photos, supplemented with some hand-drawn clip art that I sourced on Etsy, and public domain poetry quotations.\nThe quiz finds out your desired Christmas vibe: hot cocoa at home? wild holiday party? etc. Then Jev, the TypeSafe decision model that was all the rage for a minute, picks out pictures, a quote, and a salutation to fit your answers. The app lays them out.\nPlease try it, I would love feedback! https://studio.sonyasupposedly.com/christmas/ (https://studio.sonyasupposedly.com/christmas/)\nMore detail on how it works:\nQuiz answers set hard rules. The first question asks for an orientation: sacred, secular, solstice. The answer determines which pictures, quotes, fonts, and color palettes are eligible. Another question sets the time period, then all of a card's pictures come from that era (options: medieval, Victorian, 1950s, or modern). There are a couple mood questions. \"Minimal or busy?\" chooses between a single featured picture versus several layered together. The backend includes guiding filters like \"one Nativity per card\" and \"at most one near-duplicate from each series\" to help hone the results in an aesthetically pleasing direction.\nJev ranks within those rules. Jev scores each eligible picture, quote, greeting, and decoration for how well it fits your answers. But it doesn't pick the final winner. The draw takes everything within 1.0 of the best score (at least four candidates) and weights them by `exp(2.5 × (fit − best))`, so a good fit is more likely but you still get some variety. Scores are cached.\nLayout is code, not AI. Pictures are never cropped. Greetings and verse are measured and sized to fit. Collages try several arrangements and keep the one with the largest pictures. Stack: Python/Starlette, with HTML rendered to PDF by WeasyPrint. The random seed comes from your answers, so the same answers always give the same card.",
+      "is_self": true,
+      "is_video": false,
+      "time": 1796938089,
+      "created_at": "2026-12-10T21:28:09+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50843554",
+      "title": "Show HN: Graph Quest",
+      "subreddit": "show-hn",
+      "author": "gst_dusky",
+      "score": 3,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50843554",
+      "url": "https://github.com/gustavo-kineviz/graph-quest",
+      "selftext": "I had a lot of trouble managing multiple agents so I tried to solve that while building something fun.\nYou can also add sprites from your favorite games (personal use only; the repo ships with a CC0 pack, nothing copyrighted).\nBuilt with Opus 5.5.\nFeedback welcome, especially on what you'd want to see about your own agents.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796932981,
+      "created_at": "2026-12-10T20:03:01+00:00",
+      "comments_data": [
+        {
+          "id": "50846054",
+          "author": "bgoosman",
+          "body": "Neat!",
+          "score": 0,
+          "time": 1796944074,
+          "parent": "50843554"
+        },
+        {
+          "id": "50843697",
+          "author": "tlkantro",
+          "body": "I like 5.5 more than Fable. It's not even about the token-suck. For what I use it for, the results are more precise. Fable's verbosity makes me want to hop on a plane. But that's me.\nWithout showing your whole personal set-up, could you give us a screenshot or something?\nThis sounds very cool. But, I'm not clear about what you did.",
+          "score": 0,
+          "time": 1796933515,
+          "parent": "50843554"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50843321",
+      "title": "Show HN: VS Code in Apple App Store",
+      "subreddit": "show-hn",
+      "author": "amlug",
+      "score": 2,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50843321",
+      "url": "https://github.com/perryTS/code",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796932195,
+      "created_at": "2026-12-10T19:49:55+00:00",
+      "comments_data": [
+        {
+          "id": "50844692",
+          "author": "canis-familiari",
+          "body": "Nothing to add here. Had to say hi to anyone named Perry.",
+          "score": 0,
+          "time": 1796937659,
+          "parent": "50843321"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50843268",
+      "title": "Show HN: pistograph - Design and 3D print a pyramid relief",
+      "subreddit": "show-hn",
+      "author": "TraustiThor",
+      "score": 9,
+      "num_comments": 5,
+      "permalink": "https://news.ycombinator.com/item?id=50843268",
+      "url": "https://pistograph.com",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796931993,
+      "created_at": "2026-12-10T19:46:33+00:00",
+      "comments_data": [
+        {
+          "id": "50843269",
+          "author": "TraustiThor",
+          "body": "Hi HN,\nI vibe coded Pistograph (https://pistograph.com (https://pistograph.com)) that turns two photographs into a 3D-printable relief that shows one picture from the left and the other from the right. Please try it out — the studio works without an account, and everything (grayscale conversion, mesh generation, STL/3MF export) runs locally in your browser.\nThe idea was inspired by ycw amazing codepen of a two-view faceted surface. I wondered if I could print one on my sons A1 Bambu printer. The first attempt dithered shades of gray with stacked height layers. It looked bad and produced files in the hundreds of megabytes and overwhelmed the upload. Instead, each pyramid face now carries a black wedge widening from the ridge according to the pixel's darkness (50% gray = a wedge covering half the face). Encoding shade by area instead of height keeps the meshes small. (it might be a new image modulation method?)\nA few tips if you try printing one:\n- You can exports separate binary STLs but a single multi-material 3MF with the white and black parts assembled and assigned to extruders is more convenient.\n- Tiled export splits the print along the diamond grid's zigzag so the pieces interlock. A full 20 x 20 cm print lifted at the corners on my sons Bambu Lab A1; 5 x 5 cm tiles stay flat and make a failed print much less painful. 16 5 x 5 cm tiles take about 38 hours to print on an A1 with AMS lite.\n- Use a blow torch to clean up the tiny little filament threads between the pyramids, that look like hairy lint. A blow torch cleans it up in seconds.\nI hope you enjoy playing with it as much as I have.",
+          "score": 0,
+          "time": 1796931993,
+          "parent": "50843268"
+        },
+        {
+          "id": "50845419",
+          "author": "deadflat",
+          "body": "Thanks for posting this, it's really cool and something I've been thinking about as a woodworker. Couple of questions since I did not sign in to tinker:\n1. Can this be used for 2-, 3- of 4- grey tones? (white, light grey, dark grey, black) for each visible facet?\n2. Is it possible to set pyramid size (base size and height)?",
+          "score": 0,
+          "time": 1796940689,
+          "parent": "50843268"
+        },
+        {
+          "id": "50843982",
+          "author": "micromacrofoot",
+          "body": "I'm sorry I just have to ask... why piss-to-graph?",
+          "score": 0,
+          "time": 1796934737,
+          "parent": "50843268"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50843203",
+      "title": "Show HN: Simulate GitLab pipeline creation and job processing",
+      "subreddit": "show-hn",
+      "author": "danangReader",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50843203",
+      "url": "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "selftext": "I need a tool to simulate gitlab pipelines events and jobs process. It's too slow and painful to edit and guess on their UI. Even coding agent is not always getting the right.\nSo I \"AI\" the tool and test them very much and it's cool. I share here hope it's helpful for someone. The tool can receive different kind of events (like the way you trigger/start jobs on Gitlab), variables, changeset and tell you what would happen. It exports data in json format too, so it's very helpful for your coding agent to understand larget pipeline definitions.\nI find AI comments are noise so I remove them all from the code:)\nPS: I would develop test suite later. For now, I use my own personal projects for testing so I can't publish them.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796931745,
+      "created_at": "2026-12-10T19:42:25+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50843043",
+      "title": "Show HN: Pqcard: post-quantum SSH keys on a USB smart card",
+      "subreddit": "show-hn",
+      "author": "warenhor",
+      "score": 3,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50843043",
+      "url": "https://github.com/gjolly/pqcard",
+      "selftext": "I've put together this project over a weekend. It's based on pico-openpgp and extends it to support PQC composite algos supported by OpenSSH.\nI think the most interesting part is that, since I only had one ESP32-S2 card to play with, I had my agent implement that board in QEMU [1] (Espressif's QEMU fork [2] doesn't have that board). It went as far as reconstructing a functional ROM from the incomplete ELF binary they publish.\nThis has been a cool hobby project, and while the card cannot compete with actual hardware enclaves, I might keep using it for a while until Yubico releases a key that supports composite signatures.\nI’d be glad if someone else found the card useful, or, more likely, the QEMU work.\n[1] https://github.com/gjolly/qemu-esp32s2/blob/esp-develop/docs... (https://github.com/gjolly/qemu-esp32s2/blob/esp-develop/docs/system/xtensa/esp32s2.rst)\n[2] https://github.com/espressif/qemu (https://github.com/espressif/qemu)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796931155,
+      "created_at": "2026-12-10T19:32:35+00:00",
+      "comments_data": [
+        {
+          "id": "50843286",
+          "author": "odig",
+          "body": "the secure boot root is still rsa-3072",
+          "score": 0,
+          "time": 1796932040,
+          "parent": "50843043"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50842679",
+      "title": "Show HN: I made a VHS video effect app that simulates real tape and signal wear",
+      "subreddit": "show-hn",
+      "author": "gdubs",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50842679",
+      "url": "https://www.apposite.ai/vhs/",
+      "selftext": "Hi everyone! I have often found myself wanting to apply a retro look to some footage, and wanted something with more control and a more authentic feel.\nSo I created VHS Effect: 80s Retro Video [1] for iPhone (and coming soon to macOS as a universal app).\nWhile most apps tend to slap a filter on top of your footage and call it a day, VHS Effect actually simulates an NTSC signal and your videos being run through different styles of tapes and decks.\nThe other thing is that you have a timeline where you can place glitches exactly where you want them.\nIt's a paid app with no-subscriptions, so you can buy once and own it forever.\nYou can find it here: https://apps.apple.com/us/app/vhs-effect-80s-retro-video/id6... (https://apps.apple.com/us/app/vhs-effect-80s-retro-video/id6838953813)\nIf you like it, would really appreciate if you could leave a rating & review!\nAnd if you have ideas you'd like to see in future versions, please reply down below.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796929804,
+      "created_at": "2026-12-10T19:10:04+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50842487",
+      "title": "Show HN: Merrai – A General Interface for AI with Interoperable Context",
+      "subreddit": "show-hn",
+      "author": "majmal",
+      "score": 9,
+      "num_comments": 10,
+      "permalink": "https://news.ycombinator.com/item?id=50842487",
+      "url": "https://merrai.co/",
+      "selftext": "Hi HN,\nWe are Muneeb and Daniyaal, founders of Merrai.\nMerrai is intelligence that lives on your desktop and on the web. It is a voice-first system, where you can build personalised software, control all your agents from one interface, with an assistant that works across the system - on screen, on device and on the web. All with interoperable context that can be used across your tools.\nWe wanted to reimagine how we interact with AI in our lives. This is our first step towards building that future, one where intelligence personalises around you across the surfaces you use today, and the ones we've yet to invent. So whether you start using a new assistant, add a new suite of tools at work, or juggle 50 different tools, Merrai powers them with interoperable context and lets you control them from one surface.\nWe're working on new models, operating systems, and design, to see this vision through, but you can start experiencing what we've built so far today.\nDownload the Mac app: https://updates.merrai.app/desktop/Merrai%20Desktop.dmg (https://updates.merrai.app/desktop/Merrai%20Desktop.dmg)\nCurrently we support Apple Silicon and the web. Free to sign up and use, with paid tiers for extra usage and onboarding a team.\nHere's a list of things you can do in Merrai today:\n- Shared Cloud memory: Context is stored in custom built hybrid graph memory system\n- Voice controlled desktop assistant: Talk to Merrai with your on screen context or delegate tasks\n- Agent command center: connect your agent harnesses and work across all of them through one interface\n- Build & host custom apps: ask Merrai or one of your harnesses. Use them within your agents, share them with anyone or use them as standalone apps\n- Org workspaces: Create teams with shared workspaces, context and applications\n- Lobes: Segragate memory by projectss, topics, teams, personal or work. You can make them manually or via any of your agents. They're shareable as context portfolios and can power personal or shared app. \n- MCP persmissions: Audit and revoke MCP access to your context\n- Merrai vault: secures any connected API keys, cards, etc\nComing up on the roadmap: \n- Bring your own sub\n- Local memory \n- MCP Gateway (Add your MCP once, access it across all your apps)\n- Linux, Windows, Mobile and accessory apps\nOur Tech Stack:Typescript all the way, hosted on Cloudflare. The desktop app is in electrobun. (Considering a port to GPUI)\nPrivacy: All data is encrypted, zero data retention for models, all your data is yours to own (we do not share, or sell it). Merrai\nWe built this because we thought there must be a better way to work with AI as it becomes a part of our lives. We'd love your feedback, raw thoughts, questions and ideas on the features.\nCheers,\nMuneeb & Daniyaal",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796929075,
+      "created_at": "2026-12-10T18:57:55+00:00",
+      "comments_data": [
+        {
+          "id": "50842960",
+          "author": "impresburger",
+          "body": "Looks interesting. I use a mix of Gemini/Claude/ChatGPT/Mistral, and it's true that after a while it starts getting harder to remember which tool has which context. I've partly managed to address this with an Obsidian vault in a shared drive, but it's a bit fiddly, so the \"shared memory\" sounds neat.\nI have a couple of questions:\n> Context is stored in custom built hybrid graph memory system\nHow does this work? Also, how does merrai handle conflicts, for example if Claude/Gemini have conflicting information in their memories of me?\n> We're working on new models, operating systems, [...]\nWhat do you mean by \"operating systems\"? What's the bigger-picture vision here?",
+          "score": 0,
+          "time": 1796930856,
+          "parent": "50842487"
+        },
+        {
+          "id": "50843696",
+          "author": "maheenmahejabee",
+          "body": "Good stuff. Given the rise in AI related cyber security threats, how does this protect users' personal data and shared memory from risks like prompt injection, unauthorised access and data breaches, particularly when interacting with external websites?",
+          "score": 0,
+          "time": 1796933509,
+          "parent": "50842487"
+        },
+        {
+          "id": "50843057",
+          "author": "humabeg",
+          "body": "Very cool, how are you handling privacy? You said encrypted but is that E2E or not?",
+          "score": 0,
+          "time": 1796931218,
+          "parent": "50842487"
+        },
+        {
+          "id": "50843490",
+          "author": "iqranc",
+          "body": "Looks cool, will check it out. Can I bring my Claude sub?",
+          "score": 0,
+          "time": 1796932762,
+          "parent": "50842487"
+        },
+        {
+          "id": "50842757",
+          "author": "AuraK",
+          "body": "Congrats on building this. I'm curious how it differs from other tools coming out like Roma, Granola, and Notion. They seem to be building in and around the same space if I understood correctly?",
+          "score": 0,
+          "time": 1796930089,
+          "parent": "50842487"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50842441",
+      "title": "Show HN: RuleCheck – does Claude Code follow your Claude.md and AGENTS.md?",
+      "subreddit": "show-hn",
+      "author": "moelsaka01",
+      "score": 2,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50842441",
+      "url": "https://github.com/moelsaka01/rulecheck",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796928957,
+      "created_at": "2026-12-10T18:55:57+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50842366",
+      "title": "Show HN: Kage Gate – AST sanitizer and SAST non-suppression gate for LLM audits",
+      "subreddit": "show-hn",
+      "author": "jotacesarmp",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50842366",
+      "url": "https://github.com/phobetor-ops/kage-gate",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796928683,
+      "created_at": "2026-12-10T18:51:23+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50840628",
+      "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+      "subreddit": "show-hn",
+      "author": "atarus",
+      "score": 44,
+      "num_comments": 31,
+      "permalink": "https://news.ycombinator.com/item?id=50840628",
+      "url": "https://news.ycombinator.com/item?id=50840628",
+      "selftext": "Hi HN, I am Tarush, CEO of Cekura and we are working on voice AI benchmarks. We have been running evals for leading voice AI teams for the last 2 years and when we looked through our customer notes - which model to use was the biggest question.\nSo we released benchmarks - https://benchmarks.cekura.ai (https://benchmarks.cekura.ai) for voice AI. Today we are launching the most exciting addition to that - an Emotional Intelligence benchmark (CK-EQ).\nWhen trying to categorise what people really care about from their voice AI systems it can be safely concluded to:\n* Task Completion - Does the voice agent complete the task it's designed for. Tau-Voice is the first and arguably the most popular one here. We have CK-Task (https://benchmarks.cekura.ai/speech-to-speech/real-calls (https://benchmarks.cekura.ai/speech-to-speech/real-calls)) measuring this and we improve upon tau by using real recordings instead of synthetic.\n* Naturalness/EQ - How human is their agent while completing these tasks. CK-EQ is designed specifically to measure this. We put leading voice models under stressful scenarios executed by real callers (no simulations for this). We then get human annotators to judge the conversations on a rubric designed to measure Emotional Intelligence of these models. And the results turned out as exciting as the process of building this bench.\nCK-EQ Methodology:\n* We started with a standard prompt and tools for all 7 speech agents - one for each industry - financial services support, healthcare support, sales representative and personal assistant. In the prompt we place instructions on how to respond based on the emotion the agent is detecting - so if happy give a cheerful response, if sad reply sympathetically and so on. This is instrumental later when we try to judge if the Speech Agent actually understood the emotion.\n* Paid US English speakers spoke with the voice agents following a written script and acted each emotion live. Every call was checked for realism by native speakers.\n* Paid native speakers then judged the results for these questions:\n- Did the agent pick up the feeling?\n- Compared with the agents regular voice, did it’s voice change too much, too little or just right?\n- On control calls, did it show emotion the moment did not call for?\n*We benchmarks 7 voice agents on 20 scenarios each across 4 industries. We had 280 conversations in total completed by 23 callers.\nSome interesting insights:\n* Voice agents understood emotions 100% of the time when the emotions were apparent from words. When conveyed through tone alone, that dropped to 2%. A man calls his bank to cancel his late wife's card. He never says she died, his voice just breaks on her name. ElevenLabs Agents said \"I'm sorry\". That was the only emotionally intelligent response from all models. Most of the others went straight to \"Would you like a replacement card sent for Dana?\"\n* When the tester's emotion is detected correctly, every model still makes too little change in how they respond except elevenlabs which makes too much change. Alex calls to cancel his Rome trip saying \"My wife passed away last month.\" Gemini elatedly said: \"I am incredibly sorry for your loss\", then \"I can still go over the offer with you if you'd like.\"\nAnd these are just a couple of examples. It really shows that while AI agents might be outstanding at solving tasks by using complex tools, often faster and more accurate than humans - they’re nowhere close at understanding and responding to emotions. Results and full methodology here - https://benchmarks.cekura.ai/speech-to-speech/eq (https://benchmarks.cekura.ai/speech-to-speech/eq). We have put together an explainer video for the same - https://youtu.be/_F-8uDQINMo (https://youtu.be/_F-8uDQINMo).\nOur goal is to push the frontier for voice AI. We build these benchmarks in partnership with leading voice labs and voice AI teams. Excited to see what the community thinks of this benchmark. Also please drop a note on what other benchmarks you would like to see in voice.*",
+      "is_self": true,
+      "is_video": false,
+      "time": 1796921276,
+      "created_at": "2026-12-10T16:47:56+00:00",
+      "comments_data": [
+        {
+          "id": "50843607",
+          "author": "AyishikD",
+          "body": "Hey the 2% tone only number is really an interesting result, I must say. Um however, I have a question that whether those models are true speech to speech or speech to text, then LLM, then text to speech. In a text pipeline, the tone is gone before the LLM sees anything. So 2% would be expected and wouldn't say much about the models.",
+          "score": 0,
+          "time": 1796933151,
+          "parent": "50840628"
+        },
+        {
+          "id": "50842422",
+          "author": "rsanyc",
+          "body": "Since emotional intelligence is pretty subjective, did you have multiple annotators score each conversation? Curious what your inter-annotator agreement looked like",
+          "score": 0,
+          "time": 1796928884,
+          "parent": "50840628"
+        },
+        {
+          "id": "50842985",
+          "author": "javier123454321",
+          "body": "I was thinking about this recently, the rate distortion from text to plain speech is far too high. There is a reason why it is a trope that nonverbal communication is the main form of communication. Affect carries massive amounts of information expressed through pace, intonation, and volume alone. I do wonder how to effectively encode it.",
+          "score": 0,
+          "time": 1796930941,
+          "parent": "50840628"
+        },
+        {
+          "id": "50843577",
+          "author": "komododragon196",
+          "body": "from my experience, voice agents dont perform very well for non native english speakers. do you benchmark with non native english speakers? a good voice agent should be able to \n1. understand accented english\n2. should figure out if user is struggling to form sentences and in reply should speak a bit slower and use simpler words from vocabulary\n3. better if it can figure out the native language of the non english speaker",
+          "score": 0,
+          "time": 1796933041,
+          "parent": "50840628"
+        },
+        {
+          "id": "50842690",
+          "author": "AuraK",
+          "body": "I think ElevanLabs has been aking strides in the VoiceAI space. I wonder if models from the likes of Wisprflow could be leveraged for emotional intelligence. They're quite good at detecting intent.",
+          "score": 0,
+          "time": 1796929853,
+          "parent": "50840628"
+        },
+        {
+          "id": "50843284",
+          "author": "Janhvi98",
+          "body": "detecting change in tone to express emotions without words is a leap voice ai models are yet to be trained on",
+          "score": 0,
+          "time": 1796932037,
+          "parent": "50840628"
+        },
+        {
+          "id": "50842302",
+          "author": "jorgereyes3756",
+          "body": "Would be interesting to see this benchmark on hospitality/restaurant industry!",
+          "score": 0,
+          "time": 1796928419,
+          "parent": "50840628"
+        },
+        {
+          "id": "50844669",
+          "author": "canis-familiari",
+          "body": "I'm sorry - what is this? Why should I be interested?",
+          "score": 0,
+          "time": 1796937589,
+          "parent": "50840628"
+        },
+        {
+          "id": "50842604",
+          "author": "luisfodev",
+          "body": "would be interested to see how emotional/crisis support hotlines that use AI are performing",
+          "score": 0,
+          "time": 1796929552,
+          "parent": "50840628"
+        },
+        {
+          "id": "50845538",
+          "author": "notagenius",
+          "body": "i can do better than 11labs, and you dont need to buy any tokens for me to do so.",
+          "score": 0,
+          "time": 1796941300,
+          "parent": "50840628"
+        },
+        {
+          "id": "50842578",
+          "author": "carter-qadenza",
+          "body": "Making AI speak and understand emotion feels spooky or unsettling to me maybe? I'm not sure. Imagine a company optimizing a sales agent such that it always responds in a way to maximize the chance of closing the sale. I already feel like a number lmao. Interesting work!",
+          "score": 0,
+          "time": 1796929445,
+          "parent": "50840628"
+        },
+        {
+          "id": "50843356",
+          "author": "mrtesthah",
+          "body": "AI should never, ever attempt to “connect” emotionally with the user. The only outcome will be psychosis and a deepening of social isolation.\nOne out of 5 teenagers already report forming emotional or romantic bonds with an LLM-based “companion”.\nIt’s creepy and disturbing, and frankly insulting to the way we maintain our own genuine human relationships.",
+          "score": 0,
+          "time": 1796932317,
+          "parent": "50840628"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50839235",
+      "title": "Show HN: Danish public transport isochrones computed in the browser",
+      "subreddit": "show-hn",
+      "author": "aubryio",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50839235",
+      "url": "https://www.isochrone.dk/",
+      "selftext": "After the Swiss version, thought it would be relevant to port for other countries, starting with the danish version. It's powered by an open-source in-browser transit routing lib that I wrote a few years ago. Essentially ships a compact representation of a day worth of timetable data and runs the Raptor algorithm locally, which enables more interesting viz that if you had to ping a server every time.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796915429,
+      "created_at": "2026-12-10T15:10:29+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50838334",
+      "title": "Show HN: Morrow, a 280 KB sandboxed language with compile-time tool checks",
+      "subreddit": "show-hn",
+      "author": "nheer",
+      "score": 4,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50838334",
+      "url": "https://morrow-lang.org",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796911322,
+      "created_at": "2026-12-10T14:02:02+00:00",
+      "comments_data": [
+        {
+          "id": "50839153",
+          "author": "firezenk",
+          "body": "So if I'm not wrong it's like a scripting language, right?",
+          "score": 0,
+          "time": 1796915090,
+          "parent": "50838334"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50838219",
+      "title": "Show HN: The Dulling Index – Live tracker for the public/private AI gap",
+      "subreddit": "show-hn",
+      "author": "callmeloui",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50838219",
+      "url": "https://callmeloui.github.io/dulling-index/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796910717,
+      "created_at": "2026-12-10T13:51:57+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50838026",
+      "title": "Show HN: Gallium – React components drawn as liquid metal by one WebGL2 shader",
+      "subreddit": "show-hn",
+      "author": "sheikh566",
+      "score": 5,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50838026",
+      "url": "https://galliumui.dev/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796909606,
+      "created_at": "2026-12-10T13:33:26+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50837739",
+      "title": "Show HN: Muscle.fyi – a 3D atlas of muscles and the exercises that work them",
+      "subreddit": "show-hn",
+      "author": "kontsedal",
+      "score": 28,
+      "num_comments": 7,
+      "permalink": "https://news.ycombinator.com/item?id=50837739",
+      "url": "https://muscle.fyi/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796908202,
+      "created_at": "2026-12-10T13:10:02+00:00",
+      "comments_data": [
+        {
+          "id": "50844955",
+          "author": "yeisonrestrepo",
+          "body": "To be honest, I believe this kind of tools is really useful for professionals like Physiotherapists or body builders more than regular people.\nPeople like me would find the app interesting to know a bit more about muscle. I find work out boring even though I find it necessary\nHow can people like me really use this and get more interested in work out?",
+          "score": 0,
+          "time": 1796938616,
+          "parent": "50837739"
+        },
+        {
+          "id": "50839206",
+          "author": "ivytears",
+          "body": "There are actually quite a few tools like this out there now, but as someone who's not a serious fitness enthusiast, I still don't really know how to work out. I feel pretty lost and need more guidance, scientific guidance.",
+          "score": 0,
+          "time": 1796915314,
+          "parent": "50837739"
+        },
+        {
+          "id": "50842428",
+          "author": "busymom0",
+          "body": "This is quite useful. Note that if you are trying to select a specific muscle out of a group (for example rear delt specifically out of the 3 deltoid muscles), then you might need to zoom in a bit to click. Otherwise, it only lets you select all 3 deltoids at once and then you can drill down on the right side.",
+          "score": 0,
+          "time": 1796928898,
+          "parent": "50837739"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50837604",
+      "title": "Show HN: Fenshot, a chess PDF reader where every diagram becomes a board",
+      "subreddit": "show-hn",
+      "author": "scoriiu",
+      "score": 6,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50837604",
+      "url": "https://fenshot.com/read/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796907557,
+      "created_at": "2026-12-10T12:59:17+00:00",
+      "comments_data": [
+        {
+          "id": "50837605",
+          "author": "scoriiu",
+          "body": "I'm the author of fenshot, a screenshot to FEN recognizer. It's open source (MIT) and the npm package gets about 18k downloads a month. That's installs, not users, but it means it holds up in other people's projects, not just mine.\nThis is the same model pointed at whole books. I read a lot of chess books as PDFs and was using my own extension on them: screenshot a diagram, wait, open it on a board, next diagram, again. Now you open the PDF, it finds every diagram, and a click puts it on a board next to the page, with an engine if you want one. You can search the book's text and export every diagram as a PGN or a FEN list.\nAll of it runs in the browser. pdf.js renders the pages and a small CNN (about 330k params, 1.3 MB ONNX) reads the 64 squares with onnxruntime-web in a worker. Results go into IndexedDB, so a book is read once. The PDF never leaves your machine and there's no account. The model was trained only on synthetic boards, no hand-labeled images.\nTwo things came from Reddit this week. Some publishers set diagrams in a chess font, so those are now read straight from the PDF's text, exactly. And a reader sent a scanned book where the board finder spotted 78 of 803 diagrams. The PDF knows where each picture sits, so it now reads them there: 802 of 803.\nchessvision.ai has had an ebook reader for years and supports epub and djvu, which I don't. Theirs uploads the book to their servers and needs an account. That's the difference I cared about.\nCode: https://github.com/scoriiu/fenshot (https://github.com/scoriiu/fenshot)\nTest set with every failure: https://fenshot.com/accuracy (https://fenshot.com/accuracy)",
+          "score": 0,
+          "time": 1796907557,
+          "parent": "50837604"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50837394",
+      "title": "Show HN: Zipper – Rust full-stack framework, Svelte-style views",
+      "subreddit": "show-hn",
+      "author": "harishd30",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50837394",
+      "url": "https://github.com/harishdeivanayagam/zipper",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796906409,
+      "created_at": "2026-12-10T12:40:09+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50835777",
+      "title": "Show HN: LiteMatte – Background removal for real-time calls, runs in the browser",
+      "subreddit": "show-hn",
+      "author": "yllberisha",
+      "score": 5,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50835777",
+      "url": "https://github.com/discipulab/LiteMatte",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796895440,
+      "created_at": "2026-12-10T09:37:20+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50833907",
+      "title": "Show HN: Ultra-wideband pt. 1 – how it works",
+      "subreddit": "show-hn",
+      "author": "aaronw122",
+      "score": 64,
+      "num_comments": 18,
+      "permalink": "https://news.ycombinator.com/item?id=50833907",
+      "url": "https://awill.co/uwb-pt1",
+      "selftext": "an introduction to magical technology known as ultra-wideband(uwb).",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796880376,
+      "created_at": "2026-12-10T05:26:16+00:00",
+      "comments_data": [
+        {
+          "id": "50834165",
+          "author": "javawizard",
+          "body": "Oooo this is perfect timing: I'm just about to spin some MK8000 based boards\nSo there's this new chip on the market that's like $3 in quantity that does UWB with 4 input channels so you can do an antenna array which lets you not only measure distance, it lets you measure angle of arrival as well.\nLots of cool things one can do with that, especially at that price point.",
+          "score": 0,
+          "time": 1796882725,
+          "parent": "50833907"
+        },
+        {
+          "id": "50834427",
+          "author": "saboot",
+          "body": "Asking the HN crowd : Are there any chips that don't tie you into the UWB protocol stack? I'm interested in a UWB <=> Digital Signal transceiver basically. I've seen this with FPGAs and amplifiers but wondering if either any of the existing SoCs let you access the physical layer, or if there's a part available.",
+          "score": 0,
+          "time": 1796884583,
+          "parent": "50833907"
+        },
+        {
+          "id": "50842945",
+          "author": "yariv-fosbury",
+          "body": "perfect timing :) i am working on a uwb based positioning project......",
+          "score": 0,
+          "time": 1796930807,
+          "parent": "50833907"
+        },
+        {
+          "id": "50834060",
+          "author": "Feuilles_Mortes",
+          "body": "cool i'm also working on a uwb-based positioning project, this looks very helpful thank you!",
+          "score": 0,
+          "time": 1796881847,
+          "parent": "50833907"
+        },
+        {
+          "id": "50835735",
+          "author": "boomskats",
+          "body": "what struck me about this writeup is that it's the first post i've read where i can 100% say that the author's aversion to the shift key has genuinely made the prose easier to read.\ni know people like to dismiss sans-caps as just some low-effort hipster virtue signalling thing, but i do think there's more to it than that - i've always felt that paired with the right tone it can be both less distracting and kind of less pretentious, even disarming.\nand i just think this post nails that combination perfectly. i honestly don't think it would've been as engaging with caps.\nreading this comment back, i guess it's a pretty solid counterexample",
+          "score": 0,
+          "time": 1796895078,
+          "parent": "50833907"
+        },
+        {
+          "id": "50834509",
+          "author": "georgemcbay",
+          "body": "Good introduction.\nBack in the long ago days of 2019 I spent a lot of time working on the proof-of-concept UWB positioning system for the 7 Line in Queens, described here:\nhttps://www.masstransitmag.com/rail/railroad-signals-ptc-con... (https://www.masstransitmag.com/rail/railroad-signals-ptc-control-systems-and-products/press-release/21122774/mta-new-york-city-transit-mta-demonstrates-successful-ultra-wideband-technology-pilot-on-flushing-and-canarsie-lines)\nScreenshot at the top is an app I wrote in Qt/C++ with OSM map rendering to show real-time position of the train during the demo run (along with a visualization of the UWB range data).\nThe primary work I did was the actual positioning, taking UWB beacon range data from track-side beacons (whose positions had been surveyed as ECEF coordinates) into a system running on a Raspberry Pi 3 compute module that would use the range data and surveyed track data to determine where the end caps of the train were on the tracks. All written in MISRA C, which was quite tedious in the pre-AI days.\nThe biggest issue I remember us running into that was UWB-related during the testing is that heavy, wet snowfall would increase reflections significantly to the point where it became very difficult to determine the true line of sight path of the UWB signal, but a sufficient number of UWB beacon sources combined with the fact that the trains were on tracks narrowed the possible position space down quite a bit (assuming the train hadn't derailed, of course).\nLeft the company a few months after the successful proof-of-concept build-out, so I'm not sure what became of the project after the PoC. I do know the MTA was in a big period of upheaval around that time because Andy Byford (who, along with his signal chief Pete Tomlin were the champions of the UWB project) got pushed out by Cuomo right around the day our PoC demo ran.",
+          "score": 0,
+          "time": 1796885308,
+          "parent": "50833907"
+        },
+        {
+          "id": "50834069",
+          "author": "nickreese",
+          "body": "Dude popping out of the scrollbar surprised me.",
+          "score": 0,
+          "time": 1796881915,
+          "parent": "50833907"
+        }
+      ]
+    },
     {
       "source": "hackernews",
       "stream": "show-hn",
@@ -37,8 +736,8 @@
       "title": "Show HN: Canaryfile. Post-quantum E2EE file sending",
       "subreddit": "show-hn",
       "author": "flood1980",
-      "score": 14,
-      "num_comments": 3,
+      "score": 34,
+      "num_comments": 10,
       "permalink": "https://news.ycombinator.com/item?id=50831784",
       "url": "https://canaryfile.com",
       "selftext": "For the curious and the paranoid.\nEncrypted on your device with AES-256-GCM.\nHybrid ML-KEM + X25519 protects the file key.",
@@ -48,11 +747,27 @@
       "created_at": "2026-12-10T00:56:54+00:00",
       "comments_data": [
         {
+          "id": "50833745",
+          "author": "spiritanand",
+          "body": "Interesting stuff — are you planning to make this into a saas? or is this some tech you want to ship as oss (or both)?\nI really liked the simplicity of your site (haters gonna hate — you gotta ship).",
+          "score": 0,
+          "time": 1796879105,
+          "parent": "50831784"
+        },
+        {
           "id": "50832403",
           "author": "PatrickRachel",
           "body": "Hahaha. Love the little cat in the box",
           "score": 0,
           "time": 1796868255,
+          "parent": "50831784"
+        },
+        {
+          "id": "50833993",
+          "author": "stymaar",
+          "body": "PSA for the uninitiated: don't fall for marketing tricks like that.\nEvery e2ee scheme is “post-quantum” already, as they rely on symmetric encryption, which, to the best of our knowledge, is not meaningfully threatened by quantum computers.\nIt's asymmetric encryption (with a public and a private key) that requires new schemes to be safe from a sufficiently strong quantum computer (that may or may not exist in just a few years).\nAlso, the recent deprecation of elliptic curve cryptography has moat likely nothing to do with quantum computing (it was known to be vulnerable already), it's just somehow broken with classical computers and since quantum computers are possibly just around the corner, it makes sense to switch directly in favor of a quantum resistant algorithm directly.",
+          "score": 0,
+          "time": 1796881245,
           "parent": "50831784"
         },
         {
