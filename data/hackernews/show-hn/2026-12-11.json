@@ -1,8 +1,268 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-11T15:31:48.068235+00:00",
+  "last_fetched": "2026-12-12T09:50:19.355109+00:00",
   "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50860399",
+      "title": "Show HN: Type-checking JavaScript with Haskell-like comments",
+      "subreddit": "show-hn",
+      "author": "refql",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50860399",
+      "url": "https://tureluren.github.io/hinmil/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797029372,
+      "created_at": "2026-12-11T22:49:32+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50860304",
+      "title": "Show HN: China has 90 B300 Nvidia GPUs which were located using UUIDs",
+      "subreddit": "show-hn",
+      "author": "ninjahawk1",
+      "score": 5,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50860304",
+      "url": "https://github.com/ninjahawk/china-gpu-tracker",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797028750,
+      "created_at": "2026-12-11T22:39:10+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50859513",
+      "title": "Show HN: Box2D v3 fluids via liquidfun in WASM SIMD and workers",
+      "subreddit": "show-hn",
+      "author": "Birch-san",
+      "score": 7,
+      "num_comments": 3,
+      "permalink": "https://news.ycombinator.com/item?id=50859513",
+      "url": "https://birchlabs.co.uk/mizuha-cosmos/",
+      "selftext": "welcome to Mizuha's Pocket Cosmos!\nexplore the galaxy, hop from planet to planet and play with fluids that have interesting properties (tension, viscosity, pressure, …). oh! and gum too; try not to get stuck in it. \nmeet the jelly people, smelt gold, burst a dam, mix paints, plunge into a well, or just enjoy a shower (of rain or of meteors).\nuse your wand to conjure water, and attract or repel particles. no, it's not used for solving any puzzles and there's nothing like an objective. this is just tourism and I invite you to visit all the planets. use the quick travel button if you get lost. \nif you find yourself exceeding escape velocity, you can ground-pound (press down) to fall toward the nearest planet.\nI built this sandbox of dioramas to showcase the fluid functionality of liquidfun[0] (and the physics and performance of Box2D[10]). \nwe've been here before (in Box2D v2.4-era), but Box2D changed significantly in v3-era[4], so a simple rebase wouldn't work this time.\nthis sandbox has heritage in my previous liquidfun demo from 2021.[3] I wanted to do a homage again to Mario Galaxy's varied-gravity physics, in 2D. but honestly, each time I work on one of these I get burned out after proving my point. without a level editor, it's draining to define bodies manually in code. and trying to avoid heap allocations to minimize GC pauses/stutter was a horrible way to code. so, \"when would I use this game mechanic to make something interesting and polished\" turned out to be \"not until the way we make this stuff changes\".\nand change, stuff did. I pointed Claude at the prior art of my previous port[6], our current web port[9], my previous liquidfun demonstration[3] with its attempts to minimize heap allocations, my older pre-liquidfun gravity demonstration[7], and what we know about Box2D v3's architecture[8]. I told it of the SIMD and threading approach in v3, and also made it aware of the NEON SIMD algorithms liquidfun provided for Android gaming, and asked it to find a way to fit into the v3 idioms. I'm satisfied with the result and performance. but more than that I couldn't tell you; I have no idea how idiomatic or production-ready it is.\nhonestly, I've been impressed by how creative has been the execution of the level design concepts I requested of Claude. I really said very little, mostly just specifying what physical phenomena I wanted showcased. it's made a delightful sandbox, far faster and more complete than I could've. I asked for specific sound design, incorporating PWM and Karplus-Strong synthesis, with pure intervals and attention to temperament. happy with the result.\nthe liquidfun-on-v3 functionality is in a branch of my fork, which I've shared upstream.[5] \nand it also adds an original new type of fluid: gum! it stretches into strings, thins out, snaps, and re-sticks on contact.\nthe library is available on the Web as liquidfun3-wasm[11]. I look forward to seeing what you build, should you choose to do so!\n[0] LiquidFun was a project which I believe was developed by the Google Games team during \"20% time\"[1][2]. \nhttps://google.github.io/liquidfun/ (https://google.github.io/liquidfun/)\n[1] Vin Lucero, producer of LiquidFun provides some business context here: \nhttps://news.ycombinator.com/item?id=28033330 (https://news.ycombinator.com/item?id=28033330)\n[2] Kentaro Suto provides engineering/physics context in these \"Inside LiquidFun\" slides: \nhttps://docs.google.com/presentation/d/1fEAb4-lSyqxlVGNPog3G... (https://docs.google.com/presentation/d/1fEAb4-lSyqxlVGNPog3G1LZ7UgtvxfRAwR0dwd19G4g/edit)\n[3] demo and discussion of liquidfun-wasm, my attempt in Box2D v2.4-era to bring liquidfun back to the web: \nhttps://news.ycombinator.com/item?id=27996703 (https://news.ycombinator.com/item?id=27996703) \nand the same demo on my website: \nhttps://birchlabs.co.uk/liquidfun-wasm/ (https://birchlabs.co.uk/liquidfun-wasm/)\n[4] release announcement for Box2D v3, explaining its new performance architecture. \nhttps://box2d.org/posts/2024/08/releasing-box2d-3.0/ (https://box2d.org/posts/2024/08/releasing-box2d-3.0/)\n[5] liquidfun-on-v3 upstream communication: \nhttps://github.com/erincatto/box2d/issues/1143 (https://github.com/erincatto/box2d/issues/1143)\n(reached text limit; citations continue in top comment)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797024473,
+      "created_at": "2026-12-11T21:27:53+00:00",
+      "comments_data": [
+        {
+          "id": "50859519",
+          "author": "Birch-san",
+          "body": "(continued)\n[6] my older v2.4-era \"bring liquidfun to the web\" npm package, liquidfun-wasm: \nhttps://github.com/Birch-san/box2d-wasm/tree/liquidfun (https://github.com/Birch-san/box2d-wasm/tree/liquidfun)\n[7] older attempt at varied gravity on box2d-wasm: \nhttps://birchlabs.co.uk/lunar-survey/ (https://birchlabs.co.uk/lunar-survey/)\n[8] Box2D blog: \nhttps://box2d.org/posts/ (https://box2d.org/posts/)\n[9] box2d3-wasm, port of Box2D v3 to the web, which Erik and I maintain. provides box2d with WASM SIMD and workers for performance, and typescript typings to aid development. with both procedural and object-oriented APIs (it seemed like a good idea at the time). \nhttps://github.com/Birch-san/box2d3-wasm (https://github.com/Birch-san/box2d3-wasm)\n[10] website of Box2D, Erin Catto's physics engine: \nhttps://box2d.org/ (https://box2d.org/)\n[11] web library for these physics: \nhttps://www.npmjs.com/package/liquidfun3-wasm (https://www.npmjs.com/package/liquidfun3-wasm)\n[12] source code of this demo: \nhttps://github.com/Birch-san/box2d3-wasm-liquidfun-play (https://github.com/Birch-san/box2d3-wasm-liquidfun-play)\nthanks for accompanying Mizuha on her journey!",
+          "score": 0,
+          "time": 1797024509,
+          "parent": "50859513"
+        },
+        {
+          "id": "50859740",
+          "author": "smerik",
+          "body": "Amazing work, as always!",
+          "score": 0,
+          "time": 1797025667,
+          "parent": "50859513"
+        },
+        {
+          "id": "50859755",
+          "author": "dwest92",
+          "body": "Really cool and unique concept dude!",
+          "score": 0,
+          "time": 1797025709,
+          "parent": "50859513"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50858767",
+      "title": "Show HN: 3D Interactive Guide to Dithering",
+      "subreddit": "show-hn",
+      "author": "MediumD",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50858767",
+      "url": "https://devonperoutky.com/dithering/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797020936,
+      "created_at": "2026-12-11T20:28:56+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50858219",
+      "title": "Show HN: Kavero Studio – Open-source design canvas where you own everything",
+      "subreddit": "show-hn",
+      "author": "Arnob1998",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50858219",
+      "url": "https://github.com/Arnob1998/Kavero-Studio",
+      "selftext": "Hey HN, Redwan here, While working on my previous startup working on social media and marketing took away a lot of time from our team.\nI built scrappy automation workflows which helped our company's LinkedIn page to over 2K followers with a 15% engagement rate - and this lead me to eventually create Kavero.\nHighlights:\nCanvas: compose designs with elements, shapes and images just like Canva\nGeneration: generate images with specific workflows like sequence to plan and generate storyboards\nModel: use any closed source models via API keys or supported local image models\nStorage: use any cloud, managed or even local storage of your choice - currently supports Supabase and google drive.\nRemote GPU: if your current workspace lacks the resources to run image/chat models, use remote connection to run inferences on your choice of device - currently it supports Windows\nThis project is also self hostable.\nWhat's next:\nThe main goal of the project was to streamline automation for marketing and social media, current version is the foundation for that.\nBusiness Model:\nInspired from the Supabase planning to explore a open-core commercial model around hosted convenience and more advance automation for businesses. The paid offering is still being worked out.\nAny feedback on the project, idea, approach is greatly appreciated.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797018408,
+      "created_at": "2026-12-11T19:46:48+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50857172",
+      "title": "Show HN: HeadStart – Webcam head tracking for 100+ non-simulator games",
+      "subreddit": "show-hn",
+      "author": "itsloopyo",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50857172",
+      "url": "https://headstart.decoupled.cam/announcement/",
+      "selftext": "Hi all, HeadStart is a free app that adds head tracking to 100+ games on Windows and Linux. It works with a normal webcam (or anything that speaks OpenTrack), and does runtime injection, so no mods get installed in the game dirs. It also uses some custom filtering techniques that give impressive results, and my own open source runtime, running my own ML models.\nThe linked post should probably be split up into several, but HeadStart is part of a broader body of work and I thought it made sense to present it in context - What started as a throwaway test of a Ralph loop quickly escalated into a massive engineering effort aimed at fixing every point of friction in the way of head tracking adoption, while cramming it into hundreds of games.\nI think we missed out by not adopting head tracking outside sims. I've yet to come across a first person game where I don't immediately miss it when I disable it. I'd like more people to experience it, and for it to one day become a common feature in games. So I'm doing what I can to help make that happen.\nI'd love to hear what you think if you try it.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797014389,
+      "created_at": "2026-12-11T18:39:49+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50855690",
+      "title": "Show HN: 50-state LLC vs. S-Corp break-even calculator (with CA/NYC/DC traps)",
+      "subreddit": "show-hn",
+      "author": "garfieldmedia",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50855690",
+      "url": "https://whentoscorp.com",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797008123,
+      "created_at": "2026-12-11T16:55:23+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50854266",
+      "title": "Show HN: GitHub Unwrapped – any GitHub profile as an animated story, no login",
+      "subreddit": "show-hn",
+      "author": "nikhils4",
+      "score": 57,
+      "num_comments": 34,
+      "permalink": "https://news.ycombinator.com/item?id=50854266",
+      "url": "https://github-unwrapped.netlify.app",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797002374,
+      "created_at": "2026-12-11T15:19:34+00:00",
+      "comments_data": [
+        {
+          "id": "50855638",
+          "author": "etwigg",
+          "body": "I like the idea! But a lot of the repos I start are under an org name rather than my personal name. Every single repo that I try to market or advertise at all is under an org name. Right now the wrapped doesn't cover or merge them at all, so neither of my reports feels \"right\" to me. My two reports fwiw:\n- https://github-unwrapped.netlify.app/u/diffplug (https://github-unwrapped.netlify.app/u/diffplug)\n- https://github-unwrapped.netlify.app/u/nedtwigg (https://github-unwrapped.netlify.app/u/nedtwigg)",
+          "score": 0,
+          "time": 1797007931,
+          "parent": "50854266"
+        },
+        {
+          "id": "50862430",
+          "author": "yallpendantools",
+          "body": "This is somehow nostalgic from waybackwhen Github was \"social coding\" and every other startup on the frontpage of HN is \"social x\" or, heck, \"Uber for x\". Waybackwhen one of the debates is whether maintaining/encouraging a contribution streak is healthy[1].\nI actually maintained a whole year on the year [1] was posted. Sure, there was some creativity involved with changing the timezone of my local machines but that was two days max. I understand why that can't be represented here but, still, shame.\n[1] https://zachholman.com/posts/streaks/ (https://zachholman.com/posts/streaks/)",
+          "score": 0,
+          "time": 1797046993,
+          "parent": "50854266"
+        },
+        {
+          "id": "50857754",
+          "author": "raju",
+          "body": "Ha! Fun site. Fun story—Chris Wanstrath keynoted eRubyCon in Columbus, OH, in 2008, which is when I heard about this startup he was working on. I signed on—apparently I am user #20,939. Pretty sure I joined GitHub earlier than most folks who work at GitHub today.\nSpeaking of the keynote, it was discussed here on HN! https://news.ycombinator.com/item?id=282158 (https://news.ycombinator.com/item?id=282158)",
+          "score": 0,
+          "time": 1797016648,
+          "parent": "50854266"
+        },
+        {
+          "id": "50858224",
+          "author": "Macha",
+          "body": "Apparently I got there before 100.0% of Github users (though still around 100k). I feel old.",
+          "score": 0,
+          "time": 1797018438,
+          "parent": "50854266"
+        },
+        {
+          "id": "50857198",
+          "author": "Rishabh-Singhal",
+          "body": "It's fun to review the history. However, a lot of my repos are under my org.",
+          "score": 0,
+          "time": 1797014514,
+          "parent": "50854266"
+        },
+        {
+          "id": "50857755",
+          "author": "skyberrys",
+          "body": "This is charming! I had low expectations but overall it exceeded them.",
+          "score": 0,
+          "time": 1797016648,
+          "parent": "50854266"
+        },
+        {
+          "id": "50855746",
+          "author": "omoikane",
+          "body": "Rather than saying \"You are a night owl ... in this device's time zone\", I wish this page would make a guess as to which time zone the user is in according to typical working hours.",
+          "score": 0,
+          "time": 1797008299,
+          "parent": "50854266"
+        },
+        {
+          "id": "50859998",
+          "author": "dvh",
+          "body": "You guessed my reading speed wrong.",
+          "score": 0,
+          "time": 1797026787,
+          "parent": "50854266"
+        },
+        {
+          "id": "50855884",
+          "author": "evrimsel",
+          "body": "Love the idea and how it's done, but I'm curious, what made you build it?",
+          "score": 0,
+          "time": 1797008829,
+          "parent": "50854266"
+        },
+        {
+          "id": "50854841",
+          "author": "serdemozkan",
+          "body": "I tried your app. Nice to check it annually..",
+          "score": 0,
+          "time": 1797004669,
+          "parent": "50854266"
+        },
+        {
+          "id": "50855789",
+          "author": "pompeii",
+          "body": "why and how Claude github user is 17 years old? How is that possible?",
+          "score": 0,
+          "time": 1797008447,
+          "parent": "50854266"
+        },
+        {
+          "id": "50863726",
+          "author": "nottorp",
+          "body": "Funny. I am \"the veteran\". I have 0 public repos but i was on github before 99.4% of the current github accounts...",
+          "score": 0,
+          "time": 1797064506,
+          "parent": "50854266"
+        }
+      ]
+    },
     {
       "source": "hackernews",
       "stream": "show-hn",
@@ -10,15 +270,52 @@
       "title": "Show HN: I scored 12k stays near national parks for dark skies and quiet",
       "subreddit": "show-hn",
       "author": "dubovetzky",
-      "score": 2,
-      "num_comments": 0,
+      "score": 13,
+      "num_comments": 2,
       "permalink": "https://news.ycombinator.com/item?id=50853546",
       "url": "https://unplugstays.com/",
       "selftext": "",
       "is_self": false,
       "is_video": false,
       "time": 1796999194,
-      "created_at": "2026-12-11T14:26:34+00:00"
+      "created_at": "2026-12-11T14:26:34+00:00",
+      "comments_data": [
+        {
+          "id": "50855784",
+          "author": "PopAlongKid",
+          "body": "Per the actual title, I think the word \"rated\" instead of \"scored\" is less ambiguous, since \"scoring\" something can mean winning or otherwise obtaining it, for example \"I scored tickets to the biggest concert of the year\".",
+          "score": 0,
+          "time": 1797008409,
+          "parent": "50853546"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50852850",
+      "title": "Show HN: I rebuilt Haraka, my programmable mail server, as a full mail suite",
+      "subreddit": "show-hn",
+      "author": "baudehlo",
+      "score": 16,
+      "num_comments": 2,
+      "permalink": "https://news.ycombinator.com/item?id=50852850",
+      "url": "https://harakamail.com",
+      "selftext": "I'm Matt Sergeant the author of Haraka. I just release v4 to npm.\nFor those who don't know the project, Haraka is an SMTP (email) server that I wrote to try and solve performance problems I was having with my spamtrap SMTP server written in Perl. It turned out to be quite popular, and is used by the likes of Craigslist and DuckDuckGo.\nHaraka v4 goes a HUGE step further. It's a massive change from v3.\n* Full backwards compatibility with v3\n* But also now full-suite\n* IMAP, JMAP, CalDAV, CardDAV, etc\n* Post-Quantum encryption ready\n* Full webmail, calendar, contact management\n* Admin panel\n* PERFORMANCE! Haraka v4 is built to outperform v3, and all the newcomers\n* Full ESP delivery suite of features, including traffic shaping, warm up, IP pools, singular queue across a cluster, etc.\n* Mailing lists built in\n* And of course, an MCP server so your agent can query your mail\nhttps://harakamail.com (https://harakamail.com) - there's a slideshow on there that goes through the main features.\n`npm i -g haraka-suite` to get the full lot. If you only want the SMTP server it's still the old `npm i -g haraka@next`",
+      "is_self": false,
+      "is_video": false,
+      "time": 1796996513,
+      "created_at": "2026-12-11T13:41:53+00:00",
+      "comments_data": [
+        {
+          "id": "50862082",
+          "author": "MiroslavPokorny",
+          "body": "typescript ? Is javascript really a good choice for a multi user system ?",
+          "score": 0,
+          "time": 1797043631,
+          "parent": "50852850"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -27,15 +324,33 @@
       "title": "Show HN: Fardesk – WhatsApp Style Chat for Local Claude Code Sessions",
       "subreddit": "show-hn",
       "author": "franze",
-      "score": 4,
-      "num_comments": 0,
+      "score": 7,
+      "num_comments": 3,
       "permalink": "https://news.ycombinator.com/item?id=50852137",
       "url": "https://fardesk.franzai.com/",
       "selftext": "",
       "is_self": false,
       "is_video": false,
       "time": 1796993009,
-      "created_at": "2026-12-11T12:43:29+00:00"
+      "created_at": "2026-12-11T12:43:29+00:00",
+      "comments_data": [
+        {
+          "id": "50857112",
+          "author": "franze",
+          "body": "I just got an email with another security question, I choose this design aka you need a (free) tailscale account\nsee https://fardesk.franzai.com/#security (https://fardesk.franzai.com/#security)\n> Tailnet only\n> The daemon listens only on its Tailscale address, and there is no other way in: no other address, no password login, no TLS of its own. Tailscale (WireGuard) encrypts and authenticates every connection. Use a tailnet that only you use.\n> One-time pairing codes\n> The QR code you scan holds a short-lived, single-use code, not a permanent token. Each phone gets its own token, stored in the Keychain and bound to the Tailscale device it paired from, and you can revoke it at any time.",
+          "score": 0,
+          "time": 1797014157,
+          "parent": "50852137"
+        },
+        {
+          "id": "50855948",
+          "author": "evrimsel",
+          "body": "I like this app, it could be great for working on long trips. Is it completely safe?",
+          "score": 0,
+          "time": 1797009090,
+          "parent": "50852137"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -150,8 +465,8 @@
       "title": "Show HN: Underlay, Arch Linux full screen on a Mac without dual booting",
       "subreddit": "show-hn",
       "author": "seg6",
-      "score": 88,
-      "num_comments": 49,
+      "score": 102,
+      "num_comments": 54,
       "permalink": "https://news.ycombinator.com/item?id=50848651",
       "url": "https://seg6.space/underlay/",
       "selftext": "",
@@ -160,14 +475,6 @@
       "time": 1796963987,
       "created_at": "2026-12-11T04:39:47+00:00",
       "comments_data": [
-        {
-          "id": "50854408",
-          "author": "abhijitwt",
-          "body": "are the multiple linux installs separate disk images or do they share anything?",
-          "score": 0,
-          "time": 1797002958,
-          "parent": "50848651"
-        },
         {
           "id": "50851141",
           "author": "terhechte",
@@ -185,11 +492,11 @@
           "parent": "50848651"
         },
         {
-          "id": "50851830",
-          "author": "ivankra",
-          "body": "Architecture looks similar to https://github.com/fxgl/steamac (https://github.com/fxgl/steamac) at a glance, both built on top of libkrun+Venus.\nI'm wondering how it fares over Virtualization.framework (VZ), have you tried prototyping with it? VZ seems like a better base overall except for graphics - but it's starting to improve with the introduction of VZCustomVirtioDevice in macOS 27+.",
+          "id": "50854811",
+          "author": "feep",
+          "body": "Oof.\nWell done, seg6.\nThis is what I have wanted for the mac since apple silicon. GPU Accelerated Linux VM.\nhttps://browserbench.org/Speedometer3.1/ (https://browserbench.org/Speedometer3.1/) ratings\n- Underlay 0.1.4, hyprland chromium: 21.6\n- Native macOS Chrome: 28.3\nNot 100%, but really well done. I can probably live with it if I upgrade from the slowest Apple Silicon machine ever made (m1 air).\nGonna be super fun (not being flippant) to find useful ways to integrate the best of Linux and macOS.\nTime to move my linux dotfiles to Underlay and play with my old mac.\nThanks.",
           "score": 0,
-          "time": 1796990718,
+          "time": 1797004551,
           "parent": "50848651"
         },
         {
@@ -201,19 +508,11 @@
           "parent": "50848651"
         },
         {
-          "id": "50851690",
-          "author": "christophilus",
-          "body": "Well, this is almost exactly what I was looking for, except I was going to try getting Fedora going rather than Arch.",
+          "id": "50851830",
+          "author": "ivankra",
+          "body": "Architecture looks similar to https://github.com/fxgl/steamac (https://github.com/fxgl/steamac) at a glance, both built on top of libkrun+Venus.\nI'm wondering how it fares over Virtualization.framework (VZ), have you tried prototyping with it? VZ seems like a better base overall except for graphics - but it's starting to improve with the introduction of VZCustomVirtioDevice in macOS 27+.",
           "score": 0,
-          "time": 1796989559,
-          "parent": "50848651"
-        },
-        {
-          "id": "50852117",
-          "author": "0xcuong",
-          "body": "It makes me really interested, so I will give it a try.",
-          "score": 0,
-          "time": 1796992808,
+          "time": 1796990718,
           "parent": "50848651"
         },
         {
@@ -225,19 +524,35 @@
           "parent": "50848651"
         },
         {
+          "id": "50851690",
+          "author": "christophilus",
+          "body": "Well, this is almost exactly what I was looking for, except I was going to try getting Fedora going rather than Arch.",
+          "score": 0,
+          "time": 1796989559,
+          "parent": "50848651"
+        },
+        {
+          "id": "50858818",
+          "author": "thehamkercat",
+          "body": "What about multi-monitor setups?",
+          "score": 0,
+          "time": 1797021149,
+          "parent": "50848651"
+        },
+        {
+          "id": "50852117",
+          "author": "0xcuong",
+          "body": "It makes me really interested, so I will give it a try.",
+          "score": 0,
+          "time": 1796992808,
+          "parent": "50848651"
+        },
+        {
           "id": "50848910",
           "author": "johng",
           "body": "This looks really cool!",
           "score": 0,
           "time": 1796966212,
-          "parent": "50848651"
-        },
-        {
-          "id": "50849260",
-          "author": "demo4567",
-          "body": "Apple could not verify “Underlay” is free of malware that may harm your Mac or compromise your privacy.",
-          "score": 0,
-          "time": 1796969293,
           "parent": "50848651"
         },
         {
@@ -249,11 +564,11 @@
           "parent": "50848651"
         },
         {
-          "id": "50848749",
-          "author": "jackyzgeek",
-          "body": "cool, will give a shoot when 1.0 is ready",
+          "id": "50849260",
+          "author": "demo4567",
+          "body": "Apple could not verify “Underlay” is free of malware that may harm your Mac or compromise your privacy.",
           "score": 0,
-          "time": 1796964910,
+          "time": 1796969293,
           "parent": "50848651"
         }
       ]
