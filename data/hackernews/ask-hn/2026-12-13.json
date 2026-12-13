@@ -1,17 +1,383 @@
 {
   "source": "hackernews",
   "stream": "ask-hn",
-  "last_fetched": "2026-12-13T04:46:32.169558+00:00",
+  "last_fetched": "2026-12-13T22:02:16.453462+00:00",
   "posts": [
     {
       "source": "hackernews",
       "stream": "ask-hn",
+      "id": "50881090",
+      "title": "Ask HN: Should I switch Cursor plans?",
+      "subreddit": "ask-hn",
+      "author": "peteforde",
+      "score": 3,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50881090",
+      "url": "https://news.ycombinator.com/item?id=50881090",
+      "selftext": "The Auto agent setting in Cursor (now Grok Build, ugh) has become remarkably powerful since the Grok/SpaceX merger, and that's because most Auto jobs are being routed through Grok 4.6 or 4.7. It's not Opus 5.5, but the economics of having supposedly \"any agent will do\" tasks performed by models that are in the same ballpark as Opus are remarkably good for people at the $200/month tier.\nYesterday, they started trying to actively get me to voluntarily ditch my grandfathered plan and go all-in on a new Grok Ultra plan, and it's clear that this is a one-way trip. I am trying to pros/cons this and am open to advice.\nCurrent plan gives me 20X Plus (2.5B tokens) access to Cursor models (Auto, Grok 4.6, Grok 4.6, Composer 2.5) and a pool of Other credits than can be used with Opus/Fable queries. I like this very much. I don't like/want to be pushed towards one provider, especially when that provider is not the best option.\nThe new Grok Ultra costs the same, but is a roll-up that bundles AI queries and Twitter premium, which is something I don't use and will never use. It offers 50X Plus tokens, but no Other tokens are included.\nLogic dictates that even though this is A Lot of Auto tokens, they've clearly run their numbers and noticed that paying other providers is expensive so presumably this benefits their bottom line. I think bundling Cursor with Twitter is a dumb plan that doesn't make sense, but much like my internet provider offering me sweet deals on Disney Plus, this part of their strategy is doomed to fail, at least for me. Twitter is cooked for normal people.\nAnyhow, stay or switch? This is not a Monty Hall problem. Perhaps getting 50X vs the 20X Auto credits is worth it; I am a very heavy user.\nWhat do I do, hive mind?",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797195222,
+      "created_at": "2026-12-13T20:53:42+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
+      "id": "50880426",
+      "title": "Ask HN: What are you working on? (December 2026)",
+      "subreddit": "ask-hn",
+      "author": "david927",
+      "score": 78,
+      "num_comments": 250,
+      "permalink": "https://news.ycombinator.com/item?id=50880426",
+      "url": "https://news.ycombinator.com/item?id=50880426",
+      "selftext": "What are you working on? What have you been curious about lately?",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797191917,
+      "created_at": "2026-12-13T19:58:37+00:00",
+      "comments_data": [
+        {
+          "id": "50881948",
+          "author": "joch",
+          "body": "I have been working on Eldstad, a chat app that you deploy to your own server. The main benefit is that you control where the data lives, which is neat for businesses and for people who just want to be in control if their own data.\nYou can also share a channel between two Eldstad instances, so it's easy to collaborate with other teams. That way you are not on your own island even though you are running a self-hosted instance.\nIt has support for Discord and Slack compatible webhooks, so it's a drop-in for many workflows. It also has optional personal and channel agents with mcp support, which can be used to create agentic workflows. The instance itself is also an mcp server, so you can connect to it from your agent and post as an agent for the user.\nApps for iPhone/iPad/Mac are currently in a private TestFlight, and the web app can also be installed as a PWA.\nThere’s a Docker demo if you want to poke around: https://github.com/joch/eldstad#try-the-local-demo (https://github.com/joch/eldstad#try-the-local-demo)\nHere's the landing page to read a bit more: https://eldstad.cloud/ (https://eldstad.cloud/)",
+          "score": 0,
+          "time": 1797199314,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881938",
+          "author": "glub",
+          "body": "IaC for my whole home.\nI've always wanted every device in my house treated as infrastructure: every setting (even the BIOS of a random consumer motherboard) declared, version-controlled and drift-monitored. Plus central logging, Grafana, OpenTofu/Ansible, alerts and tickets. All the goodies.\nSo far I've got these under code and central monitoring:\n- OPNsense router, via my fork of the community Terraform provider\n- Mikrotik switch\n- Omada APs\n- Unraid server (most of it, it's a bit of a kitchen sink), down to every AMI BIOS setting, plus IPMI and Redfish\n- A NixOS workload server that hands out disposable machines to agents through an E2B-compatible API (vibemon)\n- 2 LG TVs (rooted), with picture settings synced from RTINGS\n- Robot vacuum\n- 2 Google Pixel phones\n- *arr import lists\nSome nice tools came out of it, like a CLI/RPC/MCP for AMI BIOS. I'll open source them once things settle.\nNow one CLI controls nearly every device in the house, except the ones I can't root (PS5). I don't open dashboards or change settings by hand anymore. I just message Claude things like:\n\"What's up with DNS?\"\n\"Anything sketchy going on over past 30 days?\"\n\"Route the PS5 through MPTCP over all 5 WAN links and starve everything else for now, I'm downloading a game\"\n\"Check what we've watched on Emby from the living room TV and pick something for tonight\"\n\"Calibrate the living room LG TV for the best colors in GTA 6\"\n\"Grab a NixOS sandbox from the workload server and reverse engineer this firmware\"\nIt's genuinely magical to just ask my house to do things. Plus the security benefits - the holes some devices leave out of the box are scary, even some enterpise-ish motherboards, which I wouldn't have known without opus reverse engineering the firmware.",
+          "score": 0,
+          "time": 1797199264,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881318",
+          "author": "tim-fan",
+          "body": "Creating maps of the Christmas lights in my area.\nI put a 360 camera on my car and drive around for several hours. \nPost process images with a festivity scoring model to show on a map where the most festive houses are.\nTechnical directions I'm exploring - better festivity ranking, improving spatial accuracy, 3D point cloud maps.\nTo date I've covered over 12k homes in about 13 hours driving.\nI'm trying to figure out a way to set this up as a fundraiser, to map more and more of the city and at the same time generate many donations for good causes. I'd love to hear suggestions about how to scale this.\nThis year's map: https://festivity.tim-fan.xyz/2026/rancho-penasquitos/ (https://festivity.tim-fan.xyz/2026/rancho-penasquitos/)\nLocal news segment about the project: https://youtu.be/7jAC8aostS0 (https://youtu.be/7jAC8aostS0)\nCode: https://github.com/tim-fan/festivity_maps (https://github.com/tim-fan/festivity_maps)",
+          "score": 0,
+          "time": 1797196224,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881946",
+          "author": "solomonb",
+          "body": "Working on formalizing `Polynomial Functors: A Mathematical Theory of Interaction` in cubical agda.\nhttps://github.com/cofree-coffee/poly (https://github.com/cofree-coffee/poly)",
+          "score": 0,
+          "time": 1797199299,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881236",
+          "author": "dimitricole",
+          "body": "At work and among my friends, I've watched people build incredibly helpful things with Claude, then hit a wall getting them to anyone else. I wanted to give them an easy way to share those apps with the people who'd benefit, so I built Ovenlight.\nWith Ovenlight, your coding agent can put your app on your phone, while it's hosted from your own computer, off the public internet (and away from companies that wants your data). You send each person an invite link. They install Ovenlight on their iPhone or Android phone, tap the link and choose Join, with nothing to sign up for.\nThe phone app has a Tailscale node built in, and each app runs as its own node on your computer. A guest's phone joins your Tailscale network and has access to only the apps you invited them to.\nNew on December 9: While your computer sleeps, your phone opens a limited offline copy of each app as you last saw it. Also, group invite links for family chats.\nThe phone apps and the program on your computer are open source, so you can check what you're trusting: https://github.com/snowy-ghost/ovenlight (https://github.com/snowy-ghost/ovenlight)\nCurious, what's something you've built that you share with others, and how do you share it today?",
+          "score": 0,
+          "time": 1797195881,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881858",
+          "author": "quinito",
+          "body": "I'm working on World Watcher (https://worldwatcher.live (https://worldwatcher.live)). It's an interactive world map of live webcam streams from YouTube.\nThe idea is to offer a high-quality and fun experience of simply watching life happen around the world. On World Watcher, every camera is correctly geolocated, videos play directly on the map, and offline streams are automatically removed or replaced a few times a day. You can also filter the streams by type of place or by feature, for example beaches or streams with audio. And if you don't know where to go, use the Explore button to travel somewhere random.\nThe project is crowdfunded, has been shared on social media, and has been featured in a few articles. I've received lovely feedback from supporters, such as older people who can no longer travel and say this is now their favorite way of travelling, and teachers who use it in their classes. So overall, I'm very happy with how it's going.",
+          "score": 0,
+          "time": 1797198880,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881650",
+          "author": "rolfus",
+          "body": "I made a running app [1].\nMy motivation was that I've used all the popular big ones, and have put up with them for years. The biggest pet peeve for me personally was that the audio features always seemed like an afterthought (audio announcements are important to me). To name one example, Strava would refuse to play announcements if I was already playing music from Spotify, and also won't let me choose which info I want to hear..\nI just wanted a running tracker that would let me configure exactly what kind of announcements I get, in my preferred order and frequency. I also wanted an app that didn't force an account on you and had you sign up for spam.\nIt's been fun to work on. And it's completely replaced Strava for me.\nIt's probably the wrong time of year to release a running app, but I figured that I'd just put it out there so that I at the very least can tick \"published an app\" off my bucket list, and maybe someone else will find it useful?\n[1] https://software.mjones-foui.no/audiorun/fornerds.html (https://software.mjones-foui.no/audiorun/fornerds.html)\nIt's just for Android, since that's what I use.",
+          "score": 0,
+          "time": 1797197818,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881848",
+          "author": "s-macke",
+          "body": "Reverse-engineering several C64 and DOS games and port them to the web\n* Project Stealth Fighter: https://github.com/s-macke/Project-Stealth-Fighter-reborn (https://github.com/s-macke/Project-Stealth-Fighter-reborn)\n* Dragon Strike: https://github.com/s-macke/Dragon-Strike-Reborn (https://github.com/s-macke/Dragon-Strike-Reborn)\n* Soul Crystal: https://github.com/s-macke/Soul-Crystal (https://github.com/s-macke/Soul-Crystal)\nStill porting: Space Rogue, All Freescape games",
+          "score": 0,
+          "time": 1797198847,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881342",
+          "author": "feliixh",
+          "body": "I have been building out https://www.accessmrf.com (https://www.accessmrf.com)\nThis is a tool that lets you see the price of any medical procedure, for any insurer by processing Transparency in Coverage data and storing it in an easy to query format.\nIt is an open dataset, no accounts required. Open for ideas, but the next steps on my roadmap are making this easy to leverage to LLMs (to answer questions) and highlighting price variation across payers in the same hospitals (e.g. when are cash prices higher than insurer prices, and to what extent?).\nThe primary audience here are researchers, consultants and innovators that haven't set up their own data pipeline and want to explore the data. I am hoping to build a bedrock for applications using this data to improve the healthcare system.",
+          "score": 0,
+          "time": 1797196339,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881883",
+          "author": "fla",
+          "body": "I'm building Spine, a (cloud-based) agentic application platform.\nFor the past two years, I've been building various harnesses and other LLM-based applications and got tired of solving the same problems over and over again, so I decided to build a general-purpose solution!\nIt's still very early, but I've written about some of the ideas behind it in a blog post [1].\nIf you're working on similar problems, I'd love to hear about it! Feel free to reach out at hey at spine-labs.ai.\n[1] https://0xc0ff.ee/posts/im-building-spine (https://0xc0ff.ee/posts/im-building-spine)",
+          "score": 0,
+          "time": 1797198954,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881645",
+          "author": "Lerc",
+          "body": "A webgl based AdamW trainer. It uses a very simple kind-of macro assembler to turn a string of basic tensor operations into a set of shaders. Obviously slower than using maybe GPU or WebGPU, but allows most people to do some basic training in a browser.\nI'm hoping to be able to make a few browser runnable examples as explainers.\nIf it works particularly well I might see if I can make a little game with something that does live reinforcement learning.\nI have one of a little 2d car training to drive around a track using RL. I used the vehicle physics tutorial that was posted on HN a week or three ago. I'd like to make it other car aware and train them to race.\nIn another area, got my first HDMI out from my RP2350 outputting 1024x768 to HDMI but repeating 2 pixels across and 3 scanlines down. This gives me 512x256 which is almost square on a wide-screen display.\nIt can run a text mode, tiled graphics, sprites, and simple image buffers, in 1,2,4, and 8 bits per pixel palettes. Got it successfully generating a text mode backdrop, some sprites, scrolling tile layer, more sprites, and a 1 bit-per-pixel framebuffer showing a rotating cobra MK3. All composited together in time for the next scanline.\nOh and the most cursed 3d modeler you've ever seen. It's hard to use but you can fit a model with an animated texture into a URL.\nhttps://fingswotidun.com/tests/meshmaker (https://fingswotidun.com/tests/meshmaker)",
+          "score": 0,
+          "time": 1797197803,
+          "parent": "50880426"
+        },
+        {
+          "id": "50881796",
+          "author": "starfallg",
+          "body": "For the past 2 months I've been making Maido, a family of 11+ free open-ended immersive games where you walk up and talk to people and run errands, basically virtually larping in town/city in a place where you want to learn the language. It's powered by Gemimi Live if you have your own free Gemini API key (it stays on your device). I also host a cascading LLM/TTS mode for free if you don't want to get or use the Gemini key. Currently in Japanese, French, Spanish (MX/ES), English (US/UK), Portuguese (BR), Cantonese, Korean, Mandarin and German. Italian is basically done but not had time to release yet.\nhttps://maido.place/ (https://maido.place/)\nFor those that have been using bento/slides, it's is still being constantly updated, and I'm also on the cusp of releasing the first parts of bento/office with a passkey-based identity system that can be self-hosted and federated.\nhttps://bento.page/ (https://bento.page/)\nAlso in the works is a complete post-quantum overlay VPN system based on wireguard (ala tailscale or netbird) that can be fully self-hosted and has all of the features of enterprise solutions like ZPA and more. Like bento, this will be fully open sourced, either MIT or Apache 2.0 licensed.",
+          "score": 0,
+          "time": 1797198559,
+          "parent": "50880426"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
+      "id": "50879366",
+      "title": "Ask HN: How do you use LLMs to write code without losing your mental model?",
+      "subreddit": "ask-hn",
+      "author": "hackerthemonkey",
+      "score": 5,
+      "num_comments": 7,
+      "permalink": "https://news.ycombinator.com/item?id=50879366",
+      "url": "https://news.ycombinator.com/item?id=50879366",
+      "selftext": "Which LLM-assisted workflows have you found to work best in terms of both precisely implementing human intent and leaving the author with a clear mental model of the system’s behaviour (as close as possible to the mental model they would have had if they had written the code manually) including both the what and the how",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797185720,
+      "created_at": "2026-12-13T18:15:20+00:00",
+      "comments_data": [
+        {
+          "id": "50880899",
+          "author": "alasr",
+          "body": "I'm building my own specialist tools to assist with the work I'm doing. For instance, I like Jev AI but I'd like to use a local LLM model instead for privacy and business reasons. Therefore, I built Playmaker[1,2] as part of larger ensemble of tools I find useful for specific tasks.\nNot sure if it helps answering your main question though.\n--\n1- https://github.com/weblixir/playmaker-ai (https://github.com/weblixir/playmaker-ai)\n2- https://news.ycombinator.com/item?id=50880592 (https://news.ycombinator.com/item?id=50880592)",
+          "score": 0,
+          "time": 1797194385,
+          "parent": "50879366"
+        },
+        {
+          "id": "50879853",
+          "author": "whatarethembits",
+          "body": "I'm trying to figure out the same problem. As soon as AI starts spitting out huge PRs, I'm lost. No, asking AI to explain doesn't help much. It helps as much as reading about swimming helps one swim.\nWhat I've found works for me is to use AI to brain storm the spec of what I'm trying to build (Matt Pocock's grill-me skill). Then use that to brainstorm the architecture in terms of modules, classes, function signatures. Then create those files and class/function stubs manually. Typing out those characters by hand is vital for it to stick in my brain. I then use AI to implement each function, or a module if its simple/routine enough, one by one, reading each line of code to ensure it fits my taste. Often AI will introduce me to standard library functions that are new to me. Models are notoriously bad at naming things in the way I like, or the way the code flows/reads. No matter how much planning or brain storming I do, I always discover a good amount of ambiguity still to be figured out as I go through the implementation. When AI makes decisions about these, I don't like the results most of the time; likely because I don't understand them, as a result of handing off control to AI.\nFor tests, I work out test stubs with AI, and then type them out with hand. Then same process as above.\nMost sessions I'll attempt to implement a few functions and modules by hand. If I don't do this, I eventually notice a dip in my ability to imagine a solution, which reduces my ability to judge and shape AI's output.\nObviously this is slower than vibe coding (actually not really in the long term), but until we reach a point where AI can \"take the wheel\" 100% of the time and produce results that I'll like 100% of the time, I need to maintain my abilities and a full mental model of any codebase that I care about. I accept \"being left behind\". I accept the risk of my skills not being commercially viable in the future. There are many things I still need to learn about architecting code and giving the wheel to AI is NOT going to get me there.",
+          "score": 0,
+          "time": 1797188695,
+          "parent": "50879366"
+        },
+        {
+          "id": "50881080",
+          "author": "robeotx",
+          "body": "hah, I posted a similar question just a couple hours ago (link below if you're interested). it seems this is a common issue most of us are experiencing.\nI quit my job just over a year ago to do my own thing and when I did, I committed to not writing my own code. soon, that translated to not reviewing code. I instead focused on designing the specs (in an overly massive waterfall like way - weeks long context dumps having AI help me shape it into something cohesive, delivering specs and designs) and then spent just as much time (often more) designing the tests and evals to determine quality + intent mapping.\na big thing that helped was ensuring there were intermittent checkpoints where there'd have to be a packagable/deployable version that allowed me to get hands-on confirmation things were working the way I expected. if it was backend or infra, I would have the agents spin up either a terminal-based review I could run myself and verify, or an HTML-based one with built-in steps that would spit out live terminal outputs and such. if UI, those are more straight forward.\nthese days, you can have a model pretty rapidly spit out a checkpoint video to show you exactly what it is doing and how things are working (and what isn't / is known to be undone). I find myself treating myself almsot like a kid by having frontier agents boil things down so much, but it's the best way I've found to consume the most cognitively demanding content w/o feeling being overwhelmed or being the bottleneck (usually both, though).\nhttps://news.ycombinator.com/item?id=50879332 (https://news.ycombinator.com/item?id=50879332)",
+          "score": 0,
+          "time": 1797195169,
+          "parent": "50879366"
+        },
+        {
+          "id": "50879570",
+          "author": "creaktive",
+          "body": "I start with short precise instructions. And then I, uh, continue giving short precise instructions! It just works. Most likely, because I’m one of these people who pause mid sentence to pick the exact word. I also notice that most people struggle a lot with verbal precision. Probably they emit part of the meaning non-verbally, but I happen to struggle with that, so, wouldn’t know for sure.",
+          "score": 0,
+          "time": 1797187042,
+          "parent": "50879366"
+        },
+        {
+          "id": "50879905",
+          "author": "verdverm",
+          "body": "have a look at some of my recent PRs on https://github.com/verdverm/veg (https://github.com/verdverm/veg)\nthings to note\n- I have multiple implementation attempts, sometimes fused on top of one\n- I have multiple reviews that I skim and have fused with guidance\n- I make manual reviews, changes, and comments\nI spend the time to read, write, and understand, it is a choice",
+          "score": 0,
+          "time": 1797188998,
+          "parent": "50879366"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
+      "id": "50878976",
+      "title": "Ask HN: What are your predictions for 2027?",
+      "subreddit": "ask-hn",
+      "author": "gremlin0",
+      "score": 7,
+      "num_comments": 6,
+      "permalink": "https://news.ycombinator.com/item?id=50878976",
+      "url": "https://news.ycombinator.com/item?id=50878976",
+      "selftext": "It is a very broad question to ask, however it is December 2026 and it is almost the end of the year.\nWhat do you expect to see next year—what is going to change in technology, society, etc.?\nI asked my friends and family the same question and got some opinions. However, they may be biased.\nHere they are:\n- We are seeing some decline in proprietary software.\n- Slow death of crypto (all my friends are already out of it).\n- More security breaches (offense is always 1-2 steps ahead of defense) due to AI.\n- Because of security reasons, many public APIs and services will start closing public access, and the internet will slowly change from what it was 5 years ago.\n- More vibecoding apps replacing proprietary software.\n- More restrictions on mobile OS.\n- Software AI / \"dark factories\" in software companies will become common practice.\n- More layoffs.\n- The game industry will struggle. Death of exclusive console games—AI can port/build them for any platform today without any problems. We have more games today than we have players to play them; marketing will come first rather than the game itself. Some game companies will die.\n- Some companies will slowly start to die (Microsoft, Canva, JetBrains, etc.).",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797183302,
+      "created_at": "2026-12-13T17:35:02+00:00",
+      "comments_data": [
+        {
+          "id": "50879742",
+          "author": "neuralkoi",
+          "body": "Optimistic:\n- Significant amount of small positive changes at the local level (i.e. community driven efforts, post-COVID era social system reconstruction, ect)\n- Democratization of complex systems (i.e. Joe can build his own software)\n- More and more people will begin to see social media as harmful and begin to actively shun it\n- More and more people will begin to escape the rat race\n- Major world conflicts (Ukraine, Iran, ect) will begin to mellow out (as AI becomes the driving focus for major powers)\nPessimistic:\n- At least one utility \"outage\"-type event in a major metro area.\n- 1 CEO of a major tech company will be \"replaced\" as world powers begin to reign in control over AI\n- A significant amount of white collar jobs will face layoffs",
+          "score": 0,
+          "time": 1797188082,
+          "parent": "50878976"
+        },
+        {
+          "id": "50879427",
+          "author": "AnimalMuppet",
+          "body": "AI will continue to advance. However, in 2027 we will start to bump into some fundamental limits. I don't think AI (or at least LLMs) can do everything, and we'll start to get a sense of what it can't do - really can't do, not just \"we haven't figured out how to make it yet\".\nAnd with that will come a tempering of the AI hype, or maybe a disbelieving of the more breathless attempts to hype it.",
+          "score": 0,
+          "time": 1797186154,
+          "parent": "50878976"
+        },
+        {
+          "id": "50878992",
+          "author": "paiva01",
+          "body": "The death of AI, end of wars, end of hate and all ill be like 2016",
+          "score": 0,
+          "time": 1797183374,
+          "parent": "50878976"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
+      "id": "50876124",
+      "title": "Ask HN: Best Podcasts of 2026?",
+      "subreddit": "ask-hn",
+      "author": "adriancooney",
+      "score": 117,
+      "num_comments": 177,
+      "permalink": "https://news.ycombinator.com/item?id=50876124",
+      "url": "https://news.ycombinator.com/item?id=50876124",
+      "selftext": "For me:\n- TBPN\n- World War II with Tom Hanks\n- Bear Hunt\n- Prof G Markets\n- Philosphize This!\n- Stratechery\n- Sean Carroll’s Mindscape\n- Cheeky Pint",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797168142,
+      "created_at": "2026-12-13T13:22:22+00:00",
+      "comments_data": [
+        {
+          "id": "50881308",
+          "author": "CircuitSeuss",
+          "body": "Low, by Jack Rhysider.\nThe dramatic biography of an absolutely wild life story. Drugs, murder, living on the streets of Russia, the dark web, vigilante justice, and more… my description doesn't do it justice. This is the kind of media that makes you reassess your worldview. \nhttps://thisislow.com/ (https://thisislow.com/)\nTo Catch a Thief: North Korea On Our Payroll (season 2).\nNicole Pearlroth’s amazing investigative reporting and interviews on US- North Korean economic and cyber relations. \nhttps://www.rubrik.com/lp/to-catch-a-thief-podcast (https://www.rubrik.com/lp/to-catch-a-thief-podcast)\nFirewalls Don’t Stop Dragons, with Carey Parker. Privacy, security, and current events broken down in a way that’s understandable for non-experts. Unlike the two recommendations above this one isn't new, but Carey has produced some really good episodes this year, and I’ve been very impressed with the consistent quality of the show. \nhttps://podcast.firewallsdontstopdragons.com/2026/07/06/defe... (https://podcast.firewallsdontstopdragons.com/2026/07/06/defending-device-data/)",
+          "score": 0,
+          "time": 1797196183,
+          "parent": "50876124"
+        },
+        {
+          "id": "50879991",
+          "author": "justAnotherHero",
+          "body": "Signals and Threads from Jane Street.\nI listened to the episode they did with Will Wilson from Antithesis and this resulted in me doing a deep dive on FoundationDB, what antithesis is doing today property testing, deterministic simulation testing and all that fun stuff.\nI've had dreams of working on a team like fdb, today's antithesis and jane street due to that one episode alone.\nThe rest of the episodes are usually pretty high quality, depends on the guest and their domain and how interesting you'll find it.\nPersonal favorites are the performance engineering and memory management episodes from a few years ago.",
+          "score": 0,
+          "time": 1797189528,
+          "parent": "50876124"
+        },
+        {
+          "id": "50881808",
+          "author": "photios",
+          "body": "https://linuxunplugged.com/ (https://linuxunplugged.com/)\nAnd just anything by Chris and the \"Jupiter broadcasting\" gang:\nhttps://www.jupiterbroadcasting.com/show/ (https://www.jupiterbroadcasting.com/show/)",
+          "score": 0,
+          "time": 1797198632,
+          "parent": "50876124"
+        },
+        {
+          "id": "50880473",
+          "author": "dmschulman",
+          "body": "Maybe I'm late to the party but my favorite discovery this year was Darknet Diaries, great storytelling that reminds me of Search Engine but deeper on a technical/geek level. And the host is a security researcher so I feel I can trust the perspective. As someone who grew up with 80s/90s hacker culture it has been both nostalgic and informative.\nI'm also a long time listener of Panic World, which has grown and changed over time, gotten more political (which I don't mind) but they do some great deep dives on internet culture stuff. Funny and engaging.",
+          "score": 0,
+          "time": 1797192204,
+          "parent": "50876124"
+        },
+        {
+          "id": "50880975",
+          "author": "elAhmo",
+          "body": "I like the The Rest is Politics, and their Leading as well as US version of the podcast. Great guests, topics, balanced view of many topics and although politics can be overwhelming, I do find them informative, funny and thought provoking.\nCtrl-Alt-Speech is good one as well that talks about content moderation, social media, and AI related topics.\nPlain English and Hidden Forces are good for variety of topics in finance, world, politics as well and depending on the guest, I might give Smartless a listen too.",
+          "score": 0,
+          "time": 1797194769,
+          "parent": "50876124"
+        },
+        {
+          "id": "50880438",
+          "author": "ultrasounder",
+          "body": "Philosophize this by Stephen West. My first introduction to the general field of \"Western Cannon\" as I am from India originally. Each episode(some times a series ) tackles the central idea of one of the Philosophers and their meta-physics. Highly encourage to follow chronologically. His wit infused monologues convey his true passion for his art. Fun fact. He is a high-school grad and used to work at the Kirkland, WA Costco(The OG warehouse) and self-taught.",
+          "score": 0,
+          "time": 1797191971,
+          "parent": "50876124"
+        },
+        {
+          "id": "50879611",
+          "author": "vicentereig",
+          "body": "I've been _quietly_ listening to PJ Vogt's Search Engine's and today I finally signed up for their Incognito mode. I find it refreshing and delightfully unpredictable. I'm always curious where the next rabbit hole is gonna lead me.",
+          "score": 0,
+          "time": 1797187296,
+          "parent": "50876124"
+        },
+        {
+          "id": "50879687",
+          "author": "pesfandiar",
+          "body": "I've been listening to \"Strong Songs\" by Kirk Hamilton. He takes apart great songs of different genres and shows how they were made and what makes them strong.",
+          "score": 0,
+          "time": 1797187750,
+          "parent": "50876124"
+        },
+        {
+          "id": "50880543",
+          "author": "nothercastle",
+          "body": "Rational reminder - is one of the best no nonsense financial planning podcasts. Really leveled me off into the right mindset.\nIndependent dealer podcast - they talk the day to day of running a small dealership that I find details of fascinating.",
+          "score": 0,
+          "time": 1797192637,
+          "parent": "50876124"
+        },
+        {
+          "id": "50876918",
+          "author": "quibono",
+          "body": "I quite enjoy The Rest is History.\nThey sometimes do a popular-science level treatment and there’s a fair bit of secondary source use but they’re very fun. The hosts have nice synergy and the topics are quite interesting.\nThe multiple episode series are far better than one-offs in my opinion.",
+          "score": 0,
+          "time": 1797172750,
+          "parent": "50876124"
+        },
+        {
+          "id": "50880961",
+          "author": "Amir6",
+          "body": "For me the most enjoyable business and tech conversations happen on My First Million podcast by Shaan Puri and Sam Parr!\nhttps://mfmpod.com/ (https://mfmpod.com/)",
+          "score": 0,
+          "time": 1797194716,
+          "parent": "50876124"
+        },
+        {
+          "id": "50880996",
+          "author": "samhclark",
+          "body": "I discovered and have really enjoyed Volts[1] this year. It's been really refreshing to hear about what's actually happening with the clean energy transition. A few that stand out to me from this last year are the episode about Greenlight America [2], the one about Zero Homes [3], and the interview with Jane Flegal about the IRA/national policy [4].\nFound this podcast maybe halfway through the year? and it ended up third place behind Mindscape and Acquired in terms of minutes listened in 2026.\n[1] https://www.volts.wtf/about (https://www.volts.wtf/about)\n[2] https://www.volts.wtf/p/checking-back-in-with-greenlight (https://www.volts.wtf/p/checking-back-in-with-greenlight)\n[3] https://www.volts.wtf/p/streamlining-the-difficult-work-of (https://www.volts.wtf/p/streamlining-the-difficult-work-of)\n[4] https://www.volts.wtf/p/building-a-big-abundant-clean-grid (https://www.volts.wtf/p/building-a-big-abundant-clean-grid)",
+          "score": 0,
+          "time": 1797194873,
+          "parent": "50876124"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
+      "id": "50874373",
+      "title": "Ask HN: How to measure what a token-saving tool saves?",
+      "subreddit": "ask-hn",
+      "author": "dfifth",
+      "score": 17,
+      "num_comments": 3,
+      "permalink": "https://news.ycombinator.com/item?id=50874373",
+      "url": "https://news.ycombinator.com/item?id=50874373",
+      "selftext": "i've been working on what the title says. i think what llm optimization repos are missing is a way for users to track what they're actually saving, so they can check that the tool is doing anything, instead of every now and then doing two runs (one without the tool and one with it) to see if it still works.\ni've been trying this on the following repo: https://github.com/nmayp/carpool, but my results have not been the best. if this problem interests you, i wrote up what i've achieved in here: https://github.com/nmayp/carpool/blob/main/bench/optimizer_lab/FINDINGS-session-savings.md",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797154609,
+      "created_at": "2026-12-13T09:36:49+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
       "id": "50872798",
-      "title": "Ask HN: What Are You Optimistic About?",
+      "title": "Ask HN: What are you optimistic about?",
       "subreddit": "ask-hn",
       "author": "joddystreet",
-      "score": 2,
-      "num_comments": 3,
+      "score": 569,
+      "num_comments": 1092,
       "permalink": "https://news.ycombinator.com/item?id=50872798",
       "url": "https://news.ycombinator.com/item?id=50872798",
       "selftext": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN.\nLink to the question on edge.org (https://www.edge.org/annual-question/what-are-you-optimistic-about)",
@@ -21,20 +387,168 @@
       "created_at": "2026-12-13T04:16:47+00:00",
       "comments_data": [
         {
-          "id": "50872815",
-          "author": "david927",
-          "body": "AI and its potential. There's a lot of fear and misunderstanding out there, but I think the future is bright.",
+          "id": "50874577",
+          "author": "Tade0",
+          "body": "Local AI.\nJust a few months ago running anything of marginal use required me to connect my two laptops via Llama.cpp RPC for a combined 14GB of VRAM.\nNow I have Qwen4 running on Strata at 40+ tok/s and 500k of context and it's noticeably smarter than anything that would barely run on my hardware back then.\nIt's not in the same league as frontier models, but it's good enough and I'm still amazed this runs on what amounts to a gaming laptop.\nOn the image generation front MOSS-Image blows out of the water anything available two years ago and runs on a proverbial potato.",
           "score": 0,
-          "time": 1797135585,
+          "time": 1797156554,
           "parent": "50872798"
         },
         {
-          "id": "50872919",
-          "author": "AmbroseBierce",
-          "body": "Nothing, AI took it all away, every single bit. Never seen so clearly how the search for progress can take it all away so quickly. Freelance artists already have their income halved and the same will happen with almost every other single job.",
+          "id": "50874935",
+          "author": "smoe",
+          "body": "De-digitalization and de-globalization of culture. I think that with everything inevitably getting swamped by AI content factories, a significant number of people will crave interactions with real people and their idiosyncrasies, which will become increasingly hard to find online.\nA bit like the Arts and Crafts movement in reaction to the Industrial Revolution.",
           "score": 0,
-          "time": 1797136906,
+          "time": 1797159293,
           "parent": "50872798"
+        },
+        {
+          "id": "50874361",
+          "author": "MostlyFragile",
+          "body": "A cure for my blood cancer. I feel like I’m one of the last people to die from it or one of the first to be cured from it based on how fast things have developed in the last 5 years. Huge strides.\nI’d love to be involved in that journey but have been having trouble finding out how",
+          "score": 0,
+          "time": 1797154470,
+          "parent": "50872798"
+        },
+        {
+          "id": "50879090",
+          "author": "bilater",
+          "body": "I’m optimistic that we’ll eventually become a truly post-scarcity society, very much in the vein of Iain M. Banks’ Culture.\nNo one needs to work (unless they want to). Everyone’s physical, emotional, intellectual and entertainment needs are met. Better beings (AIs) are in charge. There is prosperity, there is discovery, there is adventure. We achieve longevity escape velocity. No one need suffer or die against their will.\nEveryone gets to find their tribe. From lovers to friends to lifelong companions, we each get to have our own little village, our own little fortress in the world. Somewhere we truly feel we belong.\nI imagine a lot of us will choose to merge with the AIs and, in the process, become better people. To truly understand ourselves and each other. To experience emotions, states of consciousness and ways of thinking that our biological brains simply aren’t capable of today.\nWe’ll eventually escape the limitations of our biological hardware, upload our minds to the cloud and live millions of lifetimes. Inhabit entirely different worlds, assume entirely different forms, watch entire civilizations rise and fall.\nI think even our most ambitious visions of utopia are severely constrained by the very human imagination that conceived them.\nI think everyone will be better off in that future.\nEven the Hacker News crowd.",
+          "score": 0,
+          "time": 1797184068,
+          "parent": "50872798"
+        },
+        {
+          "id": "50875307",
+          "author": "osynavets",
+          "body": "For my country, Ukraine, to end the war on terms that would allow us to live our lives.",
+          "score": 0,
+          "time": 1797162262,
+          "parent": "50872798"
+        },
+        {
+          "id": "50874104",
+          "author": "scentoni",
+          "body": "I’m optimistic that the wild improvements in renewable energy (particularly cost reduction in photovoltaic panels and batteries) will reduce CO2 emissions and the political and economic power of the Gulf states, Russia, and the US while raising the quality of life for billions of people.",
+          "score": 0,
+          "time": 1797152093,
+          "parent": "50872798"
+        },
+        {
+          "id": "50875021",
+          "author": "alibarber",
+          "body": "Apart from RAM-Chip-apocalypse, I'm finding that more and more fun electronic hobby stuff is only ever becoming more accessible. PCB manufacturing and assembly gets better and cheaper (and not just from China) and crazy new components are coming along every day.\nYour favourite LLM tool can quickly rustle up some code to get you started based on the datasheets and example code for the platform of your choice, and away you go. Imagination is the limit!",
+          "score": 0,
+          "time": 1797159933,
+          "parent": "50872798"
+        },
+        {
+          "id": "50881755",
+          "author": "victorpascu",
+          "body": "I think we'll unlock incredible amounts of human potential through the educational boost that will be given by broad accessibility of 1-on-1 tutoring through AI globally. I don't know what formal tracks will look like, but in places where it would be hard to get even a single teacher out, as long as there's at least some internet connectivity (think satellite coverage rather than landlines) and a phone or basic laptop of some sort - a motivated parent or a curious child can get much further, much faster than ever before. The biggest impediment I had in my early education was teachers who could not explain things in ways that made sense to me, and had limited time and willingness to do so. Even a free version of any of the frontier models has near-infinite patience and a near-perfect understanding of at least the basic arts & sciences that a child would need, in my opinion, all the way until college.\nSecond:\nI think the Zoomers are going to be a great generation in terms of impact.\nThis might be bias, but the ones I've met were polite, empathetic, sincere and hard-working, sans the obvious coming-of-age pains that every generation goes through.\nBut also, they were handed an awful deal that's very difficult to salvage (in terms of how the economy works for them) and they're aware of it.\nI used to think until very recently that someone just starting out would have to work at least twice as hard as I did in my early years to get to where I am - but not only that, now the ladder's evaporating too with the reduction in junior positions.\nI don't know what they'll conclude the answer is, but I hope their desire for change survives long enough as power transitions to newer generations.",
+          "score": 0,
+          "time": 1797198306,
+          "parent": "50872798"
+        },
+        {
+          "id": "50874443",
+          "author": "protortyp",
+          "body": "Pretty much everything. I work in a well funded startup and the stuff we can build today with AI compared to just two years ago is insane.\nI'm very optimistic about AI and don't buy into the whole doomer narrative. I think we'll figure out the engineering problems. I can genuinely see us moving towards a solarpunk future. Cheap clean energy, reversal of climate change (which is largely an energy price problem), no more factory farming and torturing hundreds of billions of sentient beings because we've found cheaper ways to produce meat, etc. Not even mentioning longevity progress we can expect in the next 30 years.\nI wouldn't be surprised if in two to three years the first 100k people have a robot at home that actually does their laundry.\nAlso, imagine growing up today and having an AI you can bother with questions for endless hours about whatever obscure thing you're interested in. I would've absolutely loved that as a kid.\nI think the next decade is going to be pretty awesome.",
+          "score": 0,
+          "time": 1797155220,
+          "parent": "50872798"
+        },
+        {
+          "id": "50874178",
+          "author": "rudcodex",
+          "body": "Neurodivergent awareness. People slowly waking up and realizing “wait my brain isn’t broken, it just works differently.” (Grossly oversimplified, I know). For generations my family used shame as ADHD motivator, for example, and it’s nice to break that cycle with wide range of options and self acceptance.",
+          "score": 0,
+          "time": 1797152809,
+          "parent": "50872798"
+        },
+        {
+          "id": "50874595",
+          "author": "imeanwhatdoikno",
+          "body": "Optimistic: basically everything. More or less the entirety of human scientific/civilizational progress over the previous n0,000 years was mainly due to human intelligence (yes, combined with hard work and some luck). There's now a very real chance that with AI's help we'll be able to repeat that amount of progress in a span of maybe just a few decades or few centuries at most. How can you not be excited?\nPessimistic: all the old dangers (biological, nuclear/geopolitical, planet-wide disasters) are still there, joined by a superhuman alien intelligence that now shares the planet with us. How can you not be concerned?",
+          "score": 0,
+          "time": 1797156720,
+          "parent": "50872798"
+        },
+        {
+          "id": "50881872",
+          "author": "sm001",
+          "body": "https://www.xprize.org/news/xprize-launches-interspecies-com... (https://www.xprize.org/news/xprize-launches-interspecies-communication)",
+          "score": 0,
+          "time": 1797198914,
+          "parent": "50872798"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
+      "id": "50872722",
+      "title": "A better way to monitor kids screen behaviour",
+      "subreddit": "ask-hn",
+      "author": "blackbeam",
+      "score": 3,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50872722",
+      "url": "https://news.ycombinator.com/item?id=50872722",
+      "selftext": "## The problem\nThere are too many context switching on our devices (desktop, mobile phone, browser, apps), we can start with MacOS and iPhone, especially for kids, when they study and do homework, they do need to use apps and browser on their devices, somehow they can't focus long (10+ minutes), e.g.: they study on math in browser for 5 minutes, then switch to another tab to play games, or switch to discord to chat. As a parent, I can't side aside and star at their screen all the time, so I need a monitor to warn me and them when abstracting behaviours happen.\n## Caveats\nThe purpose is not to disallow games or entertainment at all, it is to build up a discipline that they should focus when they study during the given time slot (30 mins), and then do whatever they like during breaks.\nThoughts?",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797134533,
+      "created_at": "2026-12-13T04:02:13+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
+      "id": "50872431",
+      "title": "Ask HN: Wouldn't removing all people from all jobs solve corruption though?",
+      "subreddit": "ask-hn",
+      "author": "logicallee",
+      "score": 3,
+      "num_comments": 4,
+      "permalink": "https://news.ycombinator.com/item?id=50872431",
+      "url": "https://news.ycombinator.com/item?id=50872431",
+      "selftext": "A lot of people don't want AI to replace all jobs, but wouldn't this solve corruption? (as long as the AI itself were AI-created using some aligned process, rather than run by a select, specific corrupt small clique?)",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797131056,
+      "created_at": "2026-12-13T03:04:16+00:00",
+      "comments_data": [
+        {
+          "id": "50873556",
+          "author": "Grombobulous",
+          "body": "Who owns the AI? Isn’t it owned by a select, specific corrupt small clique?\nMy boss’ boss’ boss’ boss can buy 100 robots to manufacture widgets, how many manufacturing robots can I buy?",
+          "score": 0,
+          "time": 1797145987,
+          "parent": "50872431"
+        },
+        {
+          "id": "50872474",
+          "author": "QuarterReptile",
+          "body": "I think you pretty much submit to soul-crushing bureaucracy if you avoid corruption, unless you go for some sort of neo-feudalism or other radical non-equality.",
+          "score": 0,
+          "time": 1797131418,
+          "parent": "50872431"
+        },
+        {
+          "id": "50872451",
+          "author": "paiva01",
+          "body": "I belive that everything that is human and human-made will always be corrupt",
+          "score": 0,
+          "time": 1797131190,
+          "parent": "50872431"
+        },
+        {
+          "id": "50873143",
+          "author": "wmf",
+          "body": "Yes, impartial AI overlords are a dream for some people and a nightmare for others.",
+          "score": 0,
+          "time": 1797140015,
+          "parent": "50872431"
         }
       ]
     }
