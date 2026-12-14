@@ -1,7 +1,7 @@
 {
   "source": "hackernews",
   "stream": "ask-hn",
-  "last_fetched": "2026-12-13T22:02:16.453462+00:00",
+  "last_fetched": "2026-12-14T14:40:26.963951+00:00",
   "posts": [
     {
       "source": "hackernews",
@@ -27,8 +27,8 @@
       "title": "Ask HN: What are you working on? (December 2026)",
       "subreddit": "ask-hn",
       "author": "david927",
-      "score": 78,
-      "num_comments": 250,
+      "score": 340,
+      "num_comments": 1123,
       "permalink": "https://news.ycombinator.com/item?id=50880426",
       "url": "https://news.ycombinator.com/item?id=50880426",
       "selftext": "What are you working on? What have you been curious about lately?",
@@ -38,43 +38,35 @@
       "created_at": "2026-12-13T19:58:37+00:00",
       "comments_data": [
         {
-          "id": "50881948",
-          "author": "joch",
-          "body": "I have been working on Eldstad, a chat app that you deploy to your own server. The main benefit is that you control where the data lives, which is neat for businesses and for people who just want to be in control if their own data.\nYou can also share a channel between two Eldstad instances, so it's easy to collaborate with other teams. That way you are not on your own island even though you are running a self-hosted instance.\nIt has support for Discord and Slack compatible webhooks, so it's a drop-in for many workflows. It also has optional personal and channel agents with mcp support, which can be used to create agentic workflows. The instance itself is also an mcp server, so you can connect to it from your agent and post as an agent for the user.\nApps for iPhone/iPad/Mac are currently in a private TestFlight, and the web app can also be installed as a PWA.\nThere’s a Docker demo if you want to poke around: https://github.com/joch/eldstad#try-the-local-demo (https://github.com/joch/eldstad#try-the-local-demo)\nHere's the landing page to read a bit more: https://eldstad.cloud/ (https://eldstad.cloud/)",
+          "id": "50890589",
+          "author": "erdesigns",
+          "body": "Ik working on a couple of things, one of these is my reporting stack: https://erdesigns.be/reporting (https://erdesigns.be/reporting). I'm also working on a companion for document ingestion, which will see a first release this month.\nIt's not something completely new, but rather something I've been working on for quite a few years now, where I built the first version in Pascal (Delphi). This is probably the 5th or 6th rewrite - where I used the learnings and failures from earlier ones to build what is there now.\nThat is also the reason it's closed source - I spent a'lot of time, and also money (buying hardware, buying spec documents).",
           "score": 0,
-          "time": 1797199314,
+          "time": 1797259098,
           "parent": "50880426"
         },
         {
-          "id": "50881938",
-          "author": "glub",
-          "body": "IaC for my whole home.\nI've always wanted every device in my house treated as infrastructure: every setting (even the BIOS of a random consumer motherboard) declared, version-controlled and drift-monitored. Plus central logging, Grafana, OpenTofu/Ansible, alerts and tickets. All the goodies.\nSo far I've got these under code and central monitoring:\n- OPNsense router, via my fork of the community Terraform provider\n- Mikrotik switch\n- Omada APs\n- Unraid server (most of it, it's a bit of a kitchen sink), down to every AMI BIOS setting, plus IPMI and Redfish\n- A NixOS workload server that hands out disposable machines to agents through an E2B-compatible API (vibemon)\n- 2 LG TVs (rooted), with picture settings synced from RTINGS\n- Robot vacuum\n- 2 Google Pixel phones\n- *arr import lists\nSome nice tools came out of it, like a CLI/RPC/MCP for AMI BIOS. I'll open source them once things settle.\nNow one CLI controls nearly every device in the house, except the ones I can't root (PS5). I don't open dashboards or change settings by hand anymore. I just message Claude things like:\n\"What's up with DNS?\"\n\"Anything sketchy going on over past 30 days?\"\n\"Route the PS5 through MPTCP over all 5 WAN links and starve everything else for now, I'm downloading a game\"\n\"Check what we've watched on Emby from the living room TV and pick something for tonight\"\n\"Calibrate the living room LG TV for the best colors in GTA 6\"\n\"Grab a NixOS sandbox from the workload server and reverse engineer this firmware\"\nIt's genuinely magical to just ask my house to do things. Plus the security benefits - the holes some devices leave out of the box are scary, even some enterpise-ish motherboards, which I wouldn't have known without opus reverse engineering the firmware.",
+          "id": "50890563",
+          "author": "dkoy",
+          "body": "I've been working on Personal Reach which is a major passion project of mine, both in terms of its business value and giving back to the community/world.\nRecently, I launched my first consumer-facing MCP product, which includes pay-gated (credit-based) features and agentic payment support, which I'm super excited about because it's obviously core in the emerging future we're in: 1) Payment is outcome-based; 2) Fully agentic means you don't have to open the app or even create an account - you can stay in your preferred agent end to end.\nFor the curious souls interested in checking that out: https://www.personalreach.ai/job-contact-connector (https://www.personalreach.ai/job-contact-connector)\nDocs: https://www.personalreach.ai/job-contact-connector/docs (https://www.personalreach.ai/job-contact-connector/docs)\nAnd of course, feedback is most appreciated!",
           "score": 0,
-          "time": 1797199264,
+          "time": 1797258993,
           "parent": "50880426"
         },
         {
-          "id": "50881318",
-          "author": "tim-fan",
-          "body": "Creating maps of the Christmas lights in my area.\nI put a 360 camera on my car and drive around for several hours. \nPost process images with a festivity scoring model to show on a map where the most festive houses are.\nTechnical directions I'm exploring - better festivity ranking, improving spatial accuracy, 3D point cloud maps.\nTo date I've covered over 12k homes in about 13 hours driving.\nI'm trying to figure out a way to set this up as a fundraiser, to map more and more of the city and at the same time generate many donations for good causes. I'd love to hear suggestions about how to scale this.\nThis year's map: https://festivity.tim-fan.xyz/2026/rancho-penasquitos/ (https://festivity.tim-fan.xyz/2026/rancho-penasquitos/)\nLocal news segment about the project: https://youtu.be/7jAC8aostS0 (https://youtu.be/7jAC8aostS0)\nCode: https://github.com/tim-fan/festivity_maps (https://github.com/tim-fan/festivity_maps)",
+          "id": "50890557",
+          "author": "otter-in-a-suit",
+          "body": "Recently added an MCP to SkaldMaps, my location intelligence platform that gives you 400+ attributes (with a ton of custom KPIs, since there's endless ACS wrappers already) per ZIP/place to find a place to move to/invest in: https://skaldmaps.com/mcp/ (https://skaldmaps.com/mcp/)\nIt's a pretty neat use case for LLMs. It lets you ask natural language questions about places, like \"What's Sandy Springs, GA like\" or form a full query to get a custom list of places based on your requirements and preferences, without having to use the web UI (it stores results there, so you can always do so later).\nSince SkaldMaps has percentiles for each attribute (state and nationwide), you can really nerd out with the robot a bit. For me, it usually starts by listing attributes + percentiles and then comes up with (again, natural language) conclusions.",
           "score": 0,
-          "time": 1797196224,
+          "time": 1797258961,
           "parent": "50880426"
         },
         {
-          "id": "50881946",
-          "author": "solomonb",
-          "body": "Working on formalizing `Polynomial Functors: A Mathematical Theory of Interaction` in cubical agda.\nhttps://github.com/cofree-coffee/poly (https://github.com/cofree-coffee/poly)",
+          "id": "50890595",
+          "author": "amunozo",
+          "body": "A futsal videogame in Godot. It's being quite fun to build it and I hope I can get myself to finish it.",
           "score": 0,
-          "time": 1797199299,
-          "parent": "50880426"
-        },
-        {
-          "id": "50881236",
-          "author": "dimitricole",
-          "body": "At work and among my friends, I've watched people build incredibly helpful things with Claude, then hit a wall getting them to anyone else. I wanted to give them an easy way to share those apps with the people who'd benefit, so I built Ovenlight.\nWith Ovenlight, your coding agent can put your app on your phone, while it's hosted from your own computer, off the public internet (and away from companies that wants your data). You send each person an invite link. They install Ovenlight on their iPhone or Android phone, tap the link and choose Join, with nothing to sign up for.\nThe phone app has a Tailscale node built in, and each app runs as its own node on your computer. A guest's phone joins your Tailscale network and has access to only the apps you invited them to.\nNew on December 9: While your computer sleeps, your phone opens a limited offline copy of each app as you last saw it. Also, group invite links for family chats.\nThe phone apps and the program on your computer are open source, so you can check what you're trusting: https://github.com/snowy-ghost/ovenlight (https://github.com/snowy-ghost/ovenlight)\nCurious, what's something you've built that you share with others, and how do you share it today?",
-          "score": 0,
-          "time": 1797195881,
+          "time": 1797259126,
           "parent": "50880426"
         },
         {
@@ -86,51 +78,59 @@
           "parent": "50880426"
         },
         {
-          "id": "50881650",
-          "author": "rolfus",
-          "body": "I made a running app [1].\nMy motivation was that I've used all the popular big ones, and have put up with them for years. The biggest pet peeve for me personally was that the audio features always seemed like an afterthought (audio announcements are important to me). To name one example, Strava would refuse to play announcements if I was already playing music from Spotify, and also won't let me choose which info I want to hear..\nI just wanted a running tracker that would let me configure exactly what kind of announcements I get, in my preferred order and frequency. I also wanted an app that didn't force an account on you and had you sign up for spam.\nIt's been fun to work on. And it's completely replaced Strava for me.\nIt's probably the wrong time of year to release a running app, but I figured that I'd just put it out there so that I at the very least can tick \"published an app\" off my bucket list, and maybe someone else will find it useful?\n[1] https://software.mjones-foui.no/audiorun/fornerds.html (https://software.mjones-foui.no/audiorun/fornerds.html)\nIt's just for Android, since that's what I use.",
+          "id": "50886073",
+          "author": "davedx",
+          "body": "I am developing a LLM for the Netherlands. The 350M param version is currently training on my Mac Studio and should be ready for post training around Wednesday.\nWe need more frontier AI labs in Europe!\nNote: Some interesting open source has emerged as a result of my research:\nFused Metal 4 NAX FlashAttention-2 forward + backward kernel: https://github.com/davedx/mlx-photon (https://github.com/davedx/mlx-photon)\nFaster matrix multiplication on modern Apple hardware, up to +211% speedup over default Metal kernel: https://github.com/davedx/mlx-tachyon (https://github.com/davedx/mlx-tachyon)\nIt turns out the Metal layer is made by a relatively small team at Apple, so there's lots of optimizations still to be had.\nIf you're interested in updates on the model the website is here: https://casimirlab.nl (https://casimirlab.nl)\nI'll also be speaking at the next AI Salon in Amsterdam!",
           "score": 0,
-          "time": 1797197818,
+          "time": 1797228943,
           "parent": "50880426"
         },
         {
-          "id": "50881848",
-          "author": "s-macke",
-          "body": "Reverse-engineering several C64 and DOS games and port them to the web\n* Project Stealth Fighter: https://github.com/s-macke/Project-Stealth-Fighter-reborn (https://github.com/s-macke/Project-Stealth-Fighter-reborn)\n* Dragon Strike: https://github.com/s-macke/Dragon-Strike-Reborn (https://github.com/s-macke/Dragon-Strike-Reborn)\n* Soul Crystal: https://github.com/s-macke/Soul-Crystal (https://github.com/s-macke/Soul-Crystal)\nStill porting: Space Rogue, All Freescape games",
+          "id": "50890517",
+          "author": "nhatcher",
+          "body": "I regrettably don't have time for side projects, since my sida project became my main job :D\nBut one thing I \"vibed coded\" two weeks ago is a port to Rust of my ever favourite program \"LiE\" to work with Lie Groups, algebras and their representations.\nIt ended up being way nicer than I expected. Instead of using the LiE own language I added the fantastic Rhai programming language.\nI extended LiE a bit with matrix representations and the Coxeter graphs that can be astonishing.\nI called it Elie for either Extended LiE or for Élie Cartan. If you are learning about LiE groups and alegebras, maybe you like playing around with it.\nhttps://github.com/nhatcher/elie (https://github.com/nhatcher/elie)",
           "score": 0,
-          "time": 1797198847,
+          "time": 1797258771,
           "parent": "50880426"
         },
         {
-          "id": "50881342",
-          "author": "feliixh",
-          "body": "I have been building out https://www.accessmrf.com (https://www.accessmrf.com)\nThis is a tool that lets you see the price of any medical procedure, for any insurer by processing Transparency in Coverage data and storing it in an easy to query format.\nIt is an open dataset, no accounts required. Open for ideas, but the next steps on my roadmap are making this easy to leverage to LLMs (to answer questions) and highlighting price variation across payers in the same hospitals (e.g. when are cash prices higher than insurer prices, and to what extent?).\nThe primary audience here are researchers, consultants and innovators that haven't set up their own data pipeline and want to explore the data. I am hoping to build a bedrock for applications using this data to improve the healthcare system.",
+          "id": "50890341",
+          "author": "saltybytes",
+          "body": "Shameless plug - I just started my own handyman / restauration adventure. Why? I haven't been able to secure a full-time position as Solutions Architect / Presales Consultant / Integration Engineer in 4 years.\nRight now I make about $200 per week. Just enough to feed my kids and keep the lights on. While I'm applying to openings, I restore unwanted furniture, help my visually impaired neighbor with computer work, install water filters, fix drywall, put new recepticals / light switches in homes, paint rooms, replace rotten siding with PVC trim and more.\nIf you have an opening on your team and think I could be beneficial - please find me on LinkedIn: https://www.linkedin.com/in/christianskala/ (https://www.linkedin.com/in/christianskala/)\nIf you have some handyman work in Westchester, NY please reach out to me.\nc h r i s t i a n DOT skala AT g m x DOT c o m\nEverything helps! I don't shy away from work just because some flawed hiring system thinks I'm obsolete.\nHappy holidays!",
           "score": 0,
-          "time": 1797196339,
+          "time": 1797258051,
           "parent": "50880426"
         },
         {
-          "id": "50881883",
-          "author": "fla",
-          "body": "I'm building Spine, a (cloud-based) agentic application platform.\nFor the past two years, I've been building various harnesses and other LLM-based applications and got tired of solving the same problems over and over again, so I decided to build a general-purpose solution!\nIt's still very early, but I've written about some of the ideas behind it in a blog post [1].\nIf you're working on similar problems, I'd love to hear about it! Feel free to reach out at hey at spine-labs.ai.\n[1] https://0xc0ff.ee/posts/im-building-spine (https://0xc0ff.ee/posts/im-building-spine)",
+          "id": "50890538",
+          "author": "ycombinatornews",
+          "body": "More token efficient and faster browser control for chrome and Firefox that can be used in any agent. You can use it on your computer, any headless host or inside your company (fork the code and build extension from source) and have full control of behavior and observability.\nhttps://bopbop.dev/?hn (https://bopbop.dev/?hn)",
           "score": 0,
-          "time": 1797198954,
+          "time": 1797258869,
           "parent": "50880426"
         },
         {
-          "id": "50881645",
-          "author": "Lerc",
-          "body": "A webgl based AdamW trainer. It uses a very simple kind-of macro assembler to turn a string of basic tensor operations into a set of shaders. Obviously slower than using maybe GPU or WebGPU, but allows most people to do some basic training in a browser.\nI'm hoping to be able to make a few browser runnable examples as explainers.\nIf it works particularly well I might see if I can make a little game with something that does live reinforcement learning.\nI have one of a little 2d car training to drive around a track using RL. I used the vehicle physics tutorial that was posted on HN a week or three ago. I'd like to make it other car aware and train them to race.\nIn another area, got my first HDMI out from my RP2350 outputting 1024x768 to HDMI but repeating 2 pixels across and 3 scanlines down. This gives me 512x256 which is almost square on a wide-screen display.\nIt can run a text mode, tiled graphics, sprites, and simple image buffers, in 1,2,4, and 8 bits per pixel palettes. Got it successfully generating a text mode backdrop, some sprites, scrolling tile layer, more sprites, and a 1 bit-per-pixel framebuffer showing a rotating cobra MK3. All composited together in time for the next scanline.\nOh and the most cursed 3d modeler you've ever seen. It's hard to use but you can fit a model with an animated texture into a URL.\nhttps://fingswotidun.com/tests/meshmaker (https://fingswotidun.com/tests/meshmaker)",
+          "id": "50881318",
+          "author": "tim-fan",
+          "body": "Creating maps of the Christmas lights in my area.\nI put a 360 camera on my car and drive around for several hours. \nPost process images with a festivity scoring model to show on a map where the most festive houses are.\nTechnical directions I'm exploring - better festivity ranking, improving spatial accuracy, 3D point cloud maps.\nTo date I've covered over 12k homes in about 13 hours driving.\nI'm trying to figure out a way to set this up as a fundraiser, to map more and more of the city and at the same time generate many donations for good causes. I'd love to hear suggestions about how to scale this.\nThis year's map: https://festivity.tim-fan.xyz/2026/rancho-penasquitos/ (https://festivity.tim-fan.xyz/2026/rancho-penasquitos/)\nLocal news segment about the project: https://youtu.be/7jAC8aostS0 (https://youtu.be/7jAC8aostS0)\nCode: https://github.com/tim-fan/festivity_maps (https://github.com/tim-fan/festivity_maps)",
           "score": 0,
-          "time": 1797197803,
+          "time": 1797196224,
           "parent": "50880426"
         },
         {
-          "id": "50881796",
-          "author": "starfallg",
-          "body": "For the past 2 months I've been making Maido, a family of 11+ free open-ended immersive games where you walk up and talk to people and run errands, basically virtually larping in town/city in a place where you want to learn the language. It's powered by Gemimi Live if you have your own free Gemini API key (it stays on your device). I also host a cascading LLM/TTS mode for free if you don't want to get or use the Gemini key. Currently in Japanese, French, Spanish (MX/ES), English (US/UK), Portuguese (BR), Cantonese, Korean, Mandarin and German. Italian is basically done but not had time to release yet.\nhttps://maido.place/ (https://maido.place/)\nFor those that have been using bento/slides, it's is still being constantly updated, and I'm also on the cusp of releasing the first parts of bento/office with a passkey-based identity system that can be self-hosted and federated.\nhttps://bento.page/ (https://bento.page/)\nAlso in the works is a complete post-quantum overlay VPN system based on wireguard (ala tailscale or netbird) that can be fully self-hosted and has all of the features of enterprise solutions like ZPA and more. Like bento, this will be fully open sourced, either MIT or Apache 2.0 licensed.",
+          "id": "50889856",
+          "author": "syshyk",
+          "body": "Myself.\nBoth myself and things that aren't work which imo is also _myself_. It helps a lot though that I have put my notice in 10 days ago.\nMaking plans of what to do, what to square away, some ideas of what is next for work but really that's on the back burner. I think I might go into and outdoor job, plenty I enjoy doing so - maybe after another 25-30 years I might feel the same that I do now, but the early years in IT were much more interesting and its time for a change.\nI still run a bit of tech at home, that will hold my itch, and im thinking maybe to get into open source development if I can find something to work on - but almost certainly will not try starting from scratch. Just got to find a project worthy of my time and that want's some help and knows what help they need.",
           "score": 0,
-          "time": 1797198559,
+          "time": 1797255951,
+          "parent": "50880426"
+        },
+        {
+          "id": "50890436",
+          "author": "Saturdays",
+          "body": "I've been building and expanding https://www.bookjumpr.com (https://www.bookjumpr.com) as a way to explore the explicit mentions / connections books have to eachother, such as when a character mentions a book they are reading. A great example of this is when Kafka Tamura in Kafka on the Shore mentions he's read _The Trial_, and other works of Kafka.\nI mostly started this as hand written notes, then a look up file in a spreadsheet.. and eventually this full website you can search, explore, etc..\nIf I'm missing a book, let me know and will find a way to add it!",
+          "score": 0,
+          "time": 1797258479,
           "parent": "50880426"
         }
       ]
@@ -142,8 +142,8 @@
       "title": "Ask HN: How do you use LLMs to write code without losing your mental model?",
       "subreddit": "ask-hn",
       "author": "hackerthemonkey",
-      "score": 5,
-      "num_comments": 7,
+      "score": 6,
+      "num_comments": 11,
       "permalink": "https://news.ycombinator.com/item?id=50879366",
       "url": "https://news.ycombinator.com/item?id=50879366",
       "selftext": "Which LLM-assisted workflows have you found to work best in terms of both precisely implementing human intent and leaving the author with a clear mental model of the system’s behaviour (as close as possible to the mental model they would have had if they had written the code manually) including both the what and the how",
@@ -158,6 +158,14 @@
           "body": "I'm building my own specialist tools to assist with the work I'm doing. For instance, I like Jev AI but I'd like to use a local LLM model instead for privacy and business reasons. Therefore, I built Playmaker[1,2] as part of larger ensemble of tools I find useful for specific tasks.\nNot sure if it helps answering your main question though.\n--\n1- https://github.com/weblixir/playmaker-ai (https://github.com/weblixir/playmaker-ai)\n2- https://news.ycombinator.com/item?id=50880592 (https://news.ycombinator.com/item?id=50880592)",
           "score": 0,
           "time": 1797194385,
+          "parent": "50879366"
+        },
+        {
+          "id": "50883279",
+          "author": "robertbenoit",
+          "body": "At any time during my workflow I get confused by the agent or my mental model even becomes remotely overwhelmed? I often like to use the \"/wait-what?\", which is a skill by Matt pocock (https://github.com/mattpocock/skills (https://github.com/mattpocock/skills)).\nIt makes the AI explain again with more context and in simple English and I've yet I've been unable to continue all my work after that - always set my mental model straight.\nSometimes it could be as simple as having confidence and a concept or a mental model by saying, \" Please explain wherever you are and where we're going in an easy to understand example with a real world explanation\"\nIt seems like opus loves to reference a kitchen anaology, but I seem to get it every time haha.",
+          "score": 0,
+          "time": 1797207643,
           "parent": "50879366"
         },
         {
@@ -185,6 +193,22 @@
           "parent": "50879366"
         },
         {
+          "id": "50882343",
+          "author": "jacobparker343",
+          "body": "Allocating more time to creating a commit/sign-off gated agreement about system architecture improved my outcomes. Adding specific gates for .md commits and even requiring a password at times stops both me and the agent from drifting.",
+          "score": 0,
+          "time": 1797201442,
+          "parent": "50879366"
+        },
+        {
+          "id": "50882265",
+          "author": "kypro",
+          "body": "Increasingly I'm doubting if this is important at all. I'd be interested to know why you think it is?\nI used to love digging deep and enjoyed understanding the nuances of how systems worked... Modelling and understanding complex systems was the thing I loved about software engineering.\nThese days I just try to understand things at a very high level and try to ignore details as much as possible (which has been quite hard for me).\nUltimately no one seems to care anymore, and as much as I dislike it, I think that's probably right. Humans are just too slow. There's a huge productivity cost in us understanding things these days. In the past a development team's productivity came from understanding. Today it comes from not worrying too much and trusting the models to get it right.\nThere was a point earlier this year where I was worried that people could produce a lot of crappy code that they didn't really understand but sorta worked. And that at some point this could result in a lot of software projects devolving into AI produced spaghetti code. This is still a bit of a problem today, but I really don't worry about this so much anymore.\nModels today are very good at thinking deeply about what you're trying to build and will generally make very good abstractions rather than simply hacking a feature in without much thought. Where they do this in my experience it's almost always because the prompter is asking for something dumb and overly specific, and today's models still lack the bravery to tell we humans, no. Models in the near future are realistically not going to have this problem and I increasingly humans will want models to correct them. I tend to believe we're in a bit of a transition period at the moment where legacy software developers (like myself want models) feel and urge to still solutionise and dictate to models, and the models are designed to be accommodating to this. Slowly though I think more and more coders are accepting that models are simply better at this than them and that models should be leading.\nI would be interested to hear thoughts of those who disagree though – why do you think it's important to know how systems work given how good models are at this? Are there any examples where this would this be a productive use of time?",
+          "score": 0,
+          "time": 1797201030,
+          "parent": "50879366"
+        },
+        {
           "id": "50879905",
           "author": "verdverm",
           "body": "have a look at some of my recent PRs on https://github.com/verdverm/veg (https://github.com/verdverm/veg)\nthings to note\n- I have multiple implementation attempts, sometimes fused on top of one\n- I have multiple reviews that I skim and have fused with guidance\n- I make manual reviews, changes, and comments\nI spend the time to read, write, and understand, it is a choice",
@@ -197,12 +221,55 @@
     {
       "source": "hackernews",
       "stream": "ask-hn",
+      "id": "50879332",
+      "title": "Ask HN: AI Engineers, how do you deal with overwhelm?",
+      "subreddit": "ask-hn",
+      "author": "robeotx",
+      "score": 27,
+      "num_comments": 4,
+      "permalink": "https://news.ycombinator.com/item?id=50879332",
+      "url": "https://news.ycombinator.com/item?id=50879332",
+      "selftext": "this has been happening to me for a long time now, but I'm curious if others are dealing with the sense of being out ran by your own work, and never being able to stay afloat. I've felt like I can do too much and then every two or so weeks I like... cognitively molt and need to reset by taking a beat and cataloging everything I've done, seeing if I left anything behind by accident, figuring out what I need to refocus on, etc. \nthe work itself can be mentally exhausting, too, since all I'm doing is designing or reviewing new systems, making decisions and judgements, etc. all the easy shit is done already, leaving me with cognitively demanding work exclusively.\nI just went through this experience using the new Muse Ember 1.1 model since it's free till this Thursday, with frontier models leading Ember. after reviewing everything after only 3 or so days of use, it's kind of fuckin nuts how much we can do in such a short window of time.\nanyway, does anyone else experience this sorta thing? if so, how are you managing it?",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797185473,
+      "created_at": "2026-12-13T18:11:13+00:00",
+      "comments_data": [
+        {
+          "id": "50879868",
+          "author": "thinkingkong",
+          "body": "+1 here and I know many more people in the same position.\nWe’re all still trying to figure this out and Im not sure anyone has a great system for staying on top of things. Whats worked well for me is actually journalling my work again but only the outcomes or high level initiative. After that all I focus on is measuring impact and instrumenting systems.\nFor the rest, I think some amount of coordination is still important. Most of my colleagues seem to think that coordination is optional, but its probably even more important now. Every AI enabled activity is “fast” but velocity in software is a vector and if it goes in the wrong direction it sort of cancels itself out. So I plan a much tighter timeline for bigger projects and then stay focused on that.",
+          "score": 0,
+          "time": 1797188785,
+          "parent": "50879332"
+        },
+        {
+          "id": "50886719",
+          "author": "dobreandl",
+          "body": "I try to keep only 2 work streams active at one time, for all projects, i have coding agents and a \"info\" tab where my agents helps me answer questions from my team, strategize about the project / plan, that helps me focus on the things I want to achieve for the day...",
+          "score": 0,
+          "time": 1797234200,
+          "parent": "50879332"
+        },
+        {
+          "id": "50881543",
+          "author": "shkomg",
+          "body": "I stopped following daily news and only look for a new model, tool or approach when something I'm building is actually needs that, stuck or not moving forward fast enough. Also if I feel there may be a better way of building it / doing that specific task / thing.",
+          "score": 0,
+          "time": 1797197244,
+          "parent": "50879332"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
       "id": "50878976",
       "title": "Ask HN: What are your predictions for 2027?",
       "subreddit": "ask-hn",
       "author": "gremlin0",
-      "score": 7,
-      "num_comments": 6,
+      "score": 18,
+      "num_comments": 12,
       "permalink": "https://news.ycombinator.com/item?id=50878976",
       "url": "https://news.ycombinator.com/item?id=50878976",
       "selftext": "It is a very broad question to ask, however it is December 2026 and it is almost the end of the year.\nWhat do you expect to see next year—what is going to change in technology, society, etc.?\nI asked my friends and family the same question and got some opinions. However, they may be biased.\nHere they are:\n- We are seeing some decline in proprietary software.\n- Slow death of crypto (all my friends are already out of it).\n- More security breaches (offense is always 1-2 steps ahead of defense) due to AI.\n- Because of security reasons, many public APIs and services will start closing public access, and the internet will slowly change from what it was 5 years ago.\n- More vibecoding apps replacing proprietary software.\n- More restrictions on mobile OS.\n- Software AI / \"dark factories\" in software companies will become common practice.\n- More layoffs.\n- The game industry will struggle. Death of exclusive console games—AI can port/build them for any platform today without any problems. We have more games today than we have players to play them; marketing will come first rather than the game itself. Some game companies will die.\n- Some companies will slowly start to die (Microsoft, Canva, JetBrains, etc.).",
@@ -228,11 +295,35 @@
           "parent": "50878976"
         },
         {
+          "id": "50884876",
+          "author": "austin-cheney",
+          "body": "The obvious signs of a divergence in software employment will begin to emerge enough, for the first time, for the non-impacted to start noticing.\nWhat I mean by this is that some people employed to write software can actually program and some cannot. Many older developers are starting to burn out. Those older developers that can program are tired of deteriorating interpersonal conditions from poor expectation management while those that cannot program become tired of no growth and no advancement. Either way a growing brain gap will widen that AI is insufficient to fix. As existing systems age this will become a problem of increasing concern.",
+          "score": 0,
+          "time": 1797219886,
+          "parent": "50878976"
+        },
+        {
+          "id": "50881983",
+          "author": "adrianwaj",
+          "body": "On Earth, increased greenification and lushing-up of arid and desolate regions by modern-day pioneers.\n- People realize or seek to understand the power of pyramids.\n- Advances in mobile fog collectors.\n- AI-run drone seed droppers and robotized swale-building to catch run-off.\n- Eventual abandonment of cities.\n- Better gadgets ready for rural life.\n- First Nations help with vegetation choices and building up knowledge-bases.\n- Centrally run seed banks.\n- Trucked-in gardens and greenhouses.\n- Civilian-oriented use of weather modification.",
+          "score": 0,
+          "time": 1797199477,
+          "parent": "50878976"
+        },
+        {
           "id": "50878992",
           "author": "paiva01",
           "body": "The death of AI, end of wars, end of hate and all ill be like 2016",
           "score": 0,
           "time": 1797183374,
+          "parent": "50878976"
+        },
+        {
+          "id": "50881986",
+          "author": "mikewarot",
+          "body": "The AI market bubble will pop, and towards the end of the year hardware will become affordable again for those who managed to avoid losing their jobs or investments in the following crash.\nEdit: Both massive AI bubble driven demand destruction, and further economic demand destruction of other possible uses for the hardware will make it re-approach the previous downward curve in prices.\nThe continued speed-run of the end of the US dollar as a reserve currency along with the military power of the US.\nPossibly a collapse of Russia after Putin falls.\nFar edge, Dark Horse possibility - Trump is removed, and ends up dying due to his health conditions while on death row at FCC[1] in Terre-Haute, Indiana\n[1] https://en.wikipedia.org/wiki/Federal_Correctional_Complex,_... (https://en.wikipedia.org/wiki/Federal_Correctional_Complex,_Terre_Haute)",
+          "score": 0,
+          "time": 1797199481,
           "parent": "50878976"
         }
       ]
@@ -240,26 +331,165 @@
     {
       "source": "hackernews",
       "stream": "ask-hn",
+      "id": "50876719",
+      "title": "Ask HN: Has anyone written a complex software system with Claude?",
+      "subreddit": "ask-hn",
+      "author": "code-delta-app",
+      "score": 45,
+      "num_comments": 82,
+      "permalink": "https://news.ycombinator.com/item?id=50876719",
+      "url": "https://news.ycombinator.com/item?id=50876719",
+      "selftext": "has anyone written a complex software system with Claude? does it work? how do you know the output is correct? Claude has (in my opinion) fallen off a cliff since that IPO - the hallucinations are becoming endemic and catastrophic - the only ai danger is its sheer incompetence and inability to do anything correctly",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797171727,
+      "created_at": "2026-12-13T14:22:07+00:00",
+      "comments_data": [
+        {
+          "id": "50877185",
+          "author": "memjay",
+          "body": "Working on a complex software system with it.\nProblems I see are:\n- no communication between team members leads to code that tries to pulls into different architecture types\n- refactors are often only done locally, leading to code that’s in different states of quality across the codebase\n- tests only cover the implementation and not the actual domain logic\n- the product grows in features but the legacy core systems stayed almost the same. There were no improvements for the core.\n- nobody looks at test code, we are essentially trusting that it tests what we want to have\n- models are no longer able to keep the whole system in context. That’s why it often misses edge cases or forgets to implement entire execution paths\n- models do not respect strict rules and documentation\n- models focus too much on existing code, copying bad behavior and structures\nAnd a lot more.\nIt’s great for working on features but terrible at maintaining an understandable system. We engineers can often no longer answer questions without asking Claude and trusting its output.",
+          "score": 0,
+          "time": 1797174063,
+          "parent": "50876719"
+        },
+        {
+          "id": "50877855",
+          "author": "kuhsaft",
+          "body": "Yes. It’s important to follow good software engineering practices, even more so when using Claude. Imagine you handed the repo over to some new hire. How would they implement something the first time?\nI’ve found that it’s mainly an issue when there is no single-source-of-truth (SSOT) and lack of tests. Without them, Claude, or any AI agent, ends up confused with scattered conflicting information.\nA structure I’ve found to work is to have a centralized SSOT docs directory with frontmatter with the following:\nArchitectural Decision Records (ADRs) (https://github.com/adr/madr (https://github.com/adr/madr)). This covers the “Why” and works a lot better than having insanely verbose commit messages that can have conflicting messages over time that Claude has to scan through.\nRequirements. This covers the “What”. I like to mark reach requirement with a “req[<area.need>]” label.\nSpecs. This covers the “How”. I like to use “r[<package.topic.rule>]” labels for them and use https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_... (https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax) structure.\nYou can also have an architecture and structure document as well that enables quick project structure understanding.\nAnd in the code have references to the SSOT. I use “verify[<package.topic.rule>]” labels for the tests with additional tests to check that every spec has a test.\nOnce you have this in place everything ends up more organized and understandable. AI agents will have a much easier time working and shouldn’t hallucinate. If they do, AI reviews should be able to catch any discrepancies.\nYou can have a single basic AGENTS.md referencing the SSOT docs directory under 50 lines. You can have more agent rules, but it should be more about how to think rather than repository rules.",
+          "score": 0,
+          "time": 1797177307,
+          "parent": "50876719"
+        },
+        {
+          "id": "50877146",
+          "author": "addedlovely",
+          "body": "Yes. A bespoke crawler that is highly optimised for throughput. Has a lot of test corpus, auditing, segmentation, reporting logic beyond the crawler itself.\nHave found:\n1. An automated offline test corpus and fixtures important for signal or logic changes and regression testing.\n2. Automated tests wired into Claude hooks are critical, memories or claude.md are useless at scale, it skims them and ignores them. Hooks force it to fix issues it introduces whilst it writes.\n3. Have gotten into the flow of having Claude check for performance gains, reactors or readability issues whenever it touches code, so it's not just bolting on more code but integrating it properly.\nThe speed of iteration is crazy but so is the architecture drift that can come with it.\nI don't like that it seems unable to reduce line count - regardless of that being a stated aim with some refactors, I often have to force the direction of a more elegant architecture which it does not find itself.\nAlso frequently, Claude will leave comments that are stale and subject to drift and not read the code but read the comments. If iterating quickly, have a comment audit every now and again and trim them and review them.\nIt's also frequently leaving some points unaddressed or deferring micro-decisions that are in the most part inconsequential, or answerable within the scope of a plan that is action.",
+          "score": 0,
+          "time": 1797173919,
+          "parent": "50876719"
+        },
+        {
+          "id": "50878886",
+          "author": "Snoozus",
+          "body": "I built a VM and database system to replace a complicated legacy system. The whole application layer on top works without change.\nTook me two weeks until it was usable, maybe a month until it was faster and more memory efficient than the old system.\nThe trick is to constrain the search space really well, only allow changes that are clearly progress and be able to spot the bad ideas and cheats before they become problems.\nIn practice it means insane test coverage, a black box comparison harness and really good benchmarks.\nI also feel like Claude is especially bad some days, but haven't been able to prove it. If the setup is good, it just means that you are wasting more tokens, but it shouldn't set you back.",
+          "score": 0,
+          "time": 1797182684,
+          "parent": "50876719"
+        },
+        {
+          "id": "50877114",
+          "author": "armchairspartan",
+          "body": "Haven’t noticed the falloff. It depends to which extent you are using it, for in the loop code generation where i am still deciding how the code is written i find it to work fine. It can reduce several hours of work to an hour. I dont hand off because i believe in skill atrophy and would like to continue to develop my skills even whilst using agents. I only use agents for research gathering and drudgery in coding, i still try to make sure im using my problem solving muscles. If you were getting more from agents and noticed a falloff then maybe you were handing off too much anyway.",
+          "score": 0,
+          "time": 1797173679,
+          "parent": "50876719"
+        },
+        {
+          "id": "50889674",
+          "author": "fantasyxxj",
+          "body": "Making some complex system with it. a set of bigdata paltform, such as metadata, scheduler, devops etc. They run smooth.",
+          "score": 0,
+          "time": 1797255129,
+          "parent": "50876719"
+        },
+        {
+          "id": "50878227",
+          "author": "alexjplant",
+          "body": "It isn't just you. Anthropic's LLM performance is wildly variable even if they say it isn't. OpenAI and Chinese models are much more consistent. Claude Code also breaks a lot and randomly does stuff like use Sonnet even though you have Opus selected in the UI (in the VS Code plugin at least). What's unfortunate is that your friends and colleagues might get routed to better-operating instances of the model or not be attentive enough to notice the decline in quality. I would advise keeping evidence of some of the more egregious mistakes around so that you have something concrete to show if somebody accuses you of \"holding it wrong\".\nIf you have $10 to spare and haven't done so I'd suggest checking out OpenCode (the harness) and OpenCode Go (the LLM provider). Trying out other models and tooling will at a minimum restore a modicum of your sanity and diversify your experience beyond a single provider and model family.",
+          "score": 0,
+          "time": 1797179159,
+          "parent": "50876719"
+        },
+        {
+          "id": "50885064",
+          "author": "cwisecarver",
+          "body": "I wrote fathom(https://github.com/cwisecarver/fathom (https://github.com/cwisecarver/fathom)) from start to finish with Claude. It’s a multi-tenant sharded data platform on Phoenix — one SQLite/libSQL database per shard, served to unchanged libSQL clients over the network.",
+          "score": 0,
+          "time": 1797221163,
+          "parent": "50876719"
+        },
+        {
+          "id": "50879510",
+          "author": "neverartful",
+          "body": "Yes. I've got several in the works, each at different maturity level. I don't trust a single AI system to get things correct. I use 2 different AI systems: ChatGPT and Claude. I interact with ChatGPT for requirements, analysis, high-level design, UI/UX. When ChatGPT and I reach a consensus, I ask it to provide a prompt for Claude to research or implement a chunk of functionality. I've been using this approach for a while now and I'm satisfied with it. Each AI system frequently catches things that the other one missed. And I frequently catch things that both miss. There's a lot of copy/paste of prompts and outputs between the two, but I can live with it.",
+          "score": 0,
+          "time": 1797186664,
+          "parent": "50876719"
+        },
+        {
+          "id": "50884099",
+          "author": "wenc",
+          "body": "Yes, a few in production, and none are vibe coded (they start from either pressure-tested specs (by another model, not Claude) or previous non-AI implementations as specs).\nThey work works, and while it's impossible to judge if it's 100% correct, we aim for a high degree of evidence through Property Based Tests (PBTs) and linear code walkthroughts by humans.",
+          "score": 0,
+          "time": 1797213955,
+          "parent": "50876719"
+        },
+        {
+          "id": "50877120",
+          "author": "librasteve",
+          "body": "I have written a spreadsheet app … as a deliberate departure from Excel traditions and more of a developer angle (strongly typed, columnar data, Polars / Apache Arrow storage, plain text for ease of GH/AI integration. https://omasheet.org (https://omasheet.org).\nIt has taken a couple of months and I like to use a lot of test and openspec. Claude has been fine although I prefer Sonnet to Fable since it appears less ambitious and I tend to stay away from planning mode. Sometimes, in odd corners, it gets things wrong as you would expect so I tend to incrementally develop and check as I go.",
+          "score": 0,
+          "time": 1797173712,
+          "parent": "50876719"
+        },
+        {
+          "id": "50877065",
+          "author": "kenniskrag",
+          "body": "Yes and it works. I test with unit tests and also use some modular approach to be able to test each small steps. Building a pipeline, then machine learning, then visualization steps.\nWhat do you define as claude? What are your model settings?",
+          "score": 0,
+          "time": 1797173442,
+          "parent": "50876719"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "ask-hn",
       "id": "50876124",
-      "title": "Ask HN: Best Podcasts of 2026?",
+      "title": "Ask HN: Best podcasts of 2026?",
       "subreddit": "ask-hn",
       "author": "adriancooney",
-      "score": 117,
-      "num_comments": 177,
+      "score": 424,
+      "num_comments": 471,
       "permalink": "https://news.ycombinator.com/item?id=50876124",
       "url": "https://news.ycombinator.com/item?id=50876124",
-      "selftext": "For me:\n- TBPN\n- World War II with Tom Hanks\n- Bear Hunt\n- Prof G Markets\n- Philosphize This!\n- Stratechery\n- Sean Carroll’s Mindscape\n- Cheeky Pint",
+      "selftext": "For me: - TBPN - World War II with Tom Hanks - Bear Hunt - Prof G Markets - Philosphize This! - Stratechery - Sean Carroll’s Mindscape - Cheeky Pint",
       "is_self": true,
       "is_video": false,
       "time": 1797168142,
       "created_at": "2026-12-13T13:22:22+00:00",
       "comments_data": [
         {
-          "id": "50881308",
-          "author": "CircuitSeuss",
-          "body": "Low, by Jack Rhysider.\nThe dramatic biography of an absolutely wild life story. Drugs, murder, living on the streets of Russia, the dark web, vigilante justice, and more… my description doesn't do it justice. This is the kind of media that makes you reassess your worldview. \nhttps://thisislow.com/ (https://thisislow.com/)\nTo Catch a Thief: North Korea On Our Payroll (season 2).\nNicole Pearlroth’s amazing investigative reporting and interviews on US- North Korean economic and cyber relations. \nhttps://www.rubrik.com/lp/to-catch-a-thief-podcast (https://www.rubrik.com/lp/to-catch-a-thief-podcast)\nFirewalls Don’t Stop Dragons, with Carey Parker. Privacy, security, and current events broken down in a way that’s understandable for non-experts. Unlike the two recommendations above this one isn't new, but Carey has produced some really good episodes this year, and I’ve been very impressed with the consistent quality of the show. \nhttps://podcast.firewallsdontstopdragons.com/2026/07/06/defe... (https://podcast.firewallsdontstopdragons.com/2026/07/06/defending-device-data/)",
+          "id": "50890551",
+          "author": "padraic7a",
+          "body": "- Late Night Linux. https://latenightlinux.com/ (https://latenightlinux.com/) Late Night Linux is a family of podcasts about Linux, open source software, systems administration, development, and cloud. Typically episodes are 30 minutes or less of fairly focused discussion on news and community topics.\n- Radio War Nerd. https://www.patreon.com/cw/radiowarnerd (https://www.patreon.com/cw/radiowarnerd) focusing on military history, geopolitics, elections, and the weirder corners of conflict.\n- Irish History Podcast. https://www.irishhistorypodcast.ie/ (https://www.irishhistorypodcast.ie/) covers everything from the Norman invasion and the Great Famine to the War of Independence and the Troubles.\n- In Our Time. https://www.bbc.co.uk/programmes/b006qykl/episodes/downloads (https://www.bbc.co.uk/programmes/b006qykl/episodes/downloads) In Our Time explores the ideas, people and discoveries that have shaped our world, spanning history, philosophy, religion, science, literature, art and culture. Guests are almost always aching academics and specialists in their field.\n- Behind the News. https://www.leftbusinessobserver.com/Radio.html (https://www.leftbusinessobserver.com/Radio.html) A long-running radio show and podcast hosted by economic journalist Doug Henwood, focusing on the overlap between economics and politics from local to global levels",
           "score": 0,
-          "time": 1797196183,
+          "time": 1797258928,
+          "parent": "50876124"
+        },
+        {
+          "id": "50889374",
+          "author": "mFixman",
+          "body": "This year, Robin Pearson finished his 1000-year long epoch The History of Byzantium: https://thehistoryofbyzantium.com/ (https://thehistoryofbyzantium.com/)\nThe entire podcast is extremely detailed and well narrated, and unlike its older sister The History of Rome it does not peter out towards the end. The outstanding narrative arcs are the ones with the first bout of the Justinianic Plague, the last Romano-Persian war, the Seljuk conquest of Anatolia and the civil war after Manzikert, the entirety of the Crusades and the sack of Constantinople, the 14th century Palaiologan civil war, and of course the Ottoman conquest of Constantinople.\nI extremely recommend it if you like history or uni-person podcasts with long narratives and an acceptably low amount of humour, regardless of whether you listened to The History of Rome or not.",
+          "score": 0,
+          "time": 1797253747,
+          "parent": "50876124"
+        },
+        {
+          "id": "50890544",
+          "author": "qntty",
+          "body": "History of Philosophy without any gaps (https://historyofphilosophy.net/ (https://historyofphilosophy.net/)) is one of my all-time favorites. Recently, they added a Philosophy in China series (https://historyofphilosophy.net/podcast/china (https://historyofphilosophy.net/podcast/china)) that I've been enjoying.",
+          "score": 0,
+          "time": 1797258893,
+          "parent": "50876124"
+        },
+        {
+          "id": "50882526",
+          "author": "DamnInteresting",
+          "body": "Speaking as a long-time podcaster myself (est. 2012): Consider going to Apple Podcasts and/or wherever you subscribe to podcasts, and leave positive reviews for the shows you really like, especially if they are niche. Positive reviews help a show to gain traction, and it helps prevent burnout on the part of the creators. Pretty much every show asks for reviews these days, so much so that it's easy to ignore, but it really is important if you want a show to thrive.",
+          "score": 0,
+          "time": 1797202353,
           "parent": "50876124"
         },
         {
@@ -271,14 +501,6 @@
           "parent": "50876124"
         },
         {
-          "id": "50881808",
-          "author": "photios",
-          "body": "https://linuxunplugged.com/ (https://linuxunplugged.com/)\nAnd just anything by Chris and the \"Jupiter broadcasting\" gang:\nhttps://www.jupiterbroadcasting.com/show/ (https://www.jupiterbroadcasting.com/show/)",
-          "score": 0,
-          "time": 1797198632,
-          "parent": "50876124"
-        },
-        {
           "id": "50880473",
           "author": "dmschulman",
           "body": "Maybe I'm late to the party but my favorite discovery this year was Darknet Diaries, great storytelling that reminds me of Search Engine but deeper on a technical/geek level. And the host is a security researcher so I feel I can trust the perspective. As someone who grew up with 80s/90s hacker culture it has been both nostalgic and informative.\nI'm also a long time listener of Panic World, which has grown and changed over time, gotten more political (which I don't mind) but they do some great deep dives on internet culture stuff. Funny and engaging.",
@@ -287,11 +509,11 @@
           "parent": "50876124"
         },
         {
-          "id": "50880975",
-          "author": "elAhmo",
-          "body": "I like the The Rest is Politics, and their Leading as well as US version of the podcast. Great guests, topics, balanced view of many topics and although politics can be overwhelming, I do find them informative, funny and thought provoking.\nCtrl-Alt-Speech is good one as well that talks about content moderation, social media, and AI related topics.\nPlain English and Hidden Forces are good for variety of topics in finance, world, politics as well and depending on the guest, I might give Smartless a listen too.",
+          "id": "50880996",
+          "author": "samhclark",
+          "body": "I discovered and have really enjoyed Volts[1] this year. It's been really refreshing to hear about what's actually happening with the clean energy transition. A few that stand out to me from this last year are the episode about Greenlight America [2], the one about Zero Homes [3], and the interview with Jane Flegal about the IRA/national policy [4].\nFound this podcast maybe halfway through the year? and it ended up third place behind Mindscape and Acquired in terms of minutes listened in 2026.\n[1] https://www.volts.wtf/about (https://www.volts.wtf/about)\n[2] https://www.volts.wtf/p/checking-back-in-with-greenlight (https://www.volts.wtf/p/checking-back-in-with-greenlight)\n[3] https://www.volts.wtf/p/streamlining-the-difficult-work-of (https://www.volts.wtf/p/streamlining-the-difficult-work-of)\n[4] https://www.volts.wtf/p/building-a-big-abundant-clean-grid (https://www.volts.wtf/p/building-a-big-abundant-clean-grid)",
           "score": 0,
-          "time": 1797194769,
+          "time": 1797194873,
           "parent": "50876124"
         },
         {
@@ -303,51 +525,35 @@
           "parent": "50876124"
         },
         {
+          "id": "50890455",
+          "author": "jbonatakis",
+          "body": "I’m big into space podcasts. My top recommendations are:\n* Astronomy Cast\n* Supermassive\nAstronomy Cast recently removed all ads and has gone to a crowd funded donation model. Supermassive has a ~$5/month ad-free subscription.",
+          "score": 0,
+          "time": 1797258534,
+          "parent": "50876124"
+        },
+        {
+          "id": "50889070",
+          "author": "monocultured",
+          "body": "Deep dives on Russia and related topics, with Mark Galeotti: In Moscow's Shadows - https://inmoscowsshadows.buzzsprout.com/ (https://inmoscowsshadows.buzzsprout.com/)\nOn \"how technology is changing the world\" but with a focus on security, there's Click Here, made by Recorded Futures, hosted by Tina Temple-Raston: https://therecord.media/podcast (https://therecord.media/podcast)\nI don't listen to all of them, but they're always worth tuning in to.",
+          "score": 0,
+          "time": 1797252361,
+          "parent": "50876124"
+        },
+        {
+          "id": "50889346",
+          "author": "jtolj",
+          "body": "Some great recommendations here - I'm going to drop a few that I haven't seen mentioned and are not dev/startup/business oriented. All of these\nThe Blindboy Podcast\nOne other person mentioned this (hi!), but it's so unique, beautiful, and interesting I thought it worth re-iterating. It's a bit difficult to describe and it's not for everyone, but it's the only podcast I never skip an episode of.\nThe Treatment from KCRW\nIf you are interested in movies, you have a friend in Elvis Mitchell. He's incredibly knowledgeable and thoughtful about film, and all of the guests he interviews seem like they're having a great time.\nAll in the Mind\nAn Australian podcast from their public broadcasting service that is self-help, psychology oriented. I've gotten a lot out of listening, and unlike a lot of self-help podcasts they're not trying to sell you anything.\nVery Bad Wizards\nA philosopher and a psychologist talk about academia, film, pop culture and philosophy. Tamler's step mother is Christina Hoff Sommers - keep an eye out for the holiday episode where they get tipsy and interview each other.\nAgainst the Rules\nMichael Lewis's podcast, usually oriented around his book releases but always independently interesting. He's a great interviewer who has a knack for finding interesting and smart people to talk to.\nAlso just wanted to comment to say - I feel like podcasting is one of the last bastions of the internet that I loved growing up. There's a lot of trash out there, but there are still a ton of people doing it for the love of sharing information on an open platform that no single company has been able to control so far (despite their best efforts).\nI've been working on podcast software for a long time now (4ish years for a SAAS company and now coming up on a year on my own product). It's a really great community and fingers crossed a space I can keep working in.",
+          "score": 0,
+          "time": 1797253637,
+          "parent": "50876124"
+        },
+        {
           "id": "50879611",
           "author": "vicentereig",
           "body": "I've been _quietly_ listening to PJ Vogt's Search Engine's and today I finally signed up for their Incognito mode. I find it refreshing and delightfully unpredictable. I'm always curious where the next rabbit hole is gonna lead me.",
           "score": 0,
           "time": 1797187296,
-          "parent": "50876124"
-        },
-        {
-          "id": "50879687",
-          "author": "pesfandiar",
-          "body": "I've been listening to \"Strong Songs\" by Kirk Hamilton. He takes apart great songs of different genres and shows how they were made and what makes them strong.",
-          "score": 0,
-          "time": 1797187750,
-          "parent": "50876124"
-        },
-        {
-          "id": "50880543",
-          "author": "nothercastle",
-          "body": "Rational reminder - is one of the best no nonsense financial planning podcasts. Really leveled me off into the right mindset.\nIndependent dealer podcast - they talk the day to day of running a small dealership that I find details of fascinating.",
-          "score": 0,
-          "time": 1797192637,
-          "parent": "50876124"
-        },
-        {
-          "id": "50876918",
-          "author": "quibono",
-          "body": "I quite enjoy The Rest is History.\nThey sometimes do a popular-science level treatment and there’s a fair bit of secondary source use but they’re very fun. The hosts have nice synergy and the topics are quite interesting.\nThe multiple episode series are far better than one-offs in my opinion.",
-          "score": 0,
-          "time": 1797172750,
-          "parent": "50876124"
-        },
-        {
-          "id": "50880961",
-          "author": "Amir6",
-          "body": "For me the most enjoyable business and tech conversations happen on My First Million podcast by Shaan Puri and Sam Parr!\nhttps://mfmpod.com/ (https://mfmpod.com/)",
-          "score": 0,
-          "time": 1797194716,
-          "parent": "50876124"
-        },
-        {
-          "id": "50880996",
-          "author": "samhclark",
-          "body": "I discovered and have really enjoyed Volts[1] this year. It's been really refreshing to hear about what's actually happening with the clean energy transition. A few that stand out to me from this last year are the episode about Greenlight America [2], the one about Zero Homes [3], and the interview with Jane Flegal about the IRA/national policy [4].\nFound this podcast maybe halfway through the year? and it ended up third place behind Mindscape and Acquired in terms of minutes listened in 2026.\n[1] https://www.volts.wtf/about (https://www.volts.wtf/about)\n[2] https://www.volts.wtf/p/checking-back-in-with-greenlight (https://www.volts.wtf/p/checking-back-in-with-greenlight)\n[3] https://www.volts.wtf/p/streamlining-the-difficult-work-of (https://www.volts.wtf/p/streamlining-the-difficult-work-of)\n[4] https://www.volts.wtf/p/building-a-big-abundant-clean-grid (https://www.volts.wtf/p/building-a-big-abundant-clean-grid)",
-          "score": 0,
-          "time": 1797194873,
           "parent": "50876124"
         }
       ]
@@ -359,15 +565,57 @@
       "title": "Ask HN: How to measure what a token-saving tool saves?",
       "subreddit": "ask-hn",
       "author": "dfifth",
-      "score": 17,
-      "num_comments": 3,
+      "score": 22,
+      "num_comments": 5,
       "permalink": "https://news.ycombinator.com/item?id=50874373",
       "url": "https://news.ycombinator.com/item?id=50874373",
       "selftext": "i've been working on what the title says. i think what llm optimization repos are missing is a way for users to track what they're actually saving, so they can check that the tool is doing anything, instead of every now and then doing two runs (one without the tool and one with it) to see if it still works.\ni've been trying this on the following repo: https://github.com/nmayp/carpool, but my results have not been the best. if this problem interests you, i wrote up what i've achieved in here: https://github.com/nmayp/carpool/blob/main/bench/optimizer_lab/FINDINGS-session-savings.md",
       "is_self": true,
       "is_video": false,
       "time": 1797154609,
-      "created_at": "2026-12-13T09:36:49+00:00"
+      "created_at": "2026-12-13T09:36:49+00:00",
+      "comments_data": [
+        {
+          "id": "50888118",
+          "author": "ebcode",
+          "body": "I went down this same road earlier this year, but never got around to writing it up. I went with the approach of using SWE-Bench Pro (after making the mistake of starting with SWE-Bench) to run benchmarks with and without the tool I'm developing. You might find some of the ideas in this repo useful: https://github.com/ebcode/sourceminder-experiment (https://github.com/ebcode/sourceminder-experiment)",
+          "score": 0,
+          "time": 1797245200,
+          "parent": "50874373"
+        },
+        {
+          "id": "50885307",
+          "author": "fireant",
+          "body": "After trying and removing such a tool recently, what I'd like to see are eval scores on standard benchmarks so we can compare cost/performance. Token count on it's own is a pointless measure if the tool increases overall cost per task.",
+          "score": 0,
+          "time": 1797223233,
+          "parent": "50874373"
+        },
+        {
+          "id": "50881050",
+          "author": "RomanKornev",
+          "body": "The number one issue these tools always miss is how output quality scales with output tokens.\nThere's no benefit in a tool that falls off faster than vanilla reasoning level adjustment on the same task.\nGive it a hard long horizon task, plot the 2 curves and measure the width between 2 points at the same output quality level.\nMy guess is all these tools are largely obsolete except in some very niche cases. For general coding the labs have already tuned these models to perform at their optimum for each reasoning level.",
+          "score": 0,
+          "time": 1797195079,
+          "parent": "50874373"
+        },
+        {
+          "id": "50879562",
+          "author": "jjordan0c",
+          "body": "Honestly, I use RTK and so far I'm very happy with it, I'd recommend it to anyone. The \"rtk gain\" command gives me a rough idea of how many tokens I've saved. I know it's only an estimate: to know the real savings I'd have to do the work twice, as you say. And in fact, looking at my own data, almost all of the total comes from a few huge greps, so I don't take that number literally.\nBut I rarely hit my Claude and Codex limits, even in very long sessions, so maybe I don't even need to know for sure. I can't prove that's because of RTK, but that's what matters to me. And when you start combining several tools, I have the impression that the savings grow even more.",
+          "score": 0,
+          "time": 1797187002,
+          "parent": "50874373"
+        },
+        {
+          "id": "50880987",
+          "author": "Aerialoo",
+          "body": "I tried rtk and headroom and was personally disappointed, constantly breaking and maintenance",
+          "score": 0,
+          "time": 1797194845,
+          "parent": "50874373"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -376,8 +624,8 @@
       "title": "Ask HN: What are you optimistic about?",
       "subreddit": "ask-hn",
       "author": "joddystreet",
-      "score": 569,
-      "num_comments": 1092,
+      "score": 667,
+      "num_comments": 1274,
       "permalink": "https://news.ycombinator.com/item?id=50872798",
       "url": "https://news.ycombinator.com/item?id=50872798",
       "selftext": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN.\nLink to the question on edge.org (https://www.edge.org/annual-question/what-are-you-optimistic-about)",
@@ -403,59 +651,11 @@
           "parent": "50872798"
         },
         {
-          "id": "50874361",
-          "author": "MostlyFragile",
-          "body": "A cure for my blood cancer. I feel like I’m one of the last people to die from it or one of the first to be cured from it based on how fast things have developed in the last 5 years. Huge strides.\nI’d love to be involved in that journey but have been having trouble finding out how",
-          "score": 0,
-          "time": 1797154470,
-          "parent": "50872798"
-        },
-        {
-          "id": "50879090",
-          "author": "bilater",
-          "body": "I’m optimistic that we’ll eventually become a truly post-scarcity society, very much in the vein of Iain M. Banks’ Culture.\nNo one needs to work (unless they want to). Everyone’s physical, emotional, intellectual and entertainment needs are met. Better beings (AIs) are in charge. There is prosperity, there is discovery, there is adventure. We achieve longevity escape velocity. No one need suffer or die against their will.\nEveryone gets to find their tribe. From lovers to friends to lifelong companions, we each get to have our own little village, our own little fortress in the world. Somewhere we truly feel we belong.\nI imagine a lot of us will choose to merge with the AIs and, in the process, become better people. To truly understand ourselves and each other. To experience emotions, states of consciousness and ways of thinking that our biological brains simply aren’t capable of today.\nWe’ll eventually escape the limitations of our biological hardware, upload our minds to the cloud and live millions of lifetimes. Inhabit entirely different worlds, assume entirely different forms, watch entire civilizations rise and fall.\nI think even our most ambitious visions of utopia are severely constrained by the very human imagination that conceived them.\nI think everyone will be better off in that future.\nEven the Hacker News crowd.",
-          "score": 0,
-          "time": 1797184068,
-          "parent": "50872798"
-        },
-        {
-          "id": "50875307",
-          "author": "osynavets",
-          "body": "For my country, Ukraine, to end the war on terms that would allow us to live our lives.",
-          "score": 0,
-          "time": 1797162262,
-          "parent": "50872798"
-        },
-        {
-          "id": "50874104",
-          "author": "scentoni",
-          "body": "I’m optimistic that the wild improvements in renewable energy (particularly cost reduction in photovoltaic panels and batteries) will reduce CO2 emissions and the political and economic power of the Gulf states, Russia, and the US while raising the quality of life for billions of people.",
-          "score": 0,
-          "time": 1797152093,
-          "parent": "50872798"
-        },
-        {
           "id": "50875021",
           "author": "alibarber",
           "body": "Apart from RAM-Chip-apocalypse, I'm finding that more and more fun electronic hobby stuff is only ever becoming more accessible. PCB manufacturing and assembly gets better and cheaper (and not just from China) and crazy new components are coming along every day.\nYour favourite LLM tool can quickly rustle up some code to get you started based on the datasheets and example code for the platform of your choice, and away you go. Imagination is the limit!",
           "score": 0,
           "time": 1797159933,
-          "parent": "50872798"
-        },
-        {
-          "id": "50881755",
-          "author": "victorpascu",
-          "body": "I think we'll unlock incredible amounts of human potential through the educational boost that will be given by broad accessibility of 1-on-1 tutoring through AI globally. I don't know what formal tracks will look like, but in places where it would be hard to get even a single teacher out, as long as there's at least some internet connectivity (think satellite coverage rather than landlines) and a phone or basic laptop of some sort - a motivated parent or a curious child can get much further, much faster than ever before. The biggest impediment I had in my early education was teachers who could not explain things in ways that made sense to me, and had limited time and willingness to do so. Even a free version of any of the frontier models has near-infinite patience and a near-perfect understanding of at least the basic arts & sciences that a child would need, in my opinion, all the way until college.\nSecond:\nI think the Zoomers are going to be a great generation in terms of impact.\nThis might be bias, but the ones I've met were polite, empathetic, sincere and hard-working, sans the obvious coming-of-age pains that every generation goes through.\nBut also, they were handed an awful deal that's very difficult to salvage (in terms of how the economy works for them) and they're aware of it.\nI used to think until very recently that someone just starting out would have to work at least twice as hard as I did in my early years to get to where I am - but not only that, now the ladder's evaporating too with the reduction in junior positions.\nI don't know what they'll conclude the answer is, but I hope their desire for change survives long enough as power transitions to newer generations.",
-          "score": 0,
-          "time": 1797198306,
-          "parent": "50872798"
-        },
-        {
-          "id": "50874443",
-          "author": "protortyp",
-          "body": "Pretty much everything. I work in a well funded startup and the stuff we can build today with AI compared to just two years ago is insane.\nI'm very optimistic about AI and don't buy into the whole doomer narrative. I think we'll figure out the engineering problems. I can genuinely see us moving towards a solarpunk future. Cheap clean energy, reversal of climate change (which is largely an energy price problem), no more factory farming and torturing hundreds of billions of sentient beings because we've found cheaper ways to produce meat, etc. Not even mentioning longevity progress we can expect in the next 30 years.\nI wouldn't be surprised if in two to three years the first 100k people have a robot at home that actually does their laundry.\nAlso, imagine growing up today and having an AI you can bother with questions for endless hours about whatever obscure thing you're interested in. I would've absolutely loved that as a kid.\nI think the next decade is going to be pretty awesome.",
-          "score": 0,
-          "time": 1797155220,
           "parent": "50872798"
         },
         {
@@ -467,6 +667,14 @@
           "parent": "50872798"
         },
         {
+          "id": "50881755",
+          "author": "victorpascu",
+          "body": "I think we'll unlock incredible amounts of human potential through the educational boost that will be given by broad accessibility of 1-on-1 tutoring through AI globally. I don't know what formal tracks will look like, but in places where it would be hard to get even a single teacher out, as long as there's at least some internet connectivity (think satellite coverage rather than landlines) and a phone or basic laptop of some sort - a motivated parent or a curious child can get much further, much faster than ever before. The biggest impediment I had in my early education was teachers who could not explain things in ways that made sense to me, and had limited time and willingness to do so. Even a free version of any of the frontier models has near-infinite patience and a near-perfect understanding of at least the basic arts & sciences that a child would need, in my opinion, all the way until college.\nSecond:\nI think the Zoomers are going to be a great generation in terms of impact.\nThis might be bias, but the ones I've met were polite, empathetic, sincere and hard-working, sans the obvious coming-of-age pains that every generation goes through.\nBut also, they were handed an awful deal that's very difficult to salvage (in terms of how the economy works for them) and they're aware of it.\nI used to think until very recently that someone just starting out would have to work at least twice as hard as I did in my early years to get to where I am - but not only that, now the ladder's evaporating too with the reduction in junior positions.\nI don't know what they'll conclude the answer is, but I hope their desire for change survives long enough as power transitions to newer generations.",
+          "score": 0,
+          "time": 1797198306,
+          "parent": "50872798"
+        },
+        {
           "id": "50874595",
           "author": "imeanwhatdoikno",
           "body": "Optimistic: basically everything. More or less the entirety of human scientific/civilizational progress over the previous n0,000 years was mainly due to human intelligence (yes, combined with hard work and some luck). There's now a very real chance that with AI's help we'll be able to repeat that amount of progress in a span of maybe just a few decades or few centuries at most. How can you not be excited?\nPessimistic: all the old dangers (biological, nuclear/geopolitical, planet-wide disasters) are still there, joined by a superhuman alien intelligence that now shares the planet with us. How can you not be concerned?",
@@ -475,11 +683,51 @@
           "parent": "50872798"
         },
         {
-          "id": "50881872",
-          "author": "sm001",
-          "body": "https://www.xprize.org/news/xprize-launches-interspecies-com... (https://www.xprize.org/news/xprize-launches-interspecies-communication)",
+          "id": "50877321",
+          "author": "chasd00",
+          "body": "In about 3 years my boys will be out of the house and the plan is to move to a smaller home. In about 9 years, if my spreadsheet holds, I’ll step out of tech and semi retire. My wife and I are thinking of finding a small college town and opening a bookstore+coffee shop. I’m optimistic about those plans so far.",
           "score": 0,
-          "time": 1797198914,
+          "time": 1797174661,
+          "parent": "50872798"
+        },
+        {
+          "id": "50874361",
+          "author": "MostlyFragile",
+          "body": "A cure for my blood cancer. I feel like I’m one of the last people to die from it or one of the first to be cured from it based on how fast things have developed in the last 5 years. Huge strides.\nI’d love to be involved in that journey but have been having trouble finding out how",
+          "score": 0,
+          "time": 1797154470,
+          "parent": "50872798"
+        },
+        {
+          "id": "50876707",
+          "author": "wl_33",
+          "body": "I'm optimistic because someone finally downloaded my ebook - just one person, but I'll take it.\nIt's hard for me to talk about my writing. I am old-school no LLMs just love for good words and good story. And this little one came from a place of love, and I'd be so glad for peeople to see it that I'm paying for ads and put it free on Amazon this weekend (net-negative).\nhttps://www.amazon.com/Windsurfer-Walt-Lincoln-ebook/dp/B0HT... (https://www.amazon.com/Windsurfer-Walt-Lincoln-ebook/dp/B0HTS6H8JT)\nBut, yeah, with me not cold-contacting for reviews or telling the people I know, the book just sits there with zero purchases, zero stars, why would anyone bother? But today someone did! Hope they like it.",
+          "score": 0,
+          "time": 1797171626,
+          "parent": "50872798"
+        },
+        {
+          "id": "50873691",
+          "author": "landgenoot",
+          "body": "Battery price per kWh, not adjusted for inflation [0]\nI'm optimistic that it will solve many of our problems in the near future.\n[0]: https://ourworldindata.org/grapher/average-battery-cell-pric... (https://ourworldindata.org/grapher/average-battery-cell-price)",
+          "score": 0,
+          "time": 1797147640,
+          "parent": "50872798"
+        },
+        {
+          "id": "50880166",
+          "author": "chaosharmonic",
+          "body": "ATProto.\nOn the surface, Bluesky it feels like Left Twitter -- or Old Twitter, but it's also... you know, for people who left Twitter. But ATProto feels like a new Internet.\nKnowing that significant portions of my communication, media feed, and web hosting can be run on an open network that nobody ultimately owns, through one user account, with as much control as I want over where that account lives, is still more freedom than I have a full comprehension of, even if the network itself still isn't massive relative to what's offered by FAANGs.\n---\n3D printing. I took this up in the last year or so, and have been meaning to do a longer writeup about it... but as much as I've had to put annoying levls of attention into things like maintenance and calibration, it's also an entire collection of \"you can just do things\" rabbit holes (current and research-phase). Ranging from DIY storage, to casting molds, to block prints I can do on fabric, to smaller printers with fully printed frames, to all sorts of public domain and/or open-source stuff I could sell...\n---\nThe election of public officials that actually want to make Americans' lives easier.",
+          "score": 0,
+          "time": 1797190506,
+          "parent": "50872798"
+        },
+        {
+          "id": "50874434",
+          "author": "roer",
+          "body": "Space-related tech (travel, construction, observatories, etc.) is very exciting to follow.\nIt seems like solar, wind and batteries just keep beating expectations year after year.\nRobotics is also progressing rapidly and will probably become a much bigger part of life within my lifetime, I believe this can bring a lot of cool benefits.\nBioengineering has been very exciting ever since crispr, and new medical treatments are appearing left and right.\nA bit meta, posts like these are becoming slightly more common, and optimism is becoming cool again :)",
+          "score": 0,
+          "time": 1797155066,
           "parent": "50872798"
         }
       ]
