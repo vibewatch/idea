@@ -1,8 +1,403 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-14T14:40:22.289667+00:00",
+  "last_fetched": "2026-12-15T14:16:44.619333+00:00",
   "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50898976",
+      "title": "Show HN: Inflation Town – how money,supply and policy drive inflation",
+      "subreddit": "show-hn",
+      "author": "pankajti",
+      "score": 9,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50898976",
+      "url": "https://noisehuntlab.com/lab/inflation-town/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797292315,
+      "created_at": "2026-12-14T23:51:55+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50897834",
+      "title": "Show HN: Renference – fast inferrence of Qwen4-35B on R9700",
+      "subreddit": "show-hn",
+      "author": "dpc_01234",
+      "score": 6,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50897834",
+      "url": "https://radicle.dpc.pw/nodes/radicle.dpc.pw/rad:z2L45WkPes8KgaUZxLP1x27buvydm",
+      "selftext": "I wanted a maximum performance possible on my hardware, at highest possible quant with max performance with support for parallel agents.\nResult: q6, +240tps sustained decode. Better than I hoped. Posting in case someone finds it useful.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797285630,
+      "created_at": "2026-12-14T22:00:30+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50896840",
+      "title": "Show HN: IPv4 Explorer, every IPv4 address on one zoomable map",
+      "subreddit": "show-hn",
+      "author": "davibu",
+      "score": 12,
+      "num_comments": 5,
+      "permalink": "https://news.ycombinator.com/item?id=50896840",
+      "url": "https://ipv4.dev.sarl/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797281162,
+      "created_at": "2026-12-14T20:46:02+00:00",
+      "comments_data": [
+        {
+          "id": "50896841",
+          "author": "davibu",
+          "body": "I posted this here a few years ago. It's a map of the whole IPv4 space: every square is a block of consecutive addresses, colored by the registry that manages it, and you can zoom from the entire Internet down to a single address.\nThe site was showing its age, so I finally did my homework, with a lot of help from Claude.",
+          "score": 0,
+          "time": 1797281162,
+          "parent": "50896840"
+        },
+        {
+          "id": "50899648",
+          "author": "jart",
+          "body": "Why does it say 22.x.x.x is owned by ARIN but as soon as I zoom in, every subnet inside it is owned by DOD? They have so many IPs.",
+          "score": 0,
+          "time": 1797297048,
+          "parent": "50896840"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50893915",
+      "title": "Show HN: Cat Home Simulator",
+      "subreddit": "show-hn",
+      "author": "frabjoused",
+      "score": 9,
+      "num_comments": 4,
+      "permalink": "https://news.ycombinator.com/item?id=50893915",
+      "url": "https://dthree.github.io/cat-home-simulator/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797271067,
+      "created_at": "2026-12-14T17:57:47+00:00",
+      "comments_data": [
+        {
+          "id": "50894518",
+          "author": "badtripsoftware",
+          "body": "I love it! Great for stress relief.",
+          "score": 0,
+          "time": 1797273197,
+          "parent": "50893915"
+        },
+        {
+          "id": "50894392",
+          "author": "frabjoused",
+          "body": "Definitely don't go in the shower.",
+          "score": 0,
+          "time": 1797272606,
+          "parent": "50893915"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50893397",
+      "title": "Show HN: Grad – open-source post-training stack for developers",
+      "subreddit": "show-hn",
+      "author": "james_impliu",
+      "score": 207,
+      "num_comments": 24,
+      "permalink": "https://news.ycombinator.com/item?id=50893397",
+      "url": "https://github.com/gradiated/grad",
+      "selftext": "for the last six months we've been training small open-weight models on anonymized llm traces from production environments, and they've been beating astra and fable on most narrowly scoped tasks we worked with.\nwe'd already been reviewing traces every week for the last 2 years to improve ai features that we built, but it felt odd that the models we were using in production weren't learning from that experience and the whole process of training them felt awkward.\nwe had the data we needed to train a model, but when we actually tried to do it there were tons of papers we needed to read to get up to speed on post-training and a lot of the papers had great training results, but they just didn't work at all on real production data.\npersonally, it also didn't feel great that <large model provider> had all our traces, given they like to ship entire vertical products to replace their customers. we also wanted to reduce how much data is getting sent to frontier labs.\nso we started building something to make that loop easier and our repo, Grad, is what came out of that. the idea is to make it as easy as possible for developers to train your own small models on production traces by using pre-configured training recipes that are tested on production data for things like model routers or custom decision models.\nwe were heavy users of decision models and started using them in production, but found untrained decision models didn't perform better than random on some of our evals, because it's hard to decide a task's difficulty level without product specific context.\nat first we were surprised by how well 500M–4B models did against frontier models on narrow tasks, but it makes sense: a model trained on thousands of previous production traces learns from experience, so it can do better with a lot less general intelligence.\nthis repo will let you post train your own models based on pre-existing imported trace data. it hasn't got anything around data cleaning and evals yet (tell us if you need these, we're curious!), but we felt it was already useful enough we should share here. there are plenty of rough edges, but it's fully open-source and self-hostable if you want to try it on your own traces.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797269106,
+      "created_at": "2026-12-14T17:25:06+00:00",
+      "comments_data": [
+        {
+          "id": "50896456",
+          "author": "zealous1",
+          "body": "This looks good, definitely going to be comparing it to what we are running internally where we have been getting some crazy speedups and perf gains recently (our internal stack works really well right now but it's an absolute mess, so cool to see some open-source architectures here).\nWhat are your thoughts on mitigating post-training traps? Eval leakage and noisy judges nonobviously cook us a lot. It's pretty easy to set these things up but hard to catch reward hacking...",
+          "score": 0,
+          "time": 1797279600,
+          "parent": "50893397"
+        },
+        {
+          "id": "50903670",
+          "author": "arvind710",
+          "body": "how would you go about measuring the comparison against fable and astra on narrow tasks, as in live traffic or held out traces?",
+          "score": 0,
+          "time": 1797335420,
+          "parent": "50893397"
+        },
+        {
+          "id": "50901147",
+          "author": "arun-choudhary",
+          "body": "Eval would be my first pick. I'd split by user or session rather than by row, or else near duplicates leak to the eval set. How did you split for fable and astra comparison?",
+          "score": 0,
+          "time": 1797310795,
+          "parent": "50893397"
+        },
+        {
+          "id": "50901676",
+          "author": "deadwalker",
+          "body": "has anyone tried to quantify the \"difficulty\" of a small task? a benchmark that says trained small model will beat frontier models for this task...then we can plot different model sizes from different model families to difficulty...could be a real eval on different model architectures and their ability to learn",
+          "score": 0,
+          "time": 1797316920,
+          "parent": "50893397"
+        },
+        {
+          "id": "50894554",
+          "author": "Alexander9",
+          "body": "Looks very cool. Do you mean to compete with the likes of Tinker (training as a service, charged by GPU hours at markup)\nOr some new category entirely?",
+          "score": 0,
+          "time": 1797273319,
+          "parent": "50893397"
+        },
+        {
+          "id": "50893863",
+          "author": "k11kirky",
+          "body": "How many traces do I need for this to be useful?",
+          "score": 0,
+          "time": 1797270846,
+          "parent": "50893397"
+        },
+        {
+          "id": "50895371",
+          "author": "alec2435",
+          "body": "what kind of infra is this meant for training on? given the models are so small could you train this on a local gpu then roll out to runpod/vertex/neocloud?",
+          "score": 0,
+          "time": 1797276200,
+          "parent": "50893397"
+        },
+        {
+          "id": "50893592",
+          "author": "peter_d_sherman",
+          "body": ">\"grad is an open-source post-training stack for building task-specific models.\nA small model (100M-27B parameters) trained on the right context outperforms Astra / Fable for a tiny fraction of the cost and latency, often being 100-1000x cheaper.\nThis allows you to use them in production for use cases a frontier model would be prohibitively expensive or slow for - like model-routing, safety classifiers, decision models or embeddings.\nThere are probably way more potential applications than that!\n>\"grad makes training and deploying these models easy.\"\nGrad looks pretty cool! It looks like it's going to be of great benefit to the LLM post-training community... another step forward for smaller and local LLM's... Thank you guys for creating it!",
+          "score": 0,
+          "time": 1797269791,
+          "parent": "50893397"
+        },
+        {
+          "id": "50894981",
+          "author": "nitishr",
+          "body": "I'm going to try this for our next run - so timely, thanks!",
+          "score": 0,
+          "time": 1797274858,
+          "parent": "50893397"
+        },
+        {
+          "id": "50893630",
+          "author": "andrewm4894",
+          "body": "Is this similar to prime-rl and stuff like that?",
+          "score": 0,
+          "time": 1797269913,
+          "parent": "50893397"
+        },
+        {
+          "id": "50895329",
+          "author": "lyyons",
+          "body": "how are you doing the anonymization?",
+          "score": 0,
+          "time": 1797276070,
+          "parent": "50893397"
+        },
+        {
+          "id": "50899821",
+          "author": "dhruv3006",
+          "body": "why don't you apply to yc ?",
+          "score": 0,
+          "time": 1797298637,
+          "parent": "50893397"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50891493",
+      "title": "Show HN: SilkNest – a 3D desk pet spider for Mac that catches what you copy",
+      "subreddit": "show-hn",
+      "author": "Shashwat_1",
+      "score": 6,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50891493",
+      "url": "https://silknest.app/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797262616,
+      "created_at": "2026-12-14T15:36:56+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50891170",
+      "title": "Show HN: Pomar – Small, fast compiling, system programming language",
+      "subreddit": "show-hn",
+      "author": "bbodi",
+      "score": 59,
+      "num_comments": 73,
+      "permalink": "https://news.ycombinator.com/item?id=50891170",
+      "url": "https://bbodi.github.io/pomarlang/",
+      "selftext": "Pomar is a small system language that builds 50k lines in ~48 ms and 48 MB of RAM, with every mutation, allocation, and resource hand-over visible right at the call site.\nThese three priorities lead the design:\n- instant build times\n- easy to read, context-free greppable syntax, with call site mandatory mutability markers and linear types\n- AI-friendly (fast build times, low memory usage, whole language guide is <1k lines, useful error messages and suggestions etc)\n- batteries included: std, vendor modules, `build`, `test`, `fmt`, `api`, `check --watch` and native LSP.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797261496,
+      "created_at": "2026-12-14T15:18:16+00:00",
+      "comments_data": [
+        {
+          "id": "50895631",
+          "author": "whartung",
+          "body": "I think projects like this are interesting. It lets folks make bespoke development environments that are very opinionated.\nThe developer no longer need to settle, they just make the world as they like more easily now. So we get to see an explosion of these kinds of things, but beyond the white board stage, with actual implementations folks can play with.\nIts nice to see different folks solutions to the problem of software development.",
+          "score": 0,
+          "time": 1797276898,
+          "parent": "50891170"
+        },
+        {
+          "id": "50897051",
+          "author": "bnolsen",
+          "body": "No support for GOTO? Without RAII or defer (preferred) you are stuck with 'c' style cleanup which relies heavily on GOTO to keep sanity.\nBtw, NOT using a mechanism like defer will be the source of countless memory and resource leaks.",
+          "score": 0,
+          "time": 1797282092,
+          "parent": "50891170"
+        },
+        {
+          "id": "50895049",
+          "author": "wiradikusuma",
+          "body": "Also check https://github.com/aardappel/goose (https://github.com/aardappel/goose) (mentioned in https://bbodi.github.io/pomarlang/why-not.txt (https://bbodi.github.io/pomarlang/why-not.txt) - I guess it's just a matter of preference)",
+          "score": 0,
+          "time": 1797275065,
+          "parent": "50891170"
+        },
+        {
+          "id": "50901910",
+          "author": "himavanta",
+          "body": "Hi friend,\nI noticed you mentioned that English isn’t your native language—mine isn’t English either. I’m mainly a web developer, and when browsing things online I mostly rely on translation tools. To be candid, the current website for this project really isn’t very friendly to translation tools: after translation, the layout and formatting can be somewhat difficult to read, mainly because there are many components and layouts whose reading order isn’t top-to-bottom. I’m just sharing my experience visiting the website—perhaps you have a better approach, or I was wondering whether you could provide a Markdown version of the official website content, which would also make it easier to read.",
+          "score": 0,
+          "time": 1797319262,
+          "parent": "50891170"
+        },
+        {
+          "id": "50893064",
+          "author": "ch4s3",
+          "body": "I really love toy language projects. What are some of the languages and concepts that inspired you? Where are you headed?",
+          "score": 0,
+          "time": 1797267970,
+          "parent": "50891170"
+        },
+        {
+          "id": "50892332",
+          "author": "nitishr",
+          "body": "It's interesting though I don't see an advantage of not using RAII especially when the syntax is {} based. adds the mental backlog without the benefit of RAII. what am I missing?",
+          "score": 0,
+          "time": 1797265619,
+          "parent": "50891170"
+        },
+        {
+          "id": "50897054",
+          "author": "rixed",
+          "body": "https://bbodi.github.io/pomarlang/why-not.txt (https://bbodi.github.io/pomarlang/why-not.txt) is missing a comparison with Roc (https://www.roc-lang.org/ (https://www.roc-lang.org/))",
+          "score": 0,
+          "time": 1797282111,
+          "parent": "50891170"
+        },
+        {
+          "id": "50898463",
+          "author": "SleepyMyroslav",
+          "body": "A few questions after scrolling through one example. \nWhat's up with all allocator related numbers in every nontrivial function? How do you write data-driven code? Is code intended to be single use with no 'Game vs Engine' split?\nDisclaimer: I work in gamedev and I am interested in what people think systems programming languages should do.",
+          "score": 0,
+          "time": 1797289030,
+          "parent": "50891170"
+        },
+        {
+          "id": "50895065",
+          "author": "munro",
+          "body": "This is really awesome, it would be great if you could add benchmarks against other languages (perhaps against C/Rust/Python/JavaScript). Maybe its long in the tooth now but rerunning https://madnight.github.io/benchmarksgame/ (https://madnight.github.io/benchmarksgame/) and then having AI add implementations for your language would be nice to see on your site!",
+          "score": 0,
+          "time": 1797275118,
+          "parent": "50891170"
+        },
+        {
+          "id": "50892062",
+          "author": "pwmglenn",
+          "body": "I think this is pretty cool.\nBy making more things explicit, it becomes easier to reason about on first read, and potentially unlocks some performance wins.",
+          "score": 0,
+          "time": 1797264681,
+          "parent": "50891170"
+        },
+        {
+          "id": "50896338",
+          "author": "rangerelf",
+          "body": "Reading it I immediately thought about using it for ESP32 programming; I didn't finish reading your opening page to see if this is a use case you might have had in mind, so.. is it? :-)\nPS: Either way, I like the idea behind this. Thanks!",
+          "score": 0,
+          "time": 1797279188,
+          "parent": "50891170"
+        },
+        {
+          "id": "50893371",
+          "author": "hbcdbff",
+          "body": "Why do you expect anyone to take the effort to read about your project if you don’t even bother writing a single line of human copy about it yourself?",
+          "score": 0,
+          "time": 1797268999,
+          "parent": "50891170"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50890822",
+      "title": "Show HN: Formal – Counterexamples and Lean 4 proofs of any code, for agents",
+      "subreddit": "show-hn",
+      "author": "yamafaktory",
+      "score": 7,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50890822",
+      "url": "https://github.com/yamafaktory/formal",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797260117,
+      "created_at": "2026-12-14T14:55:17+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50890206",
+      "title": "Show HN: TabRetake – Re-record app demos from JSON using Playwright and FFmpeg",
+      "subreddit": "show-hn",
+      "author": "gnawbit",
+      "score": 47,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50890206",
+      "url": "https://github.com/gnawbit/tabretake",
+      "selftext": "TabRetake: edit a few lines of JSON, or tell Codex or Claude Code in one sentence, and it will automatically re-record a web app demo the way you asked. Whenever the web app I maintain gets an update, I have to re-record the demo materials all over again, and it often takes an afternoon to get it done, so I built this tool with Playwright + ffmpeg. Unlike common screen-recording and editing tools, it replays in a real browser, and exports landscape 16:9 and portrait 9:16 GIFs, MP4s and posters from a single timeline. It runs purely locally, is open source and free, and needs no sign-up. Recording currently only supports web apps; existing screen recordings can also be marked up and re-edited, and I will consider more platforms later. To try it: npm i -g @gnawbit/tabretake, then tabretake demo (Node 22 or 24 recommended). Project repo: https://github.com/gnawbit/tabretake (https://github.com/gnawbit/tabretake)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797257409,
+      "created_at": "2026-12-14T14:10:09+00:00",
+      "comments_data": [
+        {
+          "id": "50892341",
+          "author": "etwigg",
+          "body": "Very cool! I've started making music videos for my products using a similar workflow (https://youtu.be/hKDIwntUBRo (https://youtu.be/hKDIwntUBRo)). I'm using HyperFrames, which doesn't use my actual app's HTML, but it's able to update itself very quickly. The result isn't pixel-perfect, but that can be helpful to leave off a button for clarity when you're trying to demonstrate a specific aspect.\nMy process is not deterministic, so every update takes a bit of my time.\nI'd be most interested in your gizmo for video-based-snapshot testing. If my test suite had a perfectly repeatable video of several flows, and I could see the change in that video. Especially for cases where the static snapshots don't show a change, like changes in easing, etc. How deterministic do you think your gizmo is / could be?",
+          "score": 0,
+          "time": 1797265637,
+          "parent": "50890206"
+        }
+      ]
+    },
     {
       "source": "hackernews",
       "stream": "show-hn",
@@ -10,15 +405,68 @@
       "title": "Show HN: An open-source linter for SKILL.md where every rule quotes the docs",
       "subreddit": "show-hn",
       "author": "elv1s42",
-      "score": 4,
-      "num_comments": 0,
+      "score": 30,
+      "num_comments": 3,
       "permalink": "https://news.ycombinator.com/item?id=50889337",
       "url": "https://github.com/skillland-io/skill-validator",
       "selftext": "Agent skills (SKILL.md for Claude Code, Codex, Cursor) have a loose format and nothing checks them. This is an MIT linter with 61 rules, and each one quotes the spec or vendor docs it's based on. Try it: npx -p @skillland/validator skillland check ./my-skill. I ran it on 4k+ popular skills: 1k+ never say when to use them, and 100+ pipe a download into a shell. Which rules look wrong to you?",
       "is_self": false,
       "is_video": false,
       "time": 1797253610,
-      "created_at": "2026-12-14T13:06:50+00:00"
+      "created_at": "2026-12-14T13:06:50+00:00",
+      "comments_data": [
+        {
+          "id": "50901146",
+          "author": "evanjrowley",
+          "body": "Lately I've been writing the skill files first, and then using them as a basis for the docs.",
+          "score": 0,
+          "time": 1797310785,
+          "parent": "50889337"
+        },
+        {
+          "id": "50891010",
+          "author": "alansaber",
+          "body": "I'm biased but think this is a cool idea.",
+          "score": 0,
+          "time": 1797260869,
+          "parent": "50889337"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50889315",
+      "title": "Show HN: LionSQL, SQL Server and PostgreSQL compatible single binary server",
+      "subreddit": "show-hn",
+      "author": "scmaro",
+      "score": 16,
+      "num_comments": 3,
+      "permalink": "https://news.ycombinator.com/item?id=50889315",
+      "url": "https://lionsql.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797253486,
+      "created_at": "2026-12-14T13:04:46+00:00",
+      "comments_data": [
+        {
+          "id": "50899438",
+          "author": "Natfan",
+          "body": "i am begging all showHNers to PLEASE redo all of your marketing copy yourself! no LLM i've seen has written for marketing copy, ever.",
+          "score": 0,
+          "time": 1797295488,
+          "parent": "50889315"
+        },
+        {
+          "id": "50898732",
+          "author": "abrookewood",
+          "body": "Congrats on the launch - it looks impressive.",
+          "score": 0,
+          "time": 1797290661,
+          "parent": "50889315"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -98,8 +546,8 @@
       "title": "Show HN: Clackety – Mechanical keyboard sounds for the web",
       "subreddit": "show-hn",
       "author": "hunvreus",
-      "score": 29,
-      "num_comments": 10,
+      "score": 48,
+      "num_comments": 25,
       "permalink": "https://news.ycombinator.com/item?id=50888820",
       "url": "https://clackety.hunvreus.workers.dev/",
       "selftext": "I used this in https://classy.md (https://classy.md) initially and thought I'd reuse it in other places.\nKind of silly, but it helps me get in the zone when I'm writing.",
@@ -109,6 +557,38 @@
       "created_at": "2026-12-14T12:19:32+00:00",
       "comments_data": [
         {
+          "id": "50891172",
+          "author": "PalmPilotProMax",
+          "body": "But the main point of mechanical keyboards isn't the sound, it's the tactile touch (and different types of them).\nIt's like the choice of tracker action on the organ keyboard over electric and electropneumatic actions. You use it for the tactile touch and immediacy of action, not the physical sound effect of CLACK CLACK CLACK (which good organ makers will try to minimise anyway).\nYours isn't the first, there have been \"mechanical keypress sound emulators\" already for quite some time, but I'll never understand how this culture formed where people started worshipping the CLACK CLACK CLACK when that's more of a side-effect (and sometimes unwanted, too) as if it's the main attraction of mechanical keys.",
+          "score": 0,
+          "time": 1797261501,
+          "parent": "50888820"
+        },
+        {
+          "id": "50902840",
+          "author": "hunvreus",
+          "body": "I've moved it to https://clackety.dev/ (https://clackety.dev/) AND I've added a Chrome extension (pending approval from the Chrome Web Store, but you can already download it and add it in dev mode).\nWith it you can add the keyboard sounds to whatever website you want.\nEnjoy!",
+          "score": 0,
+          "time": 1797327651,
+          "parent": "50888820"
+        },
+        {
+          "id": "50898004",
+          "author": "folder",
+          "body": "I guess sounds on the web need more attention. My only feedback is it needs more subtle randomization somehow. I came across this recently and think it's similar buttons.joshwcomeau.com",
+          "score": 0,
+          "time": 1797286386,
+          "parent": "50888820"
+        },
+        {
+          "id": "50893465",
+          "author": "gilfung",
+          "body": "Satisfying. Proves I chose the right key for me haha. I like the MX brown.\nFor some reason on Safari, the sounds stop working when I switch to another tab and come back. Maybe I'm maxxing out my ram atm haha.",
+          "score": 0,
+          "time": 1797269346,
+          "parent": "50888820"
+        },
+        {
           "id": "50889955",
           "author": "serkangunes",
           "body": "This is so cooool :D, I love the sounds, Never had a mechanical keyboard and always wanted one but I don't want to order them online without trying. This at least helps me with how they are going to sound. Good job.",
@@ -117,11 +597,43 @@
           "parent": "50888820"
         },
         {
+          "id": "50896036",
+          "author": "BonesJustice",
+          "body": "I’ve been using Topre keyboards for about a decade now, and none of them have sounded like that. Sounds like a mechanical typewriter.",
+          "score": 0,
+          "time": 1797278125,
+          "parent": "50888820"
+        },
+        {
+          "id": "50890755",
+          "author": "tuzemec",
+          "body": "Cool! And the stereo placement is a really nice touch.",
+          "score": 0,
+          "time": 1797259843,
+          "parent": "50888820"
+        },
+        {
+          "id": "50898876",
+          "author": "jfmerryman",
+          "body": "Weirdly satisfying, and I'm using a daskeyboard - only feedback is that the space bar is quite a bit louder than the other keys which seems a bit off.",
+          "score": 0,
+          "time": 1797291689,
+          "parent": "50888820"
+        },
+        {
           "id": "50890023",
           "author": "blackswordninja",
           "body": "Would love if there is a way to add this in vs code, anyway love the product",
           "score": 0,
           "time": 1797256663,
+          "parent": "50888820"
+        },
+        {
+          "id": "50896778",
+          "author": "fazliozlemis",
+          "body": "the orange enter and backspace keys look like a real keycap set",
+          "score": 0,
+          "time": 1797280939,
           "parent": "50888820"
         },
         {
@@ -158,6 +670,49 @@
       "is_video": false,
       "time": 1797248149,
       "created_at": "2026-12-14T11:35:49+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50888309",
+      "title": "Show HN: Polyhedron nets, rearrange and fold in SVG+JS",
+      "subreddit": "show-hn",
+      "author": "erdosjr",
+      "score": 34,
+      "num_comments": 6,
+      "permalink": "https://news.ycombinator.com/item?id=50888309",
+      "url": "https://erdos.dev/polyhedra/#cuboctahedron",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797246729,
+      "created_at": "2026-12-14T11:12:09+00:00",
+      "comments_data": [
+        {
+          "id": "50904329",
+          "author": "jobarion",
+          "body": "Is it known if, starting from a random net, it's possible to reach every other net by moving one piece?",
+          "score": 0,
+          "time": 1797339887,
+          "parent": "50888309"
+        },
+        {
+          "id": "50903549",
+          "author": "andybak",
+          "body": "I need to fix a few things but in the spirit of \"if you like this then you'll probably like this\": https://ixxyxr.github.io/polyhydra-web (https://ixxyxr.github.io/polyhydra-web)",
+          "score": 0,
+          "time": 1797334283,
+          "parent": "50888309"
+        },
+        {
+          "id": "50903247",
+          "author": "Macuyiko",
+          "body": "Nice work! As it turns out, a while ago I (attempted to) work on a general approach which is capable to find folded up solutions starting from a given polyhedron net, without any assumptions with regards to edge pairing, convexity, or target shape. It's a surprisingly tricky problem for larger shapes.",
+          "score": 0,
+          "time": 1797331311,
+          "parent": "50888309"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -217,8 +772,8 @@
       "title": "Show HN: Just Dashboard – a self-hosted control panel for a single Linux server",
       "subreddit": "show-hn",
       "author": "Wayy10",
-      "score": 27,
-      "num_comments": 8,
+      "score": 40,
+      "num_comments": 13,
       "permalink": "https://news.ycombinator.com/item?id=50885345",
       "url": "https://github.com/JustDashboard/Just-Dashboard",
       "selftext": "",
@@ -227,6 +782,14 @@
       "time": 1797223540,
       "created_at": "2026-12-14T04:45:40+00:00",
       "comments_data": [
+        {
+          "id": "50891304",
+          "author": "kinnth",
+          "body": "Thank you so much for this! Exactly what i was looking for on something i didn't know i needed.\nNice work on the agents panel.\nAlso good visualisations all round!\nI seem to be having one issue diagnosing why a cockroach DB is buggy, but i think that's my own setup nothing on your end.",
+          "score": 0,
+          "time": 1797261933,
+          "parent": "50885345"
+        },
         {
           "id": "50890079",
           "author": "erdesigns",
@@ -244,6 +807,14 @@
           "parent": "50885345"
         },
         {
+          "id": "50887443",
+          "author": "mosselman",
+          "body": "Cool project. For a second I thought it was a dashboard to monitor a linux server and I want to do a shameless plug for my little app that lets you monitor multiple servers from comfort of your own mac, Kitaso: https://kitaso.app/ (https://kitaso.app/) But it turns out Just Dashboard is more of a self-hosted heroku, so darn it I will have to self-promote next time I guess.\nA question, would it be very difficult to manage multiple servers so that you can create high availability postgres or maybe manage the nodes from the one server that runs Just Dashboard?\nI've found setting up databases with proper backups and HA to be the biggest trouble lately.",
+          "score": 0,
+          "time": 1797239475,
+          "parent": "50885345"
+        },
+        {
           "id": "50890110",
           "author": "nullpointercoff",
           "body": "clean UI, way lighter than setting up full grafana and prometheus just for a single box. does it run as a single binary with zero extra dependencies on the host?",
@@ -257,14 +828,6 @@
           "body": "ah, I got https://kubehub.io (https://kubehub.io) for self-host users, it works for single linux server or multiple server.",
           "score": 0,
           "time": 1797240164,
-          "parent": "50885345"
-        },
-        {
-          "id": "50887443",
-          "author": "mosselman",
-          "body": "Cool project. For a second I thought it was a dashboard to monitor a linux server and I want to do a shameless plug for my little app that lets you monitor multiple servers from comfort of your own mac, Kitaso: https://kitaso.app/ (https://kitaso.app/) But it turns out Just Dashboard is more of a self-hosted heroku, so darn it I will have to self-promote next time I guess.\nA question, would it be very difficult to manage multiple servers so that you can create high availability postgres or maybe manage the nodes from the one server that runs Just Dashboard?\nI've found setting up databases with proper backups and HA to be the biggest trouble lately.",
-          "score": 0,
-          "time": 1797239475,
           "parent": "50885345"
         },
         {
