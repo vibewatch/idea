@@ -1,7 +1,7 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-16T08:45:22.111051+00:00",
+  "last_fetched": "2026-12-16T21:17:44.769439+00:00",
   "posts": [
     {
       "source": "hackernews",
@@ -44,7 +44,7 @@
       "title": "Show HN: Ocelot – Compiled programming language for modelling programs with FSP",
       "subreddit": "show-hn",
       "author": "tiggerlicious",
-      "score": 12,
+      "score": 14,
       "num_comments": 0,
       "permalink": "https://news.ycombinator.com/item?id=50910147",
       "url": "https://github.com/ocelotlang/ocelot",
@@ -173,8 +173,8 @@
       "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
       "subreddit": "show-hn",
       "author": "cleett",
-      "score": 166,
-      "num_comments": 42,
+      "score": 191,
+      "num_comments": 59,
       "permalink": "https://news.ycombinator.com/item?id=50906026",
       "url": "https://github.com/cleett/amda",
       "selftext": "",
@@ -213,6 +213,14 @@
           "body": "if this is reliable and stable. then AMD should hire a new team to write their drivers. How come a third-party cuda compatibility level runs faster than AMD native tool chain?",
           "score": 0,
           "time": 1797379825,
+          "parent": "50906026"
+        },
+        {
+          "id": "50916876",
+          "author": "rhim",
+          "body": "I really dislike the README",
+          "score": 0,
+          "time": 1797412517,
           "parent": "50906026"
         },
         {
@@ -256,8 +264,8 @@
       "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
       "subreddit": "show-hn",
       "author": "windsor",
-      "score": 122,
-      "num_comments": 54,
+      "score": 127,
+      "num_comments": 60,
       "permalink": "https://news.ycombinator.com/item?id=50905886",
       "url": "https://news.ycombinator.com/item?id=50905886",
       "selftext": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it's used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things.\nNo root access? Fine, I'll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can't even write a file outside /tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There's gotta be an easier way...\nSo I went back to EC2. A real computer, finally. But it's a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum.\nScaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn't. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go.\nAnd the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what's actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can't be Multi-AZ, which launched the same day. WTF!?\nSo I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it's not usable until TWO FUCKING MINUTES after I make the API call.\nDozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry.\nWhat I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is.\nWhen I'm not using it, it should cost nothing. When I'm using it, especially for serious workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that's still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification.\nWe're in the cloud for cryin' out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic.\nSurprisingly, this primitive I wanted didn't exist. So I built it.\nI'm calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it's a real VM with its own kernel, root, Docker and /dev/kvm, so yes, DMs inside your DM.\nHere's how it works...\nI took inspiration from the database folks and disaggregated the compute layer from the storage layer. This was actually non-trivial to realize, so I will save you the months of deep thinking.\nSun Micro used to say \"The network is the computer\" (Cloudflare owns that trademark now, lol). Actually, it turns out that the disk is the computer. Writes land in a local journal at local-disk speed before they get checkpointed off the host (WAL blocks over S3 pattern).\nTo make this all work, my team and I (invented and) use dedalusfs, a 100% POSIX-compliant filesystem backed by object storage with no disk underneath it at all. DMs run either dedalusfs or a plain block device (ext4, xfs, btrfs, APFS, your pick). The compute can come and go while your files stay put, safe and sound in S3’s 11 nines of durability. Btw, we learned the hard way not to use FUSE (if you use FUSE, I pray for you). Engineering all of this is a story for another day and deserves a separate post in its own right.\nWhen a DM is idle, it goes to sleep and stops using CPU and RAM. When something pokes it, the DM will wake up in milliseconds with all of your files still there. Independent of disk size! This is because the disk isn't welded to the box. In fact, this box can live in a different AZ, region, or even cloud, and can migrate to and from each. But that's yet again another story for another day.\nBecause everything is separated, CPU, RAM and storage can all resize while the DM is running, without a reboot, with storage holding up to however much S3 will let me put in it (read: infinite). And if the host dies, the DM automatically comes back on a new host at its last committed filesystem state, which was safely stored in object storage.\nUnder the hood, the compute engine is powered by a real VM with its own kernel, root, Docker, Docker-in-Docker and /dev/kvm, so yes, you can run VMs inside your VM. Or, might I say, DMs inside your DM.\nI got 99 problems, but the E ain't one. Now my only problem is agents sliding into my DMs.\nTake one for a spin at https://dedaluslabs.ai (https://dedaluslabs.ai). Docs at https://docs.dedaluslabs.ai (https://docs.dedaluslabs.ai).\nLet me know what you think!",
@@ -275,11 +283,11 @@
           "parent": "50905886"
         },
         {
-          "id": "50913343",
-          "author": "Bnjoroge",
-          "body": "Congrats! personal take: I think the sandbox/vm space is too crowded with very little differentiation, but the distributed fs space(better than s3fuse) isnt. Archill seems like the only company top of my head working on this. Maybe something to double down on with dedalusfs",
+          "id": "50922613",
+          "author": "switchbak",
+          "body": "So I've been frustrated with Lambda, EC2 and the rest of the AWS ecosystem in much the same way, for a very long time. At first blush it seemed half baked, but it does appear there's something real here.\nMy main question: does this move us away from containers and back into the maintaining systems approach? (pets, etc). Do you have plans to support containers on these, or does that impose other constraints?\nI see you do online VM migration, can you support scaling up vertically on the fly? I look at internal AWS tooling like Aurora where they appear to do something like that (perhaps it's half baked too), and I get a little jealous.\nI've spent so much bloody time getting autoscaling working with K8S lately, something like this would sure have been nice to just be able to side-step the issue.",
           "score": 0,
-          "time": 1797383289,
+          "time": 1797441547,
           "parent": "50905886"
         },
         {
@@ -299,6 +307,22 @@
           "parent": "50905886"
         },
         {
+          "id": "50913343",
+          "author": "Bnjoroge",
+          "body": "Congrats! personal take: I think the sandbox/vm space is too crowded with very little differentiation, but the distributed fs space(better than s3fuse) isnt. Archill seems like the only company top of my head working on this. Maybe something to double down on with dedalusfs",
+          "score": 0,
+          "time": 1797383289,
+          "parent": "50905886"
+        },
+        {
+          "id": "50910255",
+          "author": "nicksuperb",
+          "body": "What's the pitch if I'm already on lambda microvms or fly.io sprites?",
+          "score": 0,
+          "time": 1797366326,
+          "parent": "50905886"
+        },
+        {
           "id": "50912916",
           "author": "astonex",
           "body": "GCP Cloud Run is infinitely superior to AWS's offerings.",
@@ -312,22 +336,6 @@
           "body": "How does this differ from Fly.io Sprites (which apparently just release a 2.0 today)?",
           "score": 0,
           "time": 1797380281,
-          "parent": "50905886"
-        },
-        {
-          "id": "50910255",
-          "author": "nicksuperb",
-          "body": "What's the pitch if I'm already on lambda microvms or fly.io sprites?",
-          "score": 0,
-          "time": 1797366326,
-          "parent": "50905886"
-        },
-        {
-          "id": "50912742",
-          "author": "cgarvis",
-          "body": "When I was at AWS this is exactly what I tried to get the lambda team to do. Was told it was impossible. So glad you made it work. This could enable some really interesting use cases.",
-          "score": 0,
-          "time": 1797379461,
           "parent": "50905886"
         },
         {
@@ -347,19 +355,19 @@
           "parent": "50905886"
         },
         {
+          "id": "50912742",
+          "author": "cgarvis",
+          "body": "When I was at AWS this is exactly what I tried to get the lambda team to do. Was told it was impossible. So glad you made it work. This could enable some really interesting use cases.",
+          "score": 0,
+          "time": 1797379461,
+          "parent": "50905886"
+        },
+        {
           "id": "50912485",
           "author": "tomp",
           "body": "What does \"idle\" mean, turned off or just not using CPU? If the latter, does RAM persist between sleeps (e.g. I can keep a Jupyter notebook open)?\nWhat are you using as the compute platform? I've been working on a similar thing at my job, probably the best options are FirecrackerVM or Cloud Hypervisor (both enable live migration of the VM between machines, with some extra engineering), but probably won't support Docker-in-Docker or /dev/kvm",
           "score": 0,
           "time": 1797377882,
-          "parent": "50905886"
-        },
-        {
-          "id": "50913478",
-          "author": "broken-kebab",
-          "body": "Interestingly, this website (at least homepage) looks a bit too animated to me, and burns my electricity a bit too much. Generally, I don't like it when there are too much movement. But ngl it also looks interesting, gives me a sort of sci-fi vibe. Quite unusual, I don't know if it annoys, or impresses me more :)",
-          "score": 0,
-          "time": 1797384124,
           "parent": "50905886"
         }
       ]
@@ -398,8 +406,8 @@
       "title": "Show HN: DeskDive – 16 MB Rust open-source alternative to OpenAI Skydive",
       "subreddit": "show-hn",
       "author": "lymvistan",
-      "score": 26,
-      "num_comments": 5,
+      "score": 31,
+      "num_comments": 7,
       "permalink": "https://news.ycombinator.com/item?id=50905062",
       "url": "https://github.com/lymvista/DeskDive",
       "selftext": "",

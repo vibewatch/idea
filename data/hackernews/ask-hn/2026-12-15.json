@@ -1,7 +1,7 @@
 {
   "source": "hackernews",
   "stream": "ask-hn",
-  "last_fetched": "2026-12-16T08:45:25.409709+00:00",
+  "last_fetched": "2026-12-16T21:17:51.682874+00:00",
   "posts": [
     {
       "source": "hackernews",
@@ -10,8 +10,8 @@
       "title": "Ask HN: Who's hiring more due to AI?",
       "subreddit": "ask-hn",
       "author": "nomilk",
-      "score": 6,
-      "num_comments": 4,
+      "score": 7,
+      "num_comments": 6,
       "permalink": "https://news.ycombinator.com/item?id=50911750",
       "url": "https://news.ycombinator.com/item?id=50911750",
       "selftext": "Have you noticed any existing industry/microcosm hiring more staff. Have you noticed any entirely new positions or industries pop up??\nThere's loads of (completely warranted) doom and gloom [0] in the outlook for tech and other jobs, both in salaries and number of positions required (i.e. many believe both will go down).\nFellow oldies here will recall two prior revolutions: 'computing' and 'internet'. Both caused mass layoffs (albeit slower than the current AI revolution). But both opened up enormous economic opportunities for anyone willing to upskill, and lots of new jobs were created. (who could have reasoned that a 'Data Engineer' or 'Site Reliability Engineer' would exist back in the 90s/2000s!?)\nIf AI follows a similar trend to past tech revolutions, it will create many very valuable professions. What are they?\n[0] https://news.ycombinator.com/item?id=50890747",
@@ -20,6 +20,14 @@
       "time": 1797373773,
       "created_at": "2026-12-15T22:29:33+00:00",
       "comments_data": [
+        {
+          "id": "50922063",
+          "author": "Ampersander",
+          "body": "Most programmers seem to be deskilling rather than upskilling right now.",
+          "score": 0,
+          "time": 1797439291,
+          "parent": "50911750"
+        },
         {
           "id": "50912189",
           "author": "nevernothing",
@@ -112,8 +120,8 @@
       "title": "Ask HN: Is Hacker News getting slower?",
       "subreddit": "ask-hn",
       "author": "ijidak",
-      "score": 253,
-      "num_comments": 130,
+      "score": 280,
+      "num_comments": 139,
       "permalink": "https://news.ycombinator.com/item?id=50910683",
       "url": "https://news.ycombinator.com/item?id=50910683",
       "selftext": "Hacker News' speedy navigation is one of my favorite things about the site.\nIn fact, for years HN has been my unofficial internet connectivity test.\nBut for the past few days, there's been a noticeable lag during navigation.\nI'm not sure if it's my network, my user profile, or HN itself.\nI'm worried that, in this age of AI, we're abusing HN's very permissive allowance of tools and scrapers that grab info from the site.\nThe last thing I want is the saying \"That's why we can't have nice things\" to apply to Hacker News.\nHave you noticed any slowdown or is it just me?",
@@ -187,19 +195,11 @@
           "parent": "50910683"
         },
         {
-          "id": "50914533",
-          "author": "aaomino233",
-          "body": "Yes, I just tried posting and found it to be extremely slow. It seems to be under attack; hopefully it will be restored quickly.",
+          "id": "50914152",
+          "author": "sushbhask",
+          "body": "Not just slower - I've also noticed more sporadic errors. Perhaps the same cause.",
           "score": 0,
-          "time": 1797392420,
-          "parent": "50910683"
-        },
-        {
-          "id": "50913107",
-          "author": "minimaltom",
-          "body": "Probs not the main cause but its also patch tuesday (for OSX), and if your internet is in a dense metro + shared line its likely under congestion from the updates!",
-          "score": 0,
-          "time": 1797381815,
+          "time": 1797389148,
           "parent": "50910683"
         },
         {
@@ -211,11 +211,19 @@
           "parent": "50910683"
         },
         {
-          "id": "50912311",
-          "author": "Froedlich",
-          "body": "Yes. And as of a few months ago, it either wants or doesn't want a trailing '/' on the URL, so I have to add (or remove) it manually for the page to load.",
+          "id": "50913107",
+          "author": "minimaltom",
+          "body": "Probs not the main cause but its also patch tuesday (for OSX), and if your internet is in a dense metro + shared line its likely under congestion from the updates!",
           "score": 0,
-          "time": 1797376794,
+          "time": 1797381815,
+          "parent": "50910683"
+        },
+        {
+          "id": "50914533",
+          "author": "aaomino233",
+          "body": "Yes, I just tried posting and found it to be extremely slow. It seems to be under attack; hopefully it will be restored quickly.",
+          "score": 0,
+          "time": 1797392420,
           "parent": "50910683"
         }
       ]
@@ -228,7 +236,7 @@
       "subreddit": "ask-hn",
       "author": "JordiCabot",
       "score": 14,
-      "num_comments": 9,
+      "num_comments": 10,
       "permalink": "https://news.ycombinator.com/item?id=50910593",
       "url": "https://news.ycombinator.com/item?id=50910593",
       "selftext": "Contrary to our previous communication, due to unforeseen circumstances, we’ve shut down Prism ahead of January 1, 2027. You can no longer open or export your projects in Prism. We’re sorry for the unexpected disruption to your work.",
@@ -254,14 +262,6 @@
           "parent": "50910593"
         },
         {
-          "id": "50915638",
-          "author": "sky2224",
-          "body": "I went ahead and slop-coded something together in about an hour. I used openspec, so hopefully it's not too bad.\nIt looks quite similar to Frism, a spin off someone did in January of Prism that requires you to register and isn't open source.\nThis is open source. I have no intention of maintaining it, but it seems to work all right. It has a chat interface for bringing your own model via an OpenAI api key. You can probably just fork this repo and edit it to work with whatever models you need.\nMain things I've noticed is there's some weird behavior with compilation that causes slight freezing on Chrome, but otherwise is just rapid flickering of the loading element in Firefox and Chrome. I haven't tested this in Safari.\nIt's supposed to support importing of Prism projects. I haven't tested this since I've never used Prism and can't get a demo project to test importing, so I guess if someone wants to do that, that'd be cool.\nThe point is: here's a starting place from someone that's already burned through some tokens. Have at it.\nhttps://github.com/ryan2458/Quillwork (https://github.com/ryan2458/Quillwork)",
-          "score": 0,
-          "time": 1797401768,
-          "parent": "50910593"
-        },
-        {
           "id": "50911228",
           "author": "mjmas",
           "body": "prism.openai.com redirects to https://help.openai.com/en/articles/20001615-prism-to-codex-... (https://help.openai.com/en/articles/20001615-prism-to-codex-migration-guide)",
@@ -270,11 +270,27 @@
           "parent": "50910593"
         },
         {
+          "id": "50915638",
+          "author": "sky2224",
+          "body": "I went ahead and slop-coded something together in about an hour. I used openspec, so hopefully it's not too bad.\nIt looks quite similar to Frism, a spin off someone did in January of Prism that requires you to register and isn't open source.\nThis is open source. I have no intention of maintaining it, but it seems to work all right. It has a chat interface for bringing your own model via an OpenAI api key. You can probably just fork this repo and edit it to work with whatever models you need.\nMain things I've noticed is there's some weird behavior with compilation that causes slight freezing on Chrome, but otherwise is just rapid flickering of the loading element in Firefox and Chrome. I haven't tested this in Safari.\nIt's supposed to support importing of Prism projects. I haven't tested this since I've never used Prism and can't get a demo project to test importing, so I guess if someone wants to do that, that'd be cool.\nThe point is: here's a starting place from someone that's already burned through some tokens. Have at it.\nhttps://github.com/ryan2458/Quillwork (https://github.com/ryan2458/Quillwork)",
+          "score": 0,
+          "time": 1797401768,
+          "parent": "50910593"
+        },
+        {
           "id": "50911259",
           "author": "tired_star_nrg",
           "body": "What was Prism?",
           "score": 0,
           "time": 1797371346,
+          "parent": "50910593"
+        },
+        {
+          "id": "50919503",
+          "author": "nitishr",
+          "body": "is there really no end to vertical integration?",
+          "score": 0,
+          "time": 1797428462,
           "parent": "50910593"
         },
         {
@@ -319,8 +335,8 @@
       "title": "Ask HN: Are you using your co-workers vibecoded tools?",
       "subreddit": "ask-hn",
       "author": "ex-aws-dude",
-      "score": 336,
-      "num_comments": 275,
+      "score": 408,
+      "num_comments": 333,
       "permalink": "https://news.ycombinator.com/item?id=50908326",
       "url": "https://news.ycombinator.com/item?id=50908326",
       "selftext": "I'm probably not alone in sitting through lots of demos of vibecoded internal tools\nThings to automate certain repetitive workflows, etc... and every demo ends like \"here's where you can download it\"\nBut something I've noticed is that it seems like everyone is making tools but no one is using anyone else's tools\nJust wondering has anyone else noticed this? I'm not exactly sure why that is the case.\nOn my team alone we probably have 10 different little tools but everyone seems to only uses their own ones.",
@@ -338,35 +354,11 @@
           "parent": "50908326"
         },
         {
-          "id": "50916642",
-          "author": "hypfer",
-          "body": "I feel like a lot of people would like to have that feeling of being a valued toolmaker for others. However, they're not really interested in the actual needs of those others.\nInteresting to see that that is an industry-wide issue.\nReminds me of 8yo me creating a music mix for my parent's birthday party to only after handing it over being told that that's nice, however, I never asked what music they actually want to listen to.",
-          "score": 0,
-          "time": 1797410456,
-          "parent": "50908326"
-        },
-        {
           "id": "50909071",
           "author": "fathermarz",
           "body": "Seeing this everywhere lately. I think when it takes 20 minutes to build your own thing, there is more friction in learning a coworker's tool and working around their quirks and flows than just prompting your way to something decent.\nBut now you have it so instead of 1 shared tool you get 10 tools that do the same thing, and my biggest fear right now is the attack surface grows for dependency trees on everyones laptops without getting vetted at all.",
           "score": 0,
           "time": 1797360770,
-          "parent": "50908326"
-        },
-        {
-          "id": "50916620",
-          "author": "agileAlligator",
-          "body": "I and the rest of my team is using a tracker my manager has vibed. I have also vibed out a sales platform tool that is being used by the sales team, and a threat intel platform that is being used by the SOC.",
-          "score": 0,
-          "time": 1797410217,
-          "parent": "50908326"
-        },
-        {
-          "id": "50916200",
-          "author": "kristopolous",
-          "body": "I spend hundreds, sometimes thousands of hours on my stuff. Nobody ever uses any of it. Not in 2006, 2016, and certainly not now.",
-          "score": 0,
-          "time": 1797406956,
           "parent": "50908326"
         },
         {
@@ -386,27 +378,27 @@
           "parent": "50908326"
         },
         {
+          "id": "50916642",
+          "author": "hypfer",
+          "body": "I feel like a lot of people would like to have that feeling of being a valued toolmaker for others. However, they're not really interested in the actual needs of those others.\nInteresting to see that that is an industry-wide issue.\nReminds me of 8yo me creating a music mix for my parent's birthday party to only after handing it over being told that that's nice, however, I never asked what music they actually want to listen to.",
+          "score": 0,
+          "time": 1797410456,
+          "parent": "50908326"
+        },
+        {
+          "id": "50925552",
+          "author": "jonathan_laib",
+          "body": "I've seen the same at so many companies. Like not only startups or tech companies but also random mid-size manufacturing companies where you would have not expected people vibe coding things. this is exactly why we are building widefleet (https://github.com/widefleet/widefleet (https://github.com/widefleet/widefleet)). it solves exactly the problem of not having a place where you can easily (also as an non-dev) deploy and share your apps and tool. we'd love to get feedback on it!",
+          "score": 0,
+          "time": 1797452717,
+          "parent": "50908326"
+        },
+        {
           "id": "50910645",
           "author": "tetha",
           "body": "Our vibe-coded internal tooling zoo looks like pretty ruthless natural selection to be honest.\nPeople are throwing a lot of spaghetti at the wall to see what sticks. A lot doesn't. Many attempts end up as a specialized tool for the specific person. For example, I'm pretty happy with my simple task manager, but I doubt it's suitable for other people. It does what I need, but other people need other things.\nAnd with the growing acceptance of AI, it's not even a big deal to not accept a tool for broader adoption. No one really expects 3-5 Claude prompts to revolutionize operations or other areas in the company.\nThen again, some experts for some diva products hit gold and created really good administrative TUIs / Web UIs to manage such nonsense (if you already have the necessary authorization to do so). Often that's their fifth iteration, after absorbing 3 alternative approaches as well.\nThose tend to pick up pace and acceptance, because they tend to encode a lot of expert's knowledge in managing this. It's great if you pick one of those up, tell it to rebuild the state of that thing and it says \"yes... but be ready for these other follow-up actions. and heads-up, this has a customer-visible impact. Continue?\"",
           "score": 0,
           "time": 1797368357,
-          "parent": "50908326"
-        },
-        {
-          "id": "50916157",
-          "author": "K604",
-          "body": "I've had a moderate amount of success making tools and having my team use them, and it led to a new position.\nIn two specific cases, I took processes that would be typically days to do, sometimes weeks (systems architecture diagrams, and RFPs respectively) and made it possible for everyone using it to meet a very specific quality floor. The company as a whole was encouraging us to solve our own problems, and I was early in building the options. Once I had them, I pushed them relentlessly to anyone who would listen, and why they could help others.\nI think the main process that won me actual internal users was feedback and iteration. The first versions were shit, but I'd worked in Product in the past and knew a roadmap would help guide my users (and me as a solo dev, by extension) with some confidence that they could come back to it in a week's time and it'd be better.",
-          "score": 0,
-          "time": 1797406741,
-          "parent": "50908326"
-        },
-        {
-          "id": "50911997",
-          "author": "NikolaNovak",
-          "body": "Somewhat parallel to this, in retro computing circles and particularly commodore / spectrum, there is a massive deluge of both tools and games that people are generating / creating but nobody is using or playing. I'm not yet certain how I feel about it - on one hand if it brings people joy, awesome :). On the other hand, there's a complete lack of curation, quality, or commitment. It's hard to invest even a modicum of effort in trying something out when the effort put in is so slow, there's an absolute cornucopia of options, no guarantee of fitness to purpose, and it may or may not exist tomorrow morning.",
-          "score": 0,
-          "time": 1797375300,
           "parent": "50908326"
         },
         {
@@ -418,11 +410,35 @@
           "parent": "50908326"
         },
         {
-          "id": "50914913",
-          "author": "omgwtfbyobbq",
-          "body": "This was the case even before vibe coding from personal experience.\nAt a prior job I made a bunch of tools to automate difficult (for me) parts of my work. At one point I demoed it to other members of my team, and while they seemed to appreciate them, no one used anything.\nPresumable what was tough for me was something they didn't mind and/or trying out something different wasn't worth the effort.",
+          "id": "50911997",
+          "author": "NikolaNovak",
+          "body": "Somewhat parallel to this, in retro computing circles and particularly commodore / spectrum, there is a massive deluge of both tools and games that people are generating / creating but nobody is using or playing. I'm not yet certain how I feel about it - on one hand if it brings people joy, awesome :). On the other hand, there's a complete lack of curation, quality, or commitment. It's hard to invest even a modicum of effort in trying something out when the effort put in is so slow, there's an absolute cornucopia of options, no guarantee of fitness to purpose, and it may or may not exist tomorrow morning.",
           "score": 0,
-          "time": 1797395672,
+          "time": 1797375300,
+          "parent": "50908326"
+        },
+        {
+          "id": "50916200",
+          "author": "kristopolous",
+          "body": "I spend hundreds, sometimes thousands of hours on my stuff. Nobody ever uses any of it. Not in 2006, 2016, and certainly not now.",
+          "score": 0,
+          "time": 1797406956,
+          "parent": "50908326"
+        },
+        {
+          "id": "50913467",
+          "author": "namr2000",
+          "body": "I'm going to go against the general sentiment here and say: yes every day! My coworkers have vibe-coded some incredible automations, scripts, and CLI tools that I use every day which have all made my day-to-day tasks much more pleasant.\nIt probably helps that while LLMs were used to create the tool, the authors care a lot about their work and put that same level of care into these tools.",
+          "score": 0,
+          "time": 1797384050,
+          "parent": "50908326"
+        },
+        {
+          "id": "50910766",
+          "author": "segbrk",
+          "body": "We are in an era where code has lost most of its value.\nA couple of years ago, if somebody showed you a new tool that _almost_ did something useful for you, you might make some suggestions or feature requests. Why not? They've already done the tedious work of making a UI, gathering the data, wrapping the APIs, etc. Then you end up with a more generally useful tool.\nNow, it's much easier to just go vibe-code your own. Not only do you get the exact features you want, but you have the _context_ that got you there, so your agent is primed to fix bugs or make improvements. The context is more valuable than the code.\nThere's still something to be said for _mature_ code, but most of us innately understand that no matter how shiny and polished, vibe-code is not mature code.",
+          "score": 0,
+          "time": 1797369068,
           "parent": "50908326"
         }
       ]
@@ -434,7 +450,7 @@
       "title": "How to Disable Liquid Glass?",
       "subreddit": "ask-hn",
       "author": "flying_sheep",
-      "score": 2,
+      "score": 3,
       "num_comments": 1,
       "permalink": "https://news.ycombinator.com/item?id=50908268",
       "url": "https://news.ycombinator.com/item?id=50908268",
@@ -520,8 +536,8 @@
       "title": "Ask HN: How do I stop getting dumber",
       "subreddit": "ask-hn",
       "author": "akapadia4",
-      "score": 608,
-      "num_comments": 436,
+      "score": 651,
+      "num_comments": 458,
       "permalink": "https://news.ycombinator.com/item?id=50906074",
       "url": "https://news.ycombinator.com/item?id=50906074",
       "selftext": "I'm a junior dev, and my productivity has gone crazy with new AI developments, but it's also just expected growth. How do I make sure I'm not just a human proxy for my agents and can actually learn and grow the correct skills I need to stay in this field or just become smarter in general. I find myself glazing past AI logs and not really retianing any new information",
@@ -571,19 +587,19 @@
           "parent": "50906074"
         },
         {
-          "id": "50906632",
-          "author": "johnwards",
-          "body": "I'm an experience dev thats flipped between engineering and management multiple times.\nThe last time from management back to dev was a scary jump, from basically no dev for 4 years.\nI remained technical in those 4 years of course, but was at a different abstraction layer, eg architecture, product thinking, systems thinking, operations etc.\nWhen I went back to coding, took me a bit, like a week or less, and was back in the rhythm.\nWith this shift to AI to me it feels like the same jump back to management (I'm currently leading tech at a small start up, so I'm managing too).\nI am remaining technical, with the same lens, and I'm using all my context switching skills I've built up over the years.\nBasically, stay curious, get used to context switching, care about your product, your users, how the business makes money, how it spends its money, what people do internally, and then use your technical/system thinking skills to build for that world.",
-          "score": 0,
-          "time": 1797350917,
-          "parent": "50906074"
-        },
-        {
           "id": "50909731",
           "author": "racl101",
           "body": "This is all gonna sound like platitudes but screw it, cause it's true:\nDo difficult things. You never grow without struggle. That's all I can say. AI has taken away that aspect from new up-and-coming developers. But the only way people get good is struggle and fail and fail a lot. Don't be afraid to fail in programming. Especially since the stakes are so low compared to other fields. You can spin up containers and virtual machines all you like and it costs little. Just don't experiment in production obviously.\nNot saying don't use AI ever, but try to limit it to documentation look ups. But if it does something that's new and esoteric in your code then ask why it did that. I'm in 20 years in this field, use AI and I still ask why it chose to do something.\nAnd also, what AI chose to do is not gospel either. Sometimes it gets things wrong or doesn't do the them in the best possible way.\nAnd it doesn't just have to be programming. Learn the math behind algorithms.\nAnd stay curious.",
           "score": 0,
           "time": 1797364017,
+          "parent": "50906074"
+        },
+        {
+          "id": "50906632",
+          "author": "johnwards",
+          "body": "I'm an experience dev thats flipped between engineering and management multiple times.\nThe last time from management back to dev was a scary jump, from basically no dev for 4 years.\nI remained technical in those 4 years of course, but was at a different abstraction layer, eg architecture, product thinking, systems thinking, operations etc.\nWhen I went back to coding, took me a bit, like a week or less, and was back in the rhythm.\nWith this shift to AI to me it feels like the same jump back to management (I'm currently leading tech at a small start up, so I'm managing too).\nI am remaining technical, with the same lens, and I'm using all my context switching skills I've built up over the years.\nBasically, stay curious, get used to context switching, care about your product, your users, how the business makes money, how it spends its money, what people do internally, and then use your technical/system thinking skills to build for that world.",
+          "score": 0,
+          "time": 1797350917,
           "parent": "50906074"
         },
         {
@@ -635,8 +651,8 @@
       "title": "Ask HN: How to interview a new Software Developer candidate in the AI age?",
       "subreddit": "ask-hn",
       "author": "yonisto",
-      "score": 42,
-      "num_comments": 31,
+      "score": 43,
+      "num_comments": 34,
       "permalink": "https://news.ycombinator.com/item?id=50903238",
       "url": "https://news.ycombinator.com/item?id=50903238",
       "selftext": "For the first time in two years, I'm about to interview candidates for a new position at our company. The position is in software development. While I've done this many times before and was pretty good at it, I'm not sure what to do in the age of AI.\nPreviously, I would give the candidate an assignment to complete. They would have about 45 minutes to design a solution, which we would then discuss. After that, they would have three hours to complete the task to the best of their abilities, and we would review their work.\nI strongly believe that the test should reflect the actual day to day work. That's why I've never given candidates LeetCode challenges. I've always found them stupid in my line of work.\nNow I'm not sure what to do. Writing code and designing solutions are things LLMs can do, and I suspect that every candidate will come up with pretty much the same solution. So, am I left with nothing but their ability to explain their solution (under the pressure of a test that isn't exactly \"fair\").\nWhat are you doing?",
@@ -654,11 +670,19 @@
           "parent": "50903238"
         },
         {
-          "id": "50904551",
-          "author": "potamic",
-          "body": "> Writing code and designing solutions are things LLMs can do, and I suspect that every candidate will come up with pretty much the same solution.\nIf they are able to come up with a solution, then what's the problem? They should be equally productive in day to day work as well.\nMaybe you don't need a software developer? Maybe you just need someone who knows how to work with AI agents?",
+          "id": "50904572",
+          "author": "ArkadioG",
+          "body": "This year interview around 20 candidates from different countries for different positions.\nI could notice right away when someone was using some kind of AI to answer my questions. And in previous years i could also see when some help was used - google, stack overflow... Behaviours are the same just the tools changed.\nIf you have done interviews previously you will catch when someone is using some help. If that are your first interviews - focus on how your questions are answered, usually after i asked question there was a phase of \"darkness\" where candidate repated question started to answer with troubles and then came \"epiphany\" and candidate started to \"recite\".\nLike you, i also believe you should check \"actual day to day work\" - i try to find if candidate has understanding of his previous projects, tasks, architecture and decisions - you cannot ask chatgpt on the spot to help you with that - if you know - you know and you can tell stories about that.",
           "score": 0,
-          "time": 1797341307,
+          "time": 1797341391,
+          "parent": "50903238"
+        },
+        {
+          "id": "50917126",
+          "author": "mkalach86",
+          "body": "I run interviews for my team and honestly I do not focus on the code writing skills anymore in the age of AI. What I focus on is their reasoning and design when providing solutions to a problem we propose or ask in the interview. along that, a major part of the interview is going back over projects that they have already done before and look for the soft skills or competencies needed for the team (again it's for a software developer not hiring a team lead or senior). If the candidate still managed to go through the checks and we offer them a job, there is a probation period that can show you exactly if they are who they say they are and you have the right to depending where you operate to terminate without notice. The interview is just a filtering process and it cannot guarantee the best candidate gets the job.",
+          "score": 0,
+          "time": 1797414436,
           "parent": "50903238"
         },
         {
@@ -670,11 +694,11 @@
           "parent": "50903238"
         },
         {
-          "id": "50904572",
-          "author": "ArkadioG",
-          "body": "This year interview around 20 candidates from different countries for different positions.\nI could notice right away when someone was using some kind of AI to answer my questions. And in previous years i could also see when some help was used - google, stack overflow... Behaviours are the same just the tools changed.\nIf you have done interviews previously you will catch when someone is using some help. If that are your first interviews - focus on how your questions are answered, usually after i asked question there was a phase of \"darkness\" where candidate repated question started to answer with troubles and then came \"epiphany\" and candidate started to \"recite\".\nLike you, i also believe you should check \"actual day to day work\" - i try to find if candidate has understanding of his previous projects, tasks, architecture and decisions - you cannot ask chatgpt on the spot to help you with that - if you know - you know and you can tell stories about that.",
+          "id": "50904551",
+          "author": "potamic",
+          "body": "> Writing code and designing solutions are things LLMs can do, and I suspect that every candidate will come up with pretty much the same solution.\nIf they are able to come up with a solution, then what's the problem? They should be equally productive in day to day work as well.\nMaybe you don't need a software developer? Maybe you just need someone who knows how to work with AI agents?",
           "score": 0,
-          "time": 1797341391,
+          "time": 1797341307,
           "parent": "50903238"
         },
         {
@@ -686,19 +710,19 @@
           "parent": "50903238"
         },
         {
-          "id": "50909424",
-          "author": "coreyp_1",
-          "body": "I expect them to be able to use ai.\nBut I also expect them to have an idea of good software development principles, in terms of an sdlc flow and understanding how to protect and guard against substandard AI generated code.\nBut it all depends on the level that I'm hiring for. An entry level developer probably took classes over sdlc in a software engineering class, but they're not going to remember it. That's okay, that's normal. In those situations, look for general problem solving aptitude. I don't mean brain teasers or other stupid things like that, but the ability to think through a problem and describe their reasoning.",
-          "score": 0,
-          "time": 1797362501,
-          "parent": "50903238"
-        },
-        {
           "id": "50906734",
           "author": "scanny",
           "body": "I thought and discussed this a bit with colleagues. Probably a live interview where they screenshare and are given a full task brief, but can use whatever AI as much as they want to complete the task.\nWe would ask questions during the process to them as they try work through the brief to get a result. The brief would intentionally hide some mean gotchas just to see how they would handle it.\nWe would also run our brief through a typical paid AI model beforehand to see how much it can pick up so we do not end up getting one-shot by the model.\nBasically I also want to see their hands busy whilst also asking some questions, but probably after reading this thread I'll make some adjustments.\nOf course first there is the screening call to just have a casual conversation and get a feel for their personality.",
           "score": 0,
           "time": 1797351384,
+          "parent": "50903238"
+        },
+        {
+          "id": "50909424",
+          "author": "coreyp_1",
+          "body": "I expect them to be able to use ai.\nBut I also expect them to have an idea of good software development principles, in terms of an sdlc flow and understanding how to protect and guard against substandard AI generated code.\nBut it all depends on the level that I'm hiring for. An entry level developer probably took classes over sdlc in a software engineering class, but they're not going to remember it. That's okay, that's normal. In those situations, look for general problem solving aptitude. I don't mean brain teasers or other stupid things like that, but the ability to think through a problem and describe their reasoning.",
+          "score": 0,
+          "time": 1797362501,
           "parent": "50903238"
         },
         {
@@ -710,11 +734,11 @@
           "parent": "50903238"
         },
         {
-          "id": "50910790",
-          "author": "xedrac",
-          "body": "Give them some AI generated code that has several problems and let them review and fix it. It's one thing to be able to prompt AI to write something. It's another to be accountable for its correctness.",
+          "id": "50917325",
+          "author": "vrighter",
+          "body": "yes they would probably come up with the same solution... but it's not the solution you were trying to evaluate, but their ability and thinking skills. So I don't know what your issue is. Especially if it is in person and you can check that they did not use AI tools during the interview.",
           "score": 0,
-          "time": 1797369178,
+          "time": 1797415797,
           "parent": "50903238"
         },
         {
@@ -726,19 +750,11 @@
           "parent": "50903238"
         },
         {
-          "id": "50909966",
-          "author": "zerr",
-          "body": "A take home task, without any time limits. It should be paid if it takes more than an hour. Discuss it during the interview, after the candidate submits and you review it.",
+          "id": "50910790",
+          "author": "xedrac",
+          "body": "Give them some AI generated code that has several problems and let them review and fix it. It's one thing to be able to prompt AI to write something. It's another to be accountable for its correctness.",
           "score": 0,
-          "time": 1797365083,
-          "parent": "50903238"
-        },
-        {
-          "id": "50903931",
-          "author": "embedding-shape",
-          "body": "Pretty much stopped doing any sort of assignment/written tests/forms or whatever, and it's all about face-to-face either in person or via video call, then talk with them. Good engineers are able to talk about their work, without taking 10 seconds for the first word to come out of their mouth, and presented with code, even in unfamiliar languages, should have at least some thoughts and feelings about what the code does, and if it's good. If they're unable to do this in any sort of capacity but have \"public code\" published, I usually chalk it of as a vibecoder and move on.",
-          "score": 0,
-          "time": 1797337503,
+          "time": 1797369178,
           "parent": "50903238"
         }
       ]
@@ -750,8 +766,8 @@
       "title": "Ask HN: I'm tired of hearing about what AI will do. What have you done with it?",
       "subreddit": "ask-hn",
       "author": "razorbeamz",
-      "score": 10,
-      "num_comments": 20,
+      "score": 11,
+      "num_comments": 22,
       "permalink": "https://news.ycombinator.com/item?id=50902355",
       "url": "https://news.ycombinator.com/item?id=50902355",
       "selftext": "We're always hearing about how AI \"will eventually\" do X or do Y for people.\nBut what has it done for you? What have you done with it?",
@@ -760,14 +776,6 @@
       "time": 1797323657,
       "created_at": "2026-12-15T08:34:17+00:00",
       "comments_data": [
-        {
-          "id": "50915918",
-          "author": "Rshman_1903",
-          "body": "I don't know if this counts as an answer, but I am now building the kind of software projects in months that, a few years ago, I wouldn't have dared to touch because they would have easily taken me years to develop.\nIt is all because of AI and really well-thought-out development workflows by people like Matt Pocock.",
-          "score": 0,
-          "time": 1797404540,
-          "parent": "50902355"
-        },
         {
           "id": "50903721",
           "author": "achempion",
@@ -782,6 +790,14 @@
           "body": "Personal projects/activities:\nI had a big (300GB) folder of data I've saved over the years that I sync with dropbox. It's kind of been a mess for a long time, and I've made a few attempts at cleaning it up, but it's just tons of stuff I want to keep and it wasn't really clear how to organize it. I had claude go through and propose a way to organize it so that it was easy to find stuff. It's great now, and really intuitive where things are within all of the data.\nI've also made a bunch of niche archery-related application. An app to make barebow tab marks, exercise timing, field layout for outdoor tournaments, tuning recommendation. My son and I are on a local team and the biggest project I'm working on is a full CV archery pose analysis system with multiple cameras that do shot analysis immediately after the shot. I did all the component sourcing (new and used), requirements analysis, and coding with claude. This is something I could have done on my own but probably would have been >12 months of total effort. I got the full hw/sw prototype up-and-running in about 6 weeks.\nI'm planning a vacation to a foreign country next year and did all of the flight, activity, food, and hotel planning in a claude artifact. Had it go out and optimize flights based on how many miles I had at different airlines, and exhaustively find the best rates for the target dates. Had it go get all the popular activities, get an image and review for each and notes about booking or when it's best to visit, etc. Once I had activities and restaurants selected it created the entire itinerary.",
           "score": 0,
           "time": 1797365420,
+          "parent": "50902355"
+        },
+        {
+          "id": "50915918",
+          "author": "Rshman_1903",
+          "body": "I don't know if this counts as an answer, but I am now building the kind of software projects in months that, a few years ago, I wouldn't have dared to touch because they would have easily taken me years to develop.\nIt is all because of AI and really well-thought-out development workflows by people like Matt Pocock.",
+          "score": 0,
+          "time": 1797404540,
           "parent": "50902355"
         },
         {
@@ -817,14 +833,6 @@
           "parent": "50902355"
         },
         {
-          "id": "50911579",
-          "author": "klooks",
-          "body": "Since November 24, 2026, an AI phone bot has been answering real calls in my supermarket. It picks up at night and whenever nobody answers within 15 seconds. It takes pre-orders, and on the butcher counter's line it always answers first.\nThe larger model turned out to be too slow for phone conversations, so I'm running the smaller one.\nCustomer reactions are mixed so far, mainly because many don't yet understand that the bot takes messages and forwards their requests to us. Orders for the butcher counter, for example, land directly in the respective butcher team groups. Still, most customers are taking it positively.",
-          "score": 0,
-          "time": 1797372893,
-          "parent": "50902355"
-        },
-        {
           "id": "50902831",
           "author": "faangguyindia",
           "body": "We've achieved guaranteed weight loss and weight gain within 1-3 weeks, all for completely free\nBack in time, people who thought they needed GLP-1s or steroids or peptides of various kind for weight loss or gain, today are doing it simply with help of our State Space Neural network.\nSample journeys of our users (you can find many more on our website):\nhttps://i.ibb.co/HThyPcSX/f0b1704b2cf3.png (https://i.ibb.co/HThyPcSX/f0b1704b2cf3.png)\nhttps://i.ibb.co/vCFYB87j/7ee73cd7ce4d.png (https://i.ibb.co/vCFYB87j/7ee73cd7ce4d.png)\nWe've already achieved this with help of neural network!",
@@ -838,6 +846,14 @@
           "body": "You can use AI to perform food nutrient and cost analysis.\n- https://log.switchupcb.com/logs/3378671059522813952__t_new-d... (https://log.switchupcb.com/logs/3378671059522813952__t_new-diets-fiber-curve/)\n- https://log.switchupcb.com/logs/3288308307369918464__t_what-... (https://log.switchupcb.com/logs/3288308307369918464__t_what-foods-do-you-eat/)\nHere is an example.\nUse Google Search Gemini with this information to find the best food restock route in your city.",
           "score": 0,
           "time": 1797328908,
+          "parent": "50902355"
+        },
+        {
+          "id": "50911579",
+          "author": "klooks",
+          "body": "Since November 24, 2026, an AI phone bot has been answering real calls in my supermarket. It picks up at night and whenever nobody answers within 15 seconds. It takes pre-orders, and on the butcher counter's line it always answers first.\nThe larger model turned out to be too slow for phone conversations, so I'm running the smaller one.\nCustomer reactions are mixed so far, mainly because many don't yet understand that the bot takes messages and forwards their requests to us. Orders for the butcher counter, for example, land directly in the respective butcher team groups. Still, most customers are taking it positively.",
+          "score": 0,
+          "time": 1797372893,
           "parent": "50902355"
         },
         {
@@ -925,8 +941,8 @@
       "title": "Ask HN: Why do nations become hostile toward one another?",
       "subreddit": "ask-hn",
       "author": "oliverlau",
-      "score": 7,
-      "num_comments": 17,
+      "score": 9,
+      "num_comments": 19,
       "permalink": "https://news.ycombinator.com/item?id=50900205",
       "url": "https://news.ycombinator.com/item?id=50900205",
       "selftext": "Why can’t they unite and cooperate to foster human progress?",
@@ -935,6 +951,14 @@
       "time": 1797302147,
       "created_at": "2026-12-15T02:35:47+00:00",
       "comments_data": [
+        {
+          "id": "50923862",
+          "author": "kst_stadler",
+          "body": "Thats probably one of the best reads for that topic: https://acoup.blog/2023/07/07/collections-the-status-quo-coa... (https://acoup.blog/2023/07/07/collections-the-status-quo-coalition/#easy-footnote-1-19921)",
+          "score": 0,
+          "time": 1797446306,
+          "parent": "50900205"
+        },
         {
           "id": "50901174",
           "author": "aristofun",
@@ -973,6 +997,14 @@
           "body": "Because people feel different about anything when something happens. Some people unite, some people change. Have a good day. I respond rarely, if I want, if I can and if I read.",
           "score": 0,
           "time": 1797321123,
+          "parent": "50900205"
+        },
+        {
+          "id": "50921294",
+          "author": "robin_sohn",
+          "body": "Greed. Some people never have enough. This combined with the people being hostile, not doing the fighting. \nThe pigs never say \"I\". They say \"We\"",
+          "score": 0,
+          "time": 1797435805,
           "parent": "50900205"
         },
         {
