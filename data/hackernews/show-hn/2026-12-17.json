@@ -1,0 +1,129 @@
+{
+  "source": "hackernews",
+  "stream": "show-hn",
+  "last_fetched": "2026-12-17T06:19:25.253700+00:00",
+  "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50930430",
+      "title": "Show HN: Mist – faster than Basalt, smarter than Jev (strings attached)",
+      "subreddit": "show-hn",
+      "author": "mcharytoniuk",
+      "score": 4,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50930430",
+      "url": "https://github.com/intentee/mist",
+      "selftext": "Mist uses Qwen's weights and can activate Qwen's thinking mode when confidence falls below a predefined threshold. I call this feature \"Enhanced Thinking\".\nMist is optimized for throughput, making it faster than Basalt at scale (Mist is optimized for handling as many agents as possible, it is slower at lower concurrency). It’s also more accurate than Jev (at least according to Jev-Hard benchmark).\nMist is a much more specialized version of my previous project, Paddler (https://github.com/intentee/paddler (https://github.com/intentee/paddler)).\nMist's repo: https://github.com/intentee/mist (https://github.com/intentee/mist)\nLanding page: https://mist.intentee.com/ (https://mist.intentee.com/)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797479539,
+      "created_at": "2026-12-17T03:52:19+00:00",
+      "comments_data": [
+        {
+          "id": "50931340",
+          "author": "reddmachine",
+          "body": "Awesome! That tok/s is insane and Qwen4-35B-A3B will be the goto model for the next few months at least.",
+          "score": 0,
+          "time": 1797486723,
+          "parent": "50930430"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50930186",
+      "title": "Show HN: A browser-based noise meter for classrooms (no audio leaves the device)",
+      "subreddit": "show-hn",
+      "author": "ludydev",
+      "score": 3,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50930186",
+      "url": "https://noisemeterforclassroom.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797477829,
+      "created_at": "2026-12-17T03:23:49+00:00",
+      "comments_data": [
+        {
+          "id": "50931376",
+          "author": "snowm8585",
+          "body": "How about if students deliberately make more noise just to see how high the meter goes, and how teachers handle that in practice?",
+          "score": 0,
+          "time": 1797486958,
+          "parent": "50930186"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50928977",
+      "title": "Show HN: Extruct – Structured data extraction with 3× less compute",
+      "subreddit": "show-hn",
+      "author": "timsuchanek",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50928977",
+      "url": "https://expand.ai/blog/fast-accurate-structured-data-from-documents",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797469851,
+      "created_at": "2026-12-17T01:10:51+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50928919",
+      "title": "Show HN: Rustty Rabbit – a Rust message broker for RabbitMQ clients",
+      "subreddit": "show-hn",
+      "author": "DjGilcrease",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50928919",
+      "url": "https://rmq.digitalxero.dev/",
+      "selftext": "I built Rustty Rabbit, an open-source AMQP 0-9-1 broker in Rust because Broadcom.\nAt my job, we kept running into Raft commit latency issues with the official RabbitMQ: one node would end up with slow Raft commits on a very hot queue because RMQ has a shared WAL.\nThis then causes cascading failures across other nodes as the queue backs up because it cannot deliver messages as fast as they come in, since it has to wait on a Raft commit across the quorum before a message can go to the consumer.\nBroadcom told us, \"Try the updated release.\", ok fine, we did, but we had the same issue; then basically said, \"Oh, well, you can pay $$$$$ for support, and we can get to this in about 6 months.\"\nThought that was stupid, so I created a Rust implementation that eliminates the shared WAL bottleneck we were running into.\nRustty Rabbit gives each queue its own storage log, which doubles as its Raft log; supports queue anti-affinity so you can keep hot queues on separate nodes; and offers advanced diagnostics to spot contention before your cluster falls on its face.\nhttps://rmq.digitalxero.dev/#diagnostics (https://rmq.digitalxero.dev/#diagnostics)",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797469579,
+      "created_at": "2026-12-17T01:06:19+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50928664",
+      "title": "Show HN: German 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark",
+      "subreddit": "show-hn",
+      "author": "LutumVeritas",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50928664",
+      "url": "https://browsesafe.perplexity.ai/leaderboard/",
+      "selftext": "Hey There !\nMartin gehrken here :) Im a litle LLM developer from a litle company in germany.\nrecently we archived rank one on text and picture prompt injection sefety on perplexitys benchmark\n\"I've just reviewed and approved it, and the updated results should be\npublicly available shortly. Congratulations on the impressive results!\"\n-perplexity.ai\nWe also Benched every other Open benchmark out there and archive rank 1 on 16 of 17 benches.\nAlso we are able to detect unvisible pixel attacks wich as far as we know noone else was able till now ( only random statistical detection)\n<3\nregards from germany",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797468271,
+      "created_at": "2026-12-17T00:44:31+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50928207",
+      "title": "Show HN: I made Computer use feature that doesn't hijack your control.",
+      "subreddit": "show-hn",
+      "author": "aashish16yadav",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50928207",
+      "url": "https://news.ycombinator.com/item?id=50928207",
+      "selftext": "Hi HN!\nAutoCUA(automatic computer use agent) is the first open-source library that doesn't take control of your screen and no its not VM or cloud, The agent works on a dedicated screen created programmatically and works there and everything syncs in real time with user screen. Built to bring human closer to Computer use rather replace it.\nyou can jump inside agent screen if you want or ask the application to make certain edit then send it back to agent screen.\nOS: mac, windows, linux.\nGithub: https://github.com/ComputerUseAgent/AutoCua (https://github.com/ComputerUseAgent/AutoCua)",
+      "is_self": true,
+      "is_video": false,
+      "time": 1797465849,
+      "created_at": "2026-12-17T00:04:09+00:00"
+    }
+  ]
+}
