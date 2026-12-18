@@ -1,0 +1,129 @@
+{
+  "source": "hackernews",
+  "stream": "show-hn",
+  "last_fetched": "2026-12-18T05:43:07.528877+00:00",
+  "posts": [
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50947108",
+      "title": "Show HN: SQLite's canonical JavaScript/WASM now builds without Emscripten",
+      "subreddit": "show-hn",
+      "author": "sgbeal",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50947108",
+      "url": "https://sqlite.org/forum/forumpost/3609795cdc8d",
+      "selftext": "As the maintainer of sqlite.org/wasm and its related code, it brings me great pleasure to have reached a 4.5-year-old milestone in the project:\nThe project's canonical JS/WASM build no longer requires Emscripten. It can build with any clang capable of generating WASM (including the WASI-SDK). This removes a third-party tool from our build chain, speeds up the build _drastically_[^build-speed], and cuts the sizes of both the WASM and JS files significantly (wasm -46kb, js -155kb(!) at the point of the feature merge)\nThe one outlier is the fiddle app, which hasn't yet been worth the trouble of applying this to it because it makes active use of Emscripten capabilities (whereas the library never has). It will, however, eventually be ported because doing so will cut my average build time from 6s to sub-1s. (That adds up quickly when one compiles this thing 50+ times a day.)\nMuch sweat, blood, and tears have been expended the past 4.5 years bending the JS and build process in uncomfortable, unsightly, and sometimes difficult-to-justify ways to get it to a point where it had only a single connection to Emscripten: the part where it hands us the WASM imports. That long-time brick wall but has finally be eliminated.\nThe tree can still be built with Emscripten, but it requires explicitly running \"make toolchain=emcc\" from the ext/wasm subdirectory. By default it uses whatever clang Emscripten bundles (just without all of the Emscripten tooling). That is considered a stopgap fallback measure and will not be supported long-term because a primary motivation for this change was to _not_ have to adapt on-the-fly to intermittent Emscripten regressions.\n[^build-speed]: Emscripten necessarily builds JS/WASM files in conjoined pairs, so every update to any JS file causes a rebuild of six variants (vanilla, esm, and node, each in 32- and 64-bit varieties). Now we only need to rebuild the JS for 99% of changes (edits to the C files are rare in day-to-day maintenance) and only need to build 2 wasm files for the library: vanilla/esm/node all share the same WASM file and build in both 32-/64-bit forms (we neither test nor support the node build but the downstream npm folks take that part on).",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797569330,
+      "created_at": "2026-12-18T04:48:50+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50946942",
+      "title": "Show HN: Clackinator – Mechanical keyboard sounds for Mac",
+      "subreddit": "show-hn",
+      "author": "reubenroy",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50946942",
+      "url": "https://clackinator.explosion.fun/",
+      "selftext": "There was another keyboard noise tool, but it was paid. There was another that was free, but it was huge. It was over 300 megabytes. And I was like, why the hell is a noise making tool over 300 megabytes?\nSo I had GPT write code for a noise making tool. And since I had an App Store license, I figured I'd put it on the App Store as well, so that others could use it for free.",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797567746,
+      "created_at": "2026-12-18T04:22:26+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50946815",
+      "title": "Show HN: Flaremail (FMail) Is Gmail on Cloudflare",
+      "subreddit": "show-hn",
+      "author": "ftchd",
+      "score": 5,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50946815",
+      "url": "https://flaremail.app/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797566527,
+      "created_at": "2026-12-18T04:02:07+00:00",
+      "comments_data": [
+        {
+          "id": "50947367",
+          "author": "navtoj",
+          "body": "So, according to the docs, incoming & outgoing emails will be stored in R2.\nIs there a way to export that data using the app?",
+          "score": 0,
+          "time": 1797571901,
+          "parent": "50946815"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50946743",
+      "title": "Show HN: FusionAuth Experimental Agent Sandbox",
+      "subreddit": "show-hn",
+      "author": "mooreds",
+      "score": 4,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50946743",
+      "url": "https://free-tier-control-plane-production.up.railway.app/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797565871,
+      "created_at": "2026-12-18T03:51:11+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50946369",
+      "title": "Show HN: No compaction after 397 questions(with 6.3 Astra)",
+      "subreddit": "show-hn",
+      "author": "qr_disguised_12",
+      "score": 2,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50946369",
+      "url": "https://github.com/ringlochid/polyact-cli",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797562747,
+      "created_at": "2026-12-18T02:59:07+00:00",
+      "comments_data": [
+        {
+          "id": "50946374",
+          "author": "qr_disguised_12",
+          "body": "the blog is here: https://x.com/ringlochid/status/2133315396065480873?a=MjMMYI... (https://x.com/ringlochid/status/2133315396065480873?a=MjMMYIbHLEIbW1zufJo&s=20)",
+          "score": 0,
+          "time": 1797562774,
+          "parent": "50946369"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50945873",
+      "title": "Show HN: Duckparq – Datadog at home using single binary and DuckDB and obj store",
+      "subreddit": "show-hn",
+      "author": "championswimmer",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50945873",
+      "url": "https://duckparq.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797558483,
+      "created_at": "2026-12-18T01:48:03+00:00"
+    }
+  ]
+}
