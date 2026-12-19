@@ -1,7 +1,7 @@
 {
   "source": "hackernews",
   "stream": "show-hn",
-  "last_fetched": "2026-12-18T22:15:57.149819+00:00",
+  "last_fetched": "2026-12-19T05:33:14.732993+00:00",
   "posts": [
     {
       "source": "hackernews",
@@ -44,7 +44,7 @@
       "title": "Show HN: Linux Client for macOS High-Performance Screen Sharing, built in Rust",
       "subreddit": "show-hn",
       "author": "jonesy827",
-      "score": 2,
+      "score": 3,
       "num_comments": 0,
       "permalink": "https://news.ycombinator.com/item?id=50956808",
       "url": "https://getpippin.dev",
@@ -75,11 +75,11 @@
       "source": "hackernews",
       "stream": "show-hn",
       "id": "50956530",
-      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
       "subreddit": "show-hn",
       "author": "V3sr",
-      "score": 117,
-      "num_comments": 42,
+      "score": 256,
+      "num_comments": 83,
       "permalink": "https://news.ycombinator.com/item?id=50956530",
       "url": "https://github.com/V3sr/chonk.cpp",
       "selftext": "",
@@ -89,11 +89,11 @@
       "created_at": "2026-12-18T19:57:18+00:00",
       "comments_data": [
         {
-          "id": "50957022",
-          "author": "pyrolistical",
-          "body": "Goodhart’s law Applies to tg/s\n https://en.wikipedia.org/wiki/Goodhart%27s_law (https://en.wikipedia.org/wiki/Goodhart%27s_law)\nIt is totally useless bc you can compromise so many things to get an extreme tg/s",
+          "id": "50960697",
+          "author": "kouunji",
+          "body": "This model has made the Strix halo suddenly shine - massive context, 2k prefill and 70-140 generation…it’s an actually useful and usable option. Token speed drops like crazy with multiple slots, but if you’re not doing much parallel it’s quite good.",
           "score": 0,
-          "time": 1797626397,
+          "time": 1797647686,
           "parent": "50956530"
         },
         {
@@ -102,6 +102,14 @@
           "body": "I pushed v1.1. At 32K on my 3090, prefill went from 412.51 to 1,625.37 tok/s and decode from 67.63 to 79.33 tok/s.\nBoth runs used Q8_0 and MTP-2. The prompt repeats a paragraph and a Python function with changing record numbers.\nOn Q6_K I got 1,605 tok/s for 4K of mixed prose cycling through 12 paragraphs.\nhttps://github.com/V3sr/chonk.cpp (https://github.com/V3sr/chonk.cpp)",
           "score": 0,
           "time": 1797631294,
+          "parent": "50956530"
+        },
+        {
+          "id": "50957238",
+          "author": "matsz",
+          "body": "I wonder if this would work on Linux as well. Great achievement though.\nUPDATE: Got it to run on my 4090, getting 70 tokens/sec; need to tweak it more probably.",
+          "score": 0,
+          "time": 1797627654,
           "parent": "50956530"
         },
         {
@@ -129,11 +137,11 @@
           "parent": "50956530"
         },
         {
-          "id": "50957648",
-          "author": "yamanawabi",
-          "body": "Found my winter break project!",
+          "id": "50959709",
+          "author": "brunoocto",
+          "body": "I'm wondering if it will work well on my config: I have 2 RTX 5060 Ti 16GB (so 32GB in total) plus 64 GB of DDR5. This model size, 95B, sounds too big for it.",
           "score": 0,
-          "time": 1797629702,
+          "time": 1797640396,
           "parent": "50956530"
         },
         {
@@ -145,11 +153,11 @@
           "parent": "50956530"
         },
         {
-          "id": "50957524",
-          "author": "jakswa",
-          "body": "feel like i just got used to qwen4's crazy-fast-ok-intelligence and now i gotta give it up to chase what looks like QFN without the claudese -- very tempting!",
+          "id": "50959628",
+          "author": "latentsea",
+          "body": "I got it running under Radiance on a single R9700 at ~60 t/s decode and around ~3.2k t/s prefill.",
           "score": 0,
-          "time": 1797629127,
+          "time": 1797639947,
           "parent": "50956530"
         },
         {
@@ -161,30 +169,39 @@
           "parent": "50956530"
         },
         {
-          "id": "50957238",
-          "author": "matsz",
-          "body": "I wonder if this would work on Linux as well. Great achievement though.",
+          "id": "50957648",
+          "author": "yamanawabi",
+          "body": "Found my winter break project!",
           "score": 0,
-          "time": 1797627654,
+          "time": 1797629702,
           "parent": "50956530"
         },
         {
-          "id": "50957891",
-          "author": "unethical_ban",
-          "body": "Semi-OT: I saw some people talking about Mistral and said Strix Halo needs optimizations or different releases to run properly. If I had some money to burn and wanted to get a 128GB Strix Halo box for local coding, and wanted a large context window for useful project work, are there a lot of hoops to jump through with Strix?\nI have a 3090 as well but I just can't imagine having a large context window for lots of thinking and have a model good enough to get close to what I get from served models.",
+          "id": "50957524",
+          "author": "jakswa",
+          "body": "feel like i just got used to qwen4's crazy-fast-ok-intelligence and now i gotta give it up to chase what looks like QFN without the claudese -- very tempting!",
           "score": 0,
-          "time": 1797630980,
-          "parent": "50956530"
-        },
-        {
-          "id": "50957549",
-          "author": "jaggs",
-          "body": "A pretty useless figure unless you know exactly how much the model is being quantized and what the context is. This kind of headline stuff is not helping at all.\nFWIW I'm currently enjoying 200t/s on a RTX3090 at 65K ctx using a Basalt Qwen4 35B Q4 quant in Windows. This is not such a big deal any more. Hoping to push it to 98K ctx later without losing performance. Oh and it's a great model!",
-          "score": 0,
-          "time": 1797629229,
+          "time": 1797629127,
           "parent": "50956530"
         }
       ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50955826",
+      "title": "Show HN: QuEdit – A fast, minimal code editor for Linux. Written in Go",
+      "subreddit": "show-hn",
+      "author": "stagas",
+      "score": 2,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50955826",
+      "url": "https://github.com/quedit/quedit",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797620458,
+      "created_at": "2026-12-18T19:00:58+00:00"
     },
     {
       "source": "hackernews",
@@ -193,7 +210,7 @@
       "title": "Show HN: OCR Arena, the fastest way to benchmark OCR",
       "subreddit": "show-hn",
       "author": "vdub",
-      "score": 6,
+      "score": 7,
       "num_comments": 2,
       "permalink": "https://news.ycombinator.com/item?id=50955089",
       "url": "https://www.ocrarena.ai",
@@ -224,11 +241,28 @@
     {
       "source": "hackernews",
       "stream": "show-hn",
+      "id": "50954736",
+      "title": "Show HN: AeroSearch – Delete half the vector dims, beat Meta FAISS (1M in 61MB)",
+      "subreddit": "show-hn",
+      "author": "ishaanrathodd",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50954736",
+      "url": "https://github.com/ishaanrathodd/aerosearch",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797615815,
+      "created_at": "2026-12-18T17:43:35+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
       "id": "50954255",
       "title": "Show HN: Kelvin – PCB design in Rust, opens and saves KiCad 10 files",
       "subreddit": "show-hn",
       "author": "hridyaagrawal",
-      "score": 4,
+      "score": 5,
       "num_comments": 0,
       "permalink": "https://news.ycombinator.com/item?id=50954255",
       "url": "https://github.com/hridaya423/kelvin",
@@ -245,7 +279,7 @@
       "title": "Show HN: Formal Verification for TypeScript",
       "subreddit": "show-hn",
       "author": "aidenyb",
-      "score": 4,
+      "score": 7,
       "num_comments": 1,
       "permalink": "https://news.ycombinator.com/item?id=50954111",
       "url": "https://news.ycombinator.com/item?id=50954111",
@@ -253,7 +287,17 @@
       "is_self": true,
       "is_video": false,
       "time": 1797613388,
-      "created_at": "2026-12-18T17:03:08+00:00"
+      "created_at": "2026-12-18T17:03:08+00:00",
+      "comments_data": [
+        {
+          "id": "50954466",
+          "author": "etwigg",
+          "body": "Thanks for making this and congrats on shipping! What's performance like?\nFor a medium-sized project, say 100k lines of typescript, is this something you anticipate running on every commit? Or is it a heavier thing that gets run at a slower cadence than that?",
+          "score": 0,
+          "time": 1797614692,
+          "parent": "50954111"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -292,11 +336,38 @@
     {
       "source": "hackernews",
       "stream": "show-hn",
+      "id": "50953720",
+      "title": "Show HN: Sapphire, static language with arena-scoped prototypes (Python/Lua)",
+      "subreddit": "show-hn",
+      "author": "zziccardi",
+      "score": 5,
+      "num_comments": 1,
+      "permalink": "https://news.ycombinator.com/item?id=50953720",
+      "url": "https://sapphire-lang.org/playground/",
+      "selftext": "Current state: dual-backend transpiler targeting Python and Lua (zero-overhead interop). The idea was to quickly iterate on language semantics and see what felt right; once the spec was finalized I’d begin work on the native compiler.\nI originally came up with the idea for Sapphire ~10 years ago when I was writing a lot of JS in Node. TypeScript hadn't yet become popular; ES6 was only just coming out. At that point Sapphire was a very different language – something like a mix of JS and Python (named args, default values, and other niceties from Python, plus fixing a lot of JS's pitfalls).\nThe more immediate impetus is my WIP tactical RPG, which I wrote in Lua with Love2D. This was great for initial experimentation, but as the game grew and I rewrote the engine repeatedly, there were obvious scaling issues: Mutable state everywhere, types/nullability enforced only by annotations, & far too much time guarding against edge cases that shouldn’t be possible in the first place. This got me thinking about language design again.\nThese days I'm a professional SWE where I've written and read a lot of production C++, and like it quite a bit. Performance is a thing I think about all the time. Of course, C++ also has a large number of well-known footguns: UB, use-after-free, etc. I also immensely dislike large class hierarchies, virtual functions, and duck typing. Unsurprisingly, Sapphire has more recently taken on a good deal of Rust inspiration, but with some tweaks for the better I think.\nNon-primitives pass by const reference by default (with `var` required for inout usage or mutating `self`), moves and expensive copies are explicit, and scope-bound exclusivity exists but without toilsome lifetime annotations.\nI've intentionally kept some of the more ergonomic aspects of traditional OOP: There’s a `self` keyword and constructor syntax for enforcing invariants. Structural delegation exists in the form of syntax sugar for composition with auto-forwarding of fields/methods.\nI also tried to stay true to some of the original ideas behind Sapphire: There are JS/Lua-style prototypes, but with CoW and mandatory upfront field declarations (no monkey-patching). Arenas are first-class and all prototypes must be allocated within them. They’re great for cyclical data structures (which Rust struggles with).\nPerhaps more controversial is construction-contract encapsulation: Plain-data structs have a curly-brace initializer syntax and all fields are readable and writable (unless declared as constants). Structs that must protect their data use explicit constructors – writes outside the defining file require mutating methods (fields remain readable).\nProof this isn’t vaporware:\nI’ve rewritten my entire game in Sapphire and used it to dogfood the compiler, ensuring various ideas made sense in nontrivial scenarios. The game is actually far more efficient now (& much safer) than my handwritten Lua.\nThere’s a CLI, LSP server, and VSC extension, which provide clear errors + hints. The repo contains extensive sample code (incl. demos: a dungeon autobattler & dialogue system), ~270 native Sapphire e2e tests that run across both backends, ~1600 unit tests, and benchmarks (LuaJIT is 4–11x faster than CPython in almost all cases).\nHonest note on AI tools:\nThe language & compiler pipeline design are fully mine. (I will upload a photo of my textbooks as needed.) I offloaded much of the grunt work to the machine.\nUp until 6 months ago I was highly skeptical of LLMs. I’m still mourning the loss of our craft. But I’m a realist: This is something I always wanted to work on but was never feasible before.\nQuestions:\nHow do people feel about typed CoW prototypes in lexical arenas?\nIs construction-contract encapsulation an acceptable tradeoff to avoid public/private everywhere?\nAny other must-have features before I start working on the native compiler?\nThank you!",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797612070,
+      "created_at": "2026-12-18T16:41:10+00:00",
+      "comments_data": [
+        {
+          "id": "50954543",
+          "author": "capablemonkey",
+          "body": "OP is a friend of mine, and it's been awesome watching him build this passion project. Check it out! :)",
+          "score": 0,
+          "time": 1797615003,
+          "parent": "50953720"
+        }
+      ]
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
       "id": "50953660",
       "title": "Show HN: Femto – Pico CSS rewritten as vanilla CSS",
       "subreddit": "show-hn",
       "author": "xd1936",
-      "score": 3,
+      "score": 14,
       "num_comments": 0,
       "permalink": "https://news.ycombinator.com/item?id=50953660",
       "url": "https://femto.style",
@@ -305,6 +376,23 @@
       "is_video": false,
       "time": 1797611892,
       "created_at": "2026-12-18T16:38:12+00:00"
+    },
+    {
+      "source": "hackernews",
+      "stream": "show-hn",
+      "id": "50953615",
+      "title": "Show HN: Sniperp – 7venue perp microstructure terminal and MCP server",
+      "subreddit": "show-hn",
+      "author": "Oxlamarr",
+      "score": 3,
+      "num_comments": 0,
+      "permalink": "https://news.ycombinator.com/item?id=50953615",
+      "url": "https://sniperp.com/",
+      "selftext": "",
+      "is_self": false,
+      "is_video": false,
+      "time": 1797611693,
+      "created_at": "2026-12-18T16:34:53+00:00"
     },
     {
       "source": "hackernews",
@@ -330,7 +418,7 @@
       "title": "Show HN: Frostline – Run iOS Simulator Apps on ARM64 Linux",
       "subreddit": "show-hn",
       "author": "CaffeineDuck",
-      "score": 4,
+      "score": 6,
       "num_comments": 1,
       "permalink": "https://news.ycombinator.com/item?id=50953543",
       "url": "https://frostline.sh",
@@ -338,7 +426,17 @@
       "is_self": false,
       "is_video": false,
       "time": 1797611428,
-      "created_at": "2026-12-18T16:30:28+00:00"
+      "created_at": "2026-12-18T16:30:28+00:00",
+      "comments_data": [
+        {
+          "id": "50953565",
+          "author": "brianykl",
+          "body": "so sick",
+          "score": 0,
+          "time": 1797611490,
+          "parent": "50953543"
+        }
+      ]
     },
     {
       "source": "hackernews",
@@ -347,7 +445,7 @@
       "title": "Show HN: Tactwell – Open-source Home Assistant that runs on your Windows PC",
       "subreddit": "show-hn",
       "author": "benkilcoyne10",
-      "score": 2,
+      "score": 5,
       "num_comments": 0,
       "permalink": "https://news.ycombinator.com/item?id=50953475",
       "url": "https://github.com/benkilcoyne10-dev/tactwell",
@@ -524,7 +622,7 @@
       "subreddit": "show-hn",
       "author": "learningcadence",
       "score": 13,
-      "num_comments": 4,
+      "num_comments": 6,
       "permalink": "https://news.ycombinator.com/item?id=50948957",
       "url": "https://wisetom.com/practice/",
       "selftext": "Hi HN, I'm Tim, and I've been building WiseTom over this year.\nWhile the world races to make machines smarter, I've been thinking a lot about how we can make people more capable.\nAsk anything today and something will give you an answer in seconds. But an answer you read isn't something you know, and something you know isn't yet something you can do; also, personally, it is never a good way to learn for me in apps like ChatGPT.\nYou read a book, you get the idea, and then never do anything about it. A week later, you couldn't explain what you read to a friend. (Happens to me all the time...)\nI'm building WiseTom to fill that gap.\nThe idea is simple, but hard to execute and I hope to get feedback on how to do better here. Basically, everyone should have access to a great personal tutor. Someone who knows where you stand, notices what you miss, explains things differently when you struggle, and brings you back to earlier ideas before you forget them.\nTell WiseTom what you want to learn. It could be game theory, negotiating a higher salary, becoming a better manager, or understanding why the Moon changes shape (a curiosity) so you can explain it to your daughter.\nIt builds a course around your goal, teaches you through interactive lessons, checks your understanding and helps you practise what you've learned.\nOne of the things I've spent a lot of time thinking about is when a tutor should give you an answer and when it should let you struggle a little first. So I have been making it more proactive to help as much as possible in a personalised way.\nEven when machines can do almost anything for us, there will be things we want to do ourselves, and people we want to become.\nThat's why I'm building this. (for your first brain!)\nIt's free to start, and you can try it without creating an account. Available on both iPhone and Android.\nI'd love to hear from anyone who's tried learning something with an AI tutor. Where did it fall short for you? We'll move quickly to make improvements based on your feedback.\nHappy to answer questions about how it's built, too.",
@@ -566,7 +664,7 @@
       "title": "Show HN: Fredrin.com – The Multiplayer Software Factory",
       "subreddit": "show-hn",
       "author": "jaequery",
-      "score": 41,
+      "score": 44,
       "num_comments": 35,
       "permalink": "https://news.ycombinator.com/item?id=50948678",
       "url": "https://www.fredrin.com",
@@ -593,19 +691,19 @@
           "parent": "50948678"
         },
         {
-          "id": "50957308",
-          "author": "MikeRozek",
-          "body": "Spent some time with it this morning building some sample apps to get an idea of the workflow, and it's pretty slick. Ideas into tickets, human-in-the-loop for key decisions, autonomous building and merging, etc. The interface is clean, and the POCs it built were strongly aligned with my intent. Nice work, Fredrin team!",
-          "score": 0,
-          "time": 1797628093,
-          "parent": "50948678"
-        },
-        {
           "id": "50950756",
           "author": "markus_zhang",
           "body": "Not sure why we need these factories, but I think more and more companies are going to build their own non-critical software by themselves.\nI already saw someone sitting with his accountant wife to build an accounting software with AI and it is way better than the commercial ones they bought. The thing with commercial software is that they never care about smaller companies so you have to adapt to them.\nFor sure there are other considerations like security, but I don’t think it is unsolvable, especially if the developer has experience.",
           "score": 0,
           "time": 1797598359,
+          "parent": "50948678"
+        },
+        {
+          "id": "50957308",
+          "author": "MikeRozek",
+          "body": "Spent some time with it this morning building some sample apps to get an idea of the workflow, and it's pretty slick. Ideas into tickets, human-in-the-loop for key decisions, autonomous building and merging, etc. The interface is clean, and the POCs it built were strongly aligned with my intent. Nice work, Fredrin team!",
+          "score": 0,
+          "time": 1797628093,
           "parent": "50948678"
         },
         {
@@ -617,19 +715,19 @@
           "parent": "50948678"
         },
         {
-          "id": "50950556",
-          "author": "aaravchour",
-          "body": "This is pretty cool, but Paperclip AI exists too as a fully free alternative, and is open source, but I get that the other features like the calling is pretty cool. But I would still choose Paperclip AI",
-          "score": 0,
-          "time": 1797597265,
-          "parent": "50948678"
-        },
-        {
           "id": "50949071",
           "author": "fessguid",
           "body": "Those chats, channels, dm, calls - I'm afraid to ask, but is that for communicating with agents?",
           "score": 0,
           "time": 1797586651,
+          "parent": "50948678"
+        },
+        {
+          "id": "50950556",
+          "author": "aaravchour",
+          "body": "This is pretty cool, but Paperclip AI exists too as a fully free alternative, and is open source, but I get that the other features like the calling is pretty cool. But I would still choose Paperclip AI",
+          "score": 0,
+          "time": 1797597265,
           "parent": "50948678"
         },
         {
